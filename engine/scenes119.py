@@ -14,7 +14,7 @@ from eng3 import *
 import doodle, sys, subprocess, random
 from doodle import INK, fl, ink, draw, draw_hip
 from scenes6 import pop, sparkle, shake_at
-from scenes32 import label, cam, rect_r, face, rays, lids, zzz, yawn_mouth
+from scenes32 import label, rect_r, face, rays, lids, zzz, yawn_mouth
 from scenes48 import label2
 from scenes58 import sweat, twitch
 from scenes65 import dog
@@ -22,6 +22,18 @@ from scenes117 import party_hat, balloon, stars
 from scenes118 import popcorn
 import scenes13
 from scenes13 import card as _card13
+
+
+_F = [0.0]
+
+
+def cam(ctx, cx, cy, z, rot=0, shake=0, f=0, sx=W / 2, sy=H / 2):
+    """smooth camera: gentle handheld float + sine-based shake (no per-frame random jitter)"""
+    t = _F[0]
+    dx = 5 * math.sin(t * 0.045) + shake * 0.55 * (math.sin(t * 2.3) + math.sin(t * 3.9 + 1.3))
+    dy = 4 * math.sin(t * 0.06 + 2) + shake * 0.55 * (math.sin(t * 2.9 + 0.7) + math.sin(t * 4.3))
+    rr = rot + 0.25 * math.sin(t * 0.035)
+    ctx.translate(sx + dx, sy + dy); ctx.rotate(math.radians(rr)); ctx.scale(z, z); ctx.translate(-cx, -cy)
 
 
 def eio(t):
@@ -138,7 +150,8 @@ def room(ctx, lf, tv='11:58', hh=11, mm=58, boom=-1.0, dog_on=True):
     rnd = random.Random(119)
     for k in range(90):   # little gold star wallpaper
         x, y = rnd.uniform(-300, 2400), rnd.uniform(300, 1520)
-        sparkle(ctx, x, y, 10 if k % 3 else 14, light(wall, 0.2) if k % 4 else hx('ffd96a'))
+        tw = 0.75 + 0.25 * math.sin(lf * 0.18 + k * 1.7)
+        sparkle(ctx, x, y, (10 if k % 3 else 14) * tw, light(wall, 0.2) if k % 4 else hx('ffd96a'))
     # fireworks light flash
     if boom >= 0 and boom < 0.4:
         ctx.rectangle(-3000, -3000, 9000, 9000); setc(ctx, (1, 0.9, 0.6, 0.35 * (1 - boom / 0.4))); ctx.fill()
@@ -251,6 +264,9 @@ SIT = dict(lhip=85, lkn=-88, rhip=80, rkn=-84)
 
 def sit(ctx, ch, x, k, f_=1, sink=0.0, **kw):
     p = P(**dict(SIT, **kw))
+    b = math.sin(_F[0] * 0.16 + x * 0.01)
+    p['torso'] += 1.6 * b; p['head'] = p.get('head', 0) + 1.8 * math.sin(_F[0] * 0.12 + x * 0.02)
+    sink += 2.5 * b
     d = draw_hip(ctx, x, SEAT + 6 + sink, k, f_, ch, p)
     return d, p
 
@@ -307,7 +323,7 @@ def hook_scene(ctx, lf):
 def s1(ctx, f, lf=None):
     lf = f if lf is None else lf
     z = 1.25 + 0.03 * eio(pop(lf, 0, 54))
-    ctx.save(); cam(ctx, 1030, 1235, z, 0, 3 + shake_at(lf, [0], 6, 8), f)
+    ctx.save(); cam(ctx, 1030, 1235, z, 0, shake_at(lf, [0], 6, 8), f)
     hook_scene(ctx, lf)
     ctx.restore()
     card(ctx, 'p1', f, -6 if lf == f else f - lf - 6)
@@ -370,7 +386,7 @@ TIMES = [('10:30 PM', 10, 30), ('11:00 PM', 11, 0), ('11:30 PM', 11, 30)]
 
 def s3(ctx, f):
     il = f - 160   # 0..150
-    i, c = min(2, il // 50), il - 50 * min(2, il // 50)
+    i = int(min(2, il // 50)); c = il - 50 * i
     rot = (7, -7, 7)[i]
     hits = ([28], [26], [])[i]
     cx_ = (1000, 1000, 940)[i]
@@ -492,7 +508,7 @@ def s5(ctx, f):
     if lf >= 250:
         return s1(ctx, f, f - 630)
     if lf < 60:   # countdown on the kid (Dad out of frame)
-        n = 5 - min(4, lf // 10)
+        n = int(5 - min(4, lf // 10))
         snap = lf >= 50
         tv = str(n) if not snap else '12:00'
         z = 1.42 + 0.05 * eio(lf / 50)
@@ -527,14 +543,14 @@ def s5(ctx, f):
         confetti(ctx, il, 800, 1700, 500, 60, 5)
         ctx.restore()
         if il < 30:
-            label(ctx, "*BOOM!*", 540, 600, 150, ORANGE, -0.05, pop(il, 0, 3))
+            label(ctx, "*BOOM!*", 540, 420, 150, ORANGE, -0.05, pop(il, 0, 3))
             label2(ctx, "\"HAPPY", "NEW YEAR!!\"", WHITE, pop(il, 4, 8), 130, col2=GOLD, y=1440)
         else:
             label2(ctx, "\"I DID IT!!", "I STAYED UP!!\"", WHITE, pop(il, 30, 34), 112, col2=MINT, y=1440)
         return
     # 120..250: pan to Dad asleep -> TOOT -> Dad jolts awake
     il = lf - 120
-    pan = eio(pop(il, 0, 14))
+    pan = eio(pop(il, 0, 22))
     cx_ = lerp(1250, 900, pan)
     ctx.save(); cam(ctx, cx_, 1240, lerp(1.3, 1.22, pan), 0, shake_at(il, [62], 14, 24), f)
     room(ctx, lf, 'YAY!', 12, 1, 0.6 + il / 60)
@@ -588,9 +604,10 @@ SHOTS = [(0, s1), (60, s2), (160, s3), (310, s4), (380, s5)]
 CUTS = (60, 110, 160, 210, 260, 310, 380, 440, 630)
 
 
-def render(f):
+def render1(f):
     import sketch
-    sketch.BOIL[0] = f // 4
+    _F[0] = f
+    sketch.BOIL[0] = int(f) // 4
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
     ctx = cairo.Context(s)
     fn = [fn for st, fn in SHOTS if st <= f][-1]
@@ -600,9 +617,26 @@ def render(f):
     ctx.set_source(g); ctx.paint()
     for c in CUTS:
         if c <= f < c + 3:
-            ctx.rectangle(0, 0, W, H); setc(ctx, (1, 1, 1, 0.5 * (1 - (f - c) / 3))); ctx.fill()
+            ctx.rectangle(0, 0, W, H); setc(ctx, (1, 1, 1, 0.22 * (1 - (f - c) / 3))); ctx.fill()
     sketch.paper(s)
     return s
+
+
+CUTSET = set(CUTS) | {s_ for s_, _ in SHOTS}
+
+
+def render(f):
+    """2-sub-frame temporal blend (soft motion blur) except on hard cuts"""
+    a = render1(f)
+    if (f + 1) in CUTSET or f == N - 1:
+        return a
+    b = render1(f + 0.5)
+    import numpy as np
+    A = np.ndarray((H, a.get_stride() // 4, 4), np.uint8, a.get_data())
+    B = np.ndarray((H, b.get_stride() // 4, 4), np.uint8, b.get_data())
+    A[...] = ((A.astype(np.uint16) * 3 + B.astype(np.uint16)) // 4).astype(np.uint8)
+    a.mark_dirty()
+    return a
 
 
 if __name__ == '__main__':

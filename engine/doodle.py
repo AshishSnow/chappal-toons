@@ -81,6 +81,22 @@ def mouth(ctx, kind, R, turn, lw):
         s = 1 if kind == 'open' else 1.8
         ellipse(ctx, mx, my, R * 0.07 * s, R * 0.09 * s); fl(ctx, hx('8a1c2c'), lw)
         ellipse(ctx, mx, my + R * 0.05 * s, R * 0.045 * s, R * 0.03 * s); setc(ctx, hx('ff6f86')); ctx.fill()
+    elif kind == 'shout':
+        # big D-shaped open mouth: lip rim, dark inside, top teeth row, tongue, dropped jaw
+        w_, h_ = R * 0.3, R * 0.36
+        ctx.new_path(); ctx.move_to(mx - w_, my - h_ * 0.35)
+        ctx.curve_to(mx - w_ * 0.4, my - h_ * 0.5, mx + w_ * 0.4, my - h_ * 0.5, mx + w_, my - h_ * 0.35)
+        ctx.curve_to(mx + w_ * 0.95, my + h_ * 0.9, mx - w_ * 0.95, my + h_ * 0.9, mx - w_, my - h_ * 0.35); ctx.close_path()
+        path = ctx.copy_path()
+        ctx.save(); ctx.append_path(path); setc(ctx, hx('5a1020')); ctx.fill_preserve(); ctx.clip()
+        ellipse(ctx, mx, my + h_ * 0.62, w_ * 0.62, h_ * 0.34); setc(ctx, hx('ff6f86')); ctx.fill()
+        ctx.new_path(); ctx.rectangle(mx - w_, my - h_ * 0.6, 2 * w_, h_ * 0.34); setc(ctx, (1, 1, 1)); ctx.fill()
+        for i in range(1, 5):
+            tx = mx - w_ + 2 * w_ * i / 5
+            ctx.move_to(tx, my - h_ * 0.42); ctx.line_to(tx, my - h_ * 0.27)
+        ink(ctx, lw * 0.5); ctx.stroke()
+        ctx.restore()
+        ctx.append_path(path); ink(ctx, lw * 1.1); ctx.stroke()
     elif kind == 'flat':
         ctx.new_path(); ctx.move_to(mx - R * 0.08, my); ctx.line_to(mx + R * 0.08, my); ctx.stroke()
     elif kind == 'wavy':

@@ -97,6 +97,24 @@ def mouth(ctx, kind, R, turn, lw):
         ink(ctx, lw * 0.5); ctx.stroke()
         ctx.restore()
         ctx.append_path(path); ink(ctx, lw * 1.1); ctx.stroke()
+    elif kind == 'forced':
+        # huge, too-wide fake smile: two clenched teeth rows, corners pulled way up
+        w_, h_ = R * 0.36, R * 0.2
+        ctx.new_path(); ctx.move_to(mx - w_, my - h_ * 0.9)
+        ctx.curve_to(mx - w_ * 0.5, my - h_ * 0.15, mx + w_ * 0.5, my - h_ * 0.15, mx + w_, my - h_ * 0.9)
+        ctx.curve_to(mx + w_ * 0.8, my + h_ * 1.1, mx - w_ * 0.8, my + h_ * 1.1, mx - w_, my - h_ * 0.9); ctx.close_path()
+        path = ctx.copy_path()
+        ctx.save(); ctx.append_path(path); setc(ctx, (1, 1, 1)); ctx.fill_preserve(); ctx.clip()
+        ctx.new_path(); ctx.move_to(mx - w_, my + h_ * 0.05); ctx.curve_to(mx - w_ * 0.4, my + h_ * 0.4, mx + w_ * 0.4, my + h_ * 0.4, mx + w_, my + h_ * 0.05)
+        for i in range(1, 8):
+            tx = mx - w_ + 2 * w_ * i / 8
+            ctx.move_to(tx, my - h_ * 0.6); ctx.line_to(tx, my + h_ * 0.9)
+        ink(ctx, lw * 0.5); ctx.stroke()
+        ctx.restore()
+        ctx.append_path(path); ink(ctx, lw * 1.1); ctx.stroke()
+        for sd in (-1, 1):   # strain dimples
+            ctx.new_path(); ctx.arc(mx + sd * w_ * 1.12, my - h_ * 0.9, R * 0.05, 0.6 if sd > 0 else 1.6, 2.4 if sd > 0 else 3.6)
+            ink(ctx, lw * 0.7); ctx.stroke()
     elif kind == 'flat':
         ctx.new_path(); ctx.move_to(mx - R * 0.08, my); ctx.line_to(mx + R * 0.08, my); ctx.stroke()
     elif kind == 'wavy':

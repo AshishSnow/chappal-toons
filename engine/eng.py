@@ -75,7 +75,9 @@ def poly(ctx, pts):
 
 
 def fill_out(ctx, c, ow=6):
-    import sketch
+    import sketch, soft3d
+    if soft3d.ON[0]:
+        soft3d.fill(ctx, c, ow); return
     if sketch.ON[0]:
         p = ctx.copy_path(); ctx.save(); setc(ctx, c); ctx.fill(); ctx.restore()
         ctx.new_path(); ctx.append_path(p); sketch.stroke(ctx, (0.16, 0.1, 0.12), ow); return

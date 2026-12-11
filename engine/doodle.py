@@ -15,6 +15,9 @@ def ink(ctx, w):
 
 
 def fl(ctx, col, w):
+    import soft3d
+    if soft3d.ON[0]:
+        soft3d.fill(ctx, col, w); return
     if not sketch.ON[0]:
         ctx.save(); setc(ctx, col); ctx.fill_preserve(); ink(ctx, w); ctx.stroke(); ctx.restore(); return
     p = ctx.copy_path()

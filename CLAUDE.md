@@ -51,7 +51,7 @@ Goal: higher average view duration (currently only 5-10 s of 22 s). Keep the v2 
 - Give every set little cute details (a plant, a picture frame, a rug, a pet bed, stars on the wallpaper) and keep outlines/props in the same sketch style (use `fl()` for props so they get the pencil line).
 - Contact-sheet check now also asks: are the characters small and cute enough, is the set readable, do labels avoid covering faces?
 - Reels safe zone: nothing important in top 250 px, bottom 420 px, right 120 px, left 60 px. Text centred. Shorts ad-safe bottom is 672 px (orange line on the safesheet): with a long Shorts title the bottom UI can cover text below it, so keep caption cards and the most important words above it where the framing allows; key-moment labels may sit lower but never below the red zone.
-- Text sizes on 1080x1920 (playbook): title cards / key words 110-140 px for 2-4 words, captions 65-75 px (never below 55), max 2 lines of 5-7 words, block no wider than ~850 px, white/yellow with a dark outline. Titles use Lilita One (`TITLE_FONT`), captions/labels stay Noto Sans CJK Black.
+- Text sizes on 1080x1920: Ashish asked for SMALLER text (12 Dec 2026). `eng.TEXT_SCALE[0] = 0.72` shrinks every `label()`/`label2()`/`card()` automatically, so keep writing the usual sizes in scenes files (labels 120-160, cards 78) and do not enlarge them to compensate; effective key words ~85-115 px, caption cards ~56 px. Max 2 lines of 5-7 words, block no wider than ~850 px, white/yellow with a dark outline. Titles use Lilita One (`TITLE_FONT`), captions/labels stay Noto Sans CJK Black.
 - Family-friendly; madeForKids stays false.
 - Try something new each video (new set, new prop, new camera trick) – don't repeat the same structure.
 

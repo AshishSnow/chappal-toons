@@ -28,7 +28,7 @@ def card(ctx, key, f, appear, gone=10 ** 9):
     u = min(pop(f, appear, appear + 6), 1 - pop(f, gone - 5, gone))
     if u <= 0:
         return
-    lines = CAPS[key]; size = 78
+    lines = CAPS[key]; size = 78 * TEXT_SCALE[0]
     ctx.save()
     ctx.select_font_face(TITLE_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
     widths = [sum(ctx.text_extents(t).x_advance for t, _ in ln) for ln in lines]

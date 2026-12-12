@@ -42,7 +42,7 @@ def label(ctx, s, x, y, size, col, ang=0, t=1.0):
         return
     sc = 0.5 + 0.5 * eout(min(1, t * 2)) + 0.08 * math.sin(min(1, t) * math.pi)
     ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc)
-    text(ctx, s, 0, 0, size, col, ang=ang, ow=12, maxw=860)
+    text(ctx, s, 0, 0, size * TEXT_SCALE[0], col, ang=ang, ow=12 * TEXT_SCALE[0] ** 0.5, maxw=860)
     ctx.restore()
 
 

@@ -47,8 +47,9 @@ card = _card13
 
 
 def label2(ctx, a, b, col, t, size=104, col2=None, y=LY):
-    label(ctx, a, 540, y - 60, size, col, -0.03, t)
-    label(ctx, b, 540, y + 50, size, col2 or col, 0.02, t)
+    k = TEXT_SCALE[0]
+    label(ctx, a, 540, y - size * k * 0.52, size, col, -0.03, t)
+    label(ctx, b, 540, y + size * k * 0.5, size, col2 or col, 0.02, t)
 
 
 def label1(ctx, s, col, t, size=110, ang=-0.03, y=LY + 20):

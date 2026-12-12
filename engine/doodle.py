@@ -345,6 +345,8 @@ def draw(ctx, x, y, k, f, ch, p):
         kn = (hp[0] + dn(a1)[0] * 34 * S, hp[1] + dn(a1)[1] * 34 * S)
         ft = (kn[0] + dn(a1 + a2)[0] * 34 * S, kn[1] + dn(a1 + a2)[1] * 34 * S)
         limb([hp, kn, ft], 36 * S, dark(pants, 0.88) if back else pants)
+        hands['lfoot' if back else 'rfoot'] = ctx.user_to_device(*ft)
+        hands['lknee' if back else 'rknee'] = ctx.user_to_device(*kn)
         ellipse(ctx, ft[0] + f * 12 * S, ft[1] + 4 * S, 32 * S, 16 * S); fl(ctx, dark(shoes, 0.88) if back else shoes, lw)
         ellipse(ctx, ft[0] + f * 20 * S, ft[1] - 2 * S, 9 * S, 4 * S); setc(ctx, (1, 1, 1, 0.6)); ctx.fill()
 

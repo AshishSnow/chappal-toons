@@ -32,9 +32,9 @@ eio = SD.eio
 
 RED = hx('ff3b5c'); PINK = hx('ff5fa8'); ORANGE = hx('ff8a1f'); PURPLE = hx('8a3cff'); GREEN = hx('22b45a')
 BLUE = hx('1f8bff'); YEL = hx('fff27a'); GOLD = hx('ffc93c'); WHITE = (1, 1, 1); CYAN = hx('7fe3ff'); MINT = hx('3fd6a0')
-KIDC = dict(doodle.BOY, hood=False, shades=False, shirt=hx('2fae5f'), pants=hx('3d7bff'), shoes=hx('f4f4ff'), sleeve=1.0)
-DADC = dict(doodle.DAD, shirt=hx('ff8a1f'), pants=hx('3a4258'), sleeve=1.0)
-MOM = dict(doodle.MOM_G, shirt=hx('8a3cff'), pants=hx('2f4a8a'), shoes=hx('ffc93c'), sleeve=1.0)
+KIDC = dict(doodle.BOY, hood=False, shades=False, shirt=hx('2fae5f'), pants=hx('3d7bff'), shoes=hx('f4f4ff'), sleeve=1.0, tag='SON')
+DADC = dict(doodle.DAD, shirt=hx('ff8a1f'), pants=hx('3a4258'), sleeve=1.0, tag='DAD')
+MOM = dict(doodle.MOM_G, shirt=hx('8a3cff'), pants=hx('2f4a8a'), shoes=hx('ffc93c'), sleeve=1.0, tag='MOM')
 BOOTC = hx('ff3b5c'); CUFF = hx('fffaf0'); SOLE = hx('4a3a5a')
 N = 660
 FLOOR, GND = SD.FLOOR, SD.GND

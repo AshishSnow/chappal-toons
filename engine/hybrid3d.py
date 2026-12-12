@@ -12,7 +12,8 @@ import sketch, soft3d
 from eng3 import W, H
 
 SAT = 1.10        # colour boost for the set
-DOF = 2.2         # background depth-of-field blur (px sigma)
+REAL = [True]     # photographic texture + grade on the set
+DOF = 3.4         # background depth-of-field blur (px sigma)
 
 
 @contextlib.contextmanager
@@ -46,6 +47,18 @@ def grade_bg(s, floor_y=None):
         img *= (1 - ao - fall)
         # ceiling corner falls off too (room depth)
         img *= 1 - 0.18 * np.clip((420 - yy) / 420, 0, 1) ** 1.5
+    if REAL[0]:   # photographic realism: plaster/wood micro-texture, soft mottling, filmic grade
+        rng = np.random.default_rng(1)
+        fine = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
+        fine = cv2.resize(cv2.GaussianBlur(fine, (0, 0), 0.8), (W, H))
+        mott = cv2.resize(cv2.GaussianBlur(rng.normal(0, 1, (H // 16, W // 16)).astype(np.float32), (0, 0), 2), (W, H))
+        img *= (1 + 0.035 * fine + 0.05 * mott)[..., None]
+        lum = img.mean(2, keepdims=True)
+        img = lum + (img - lum) * 0.92                         # a touch less cartoon-saturated
+        img[..., 0] += 0.025 * (1 - lum[..., 0])                # cool (blue) shadows
+        img[..., 2] += 0.03 * lum[..., 0]                       # warm highlights
+        img = np.clip(img, 0, 1)
+        img = img * img * (3 - 2 * img) * 0.35 + img * 0.65     # filmic S-curve
     img = cv2.GaussianBlur(img, (0, 0), DOF)
     a[..., :3] = np.clip(img * 255, 0, 255).astype(np.uint8)
     s.mark_dirty()

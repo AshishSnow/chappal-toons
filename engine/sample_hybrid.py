@@ -24,6 +24,7 @@ def sock3d(*a, **k):
 
 
 S.kboot = kboot3d
+S.SG.MOM['tag'] = 'MOM'
 S.sock = sock3d
 
 

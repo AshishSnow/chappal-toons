@@ -383,6 +383,17 @@ def draw(ctx, x, y, k, f, ch, p):
         setc(ctx, hx('ffd23f')); ctx.set_line_width(7 * S); ctx.stroke()
         ctx.new_path(); ctx.move_to(*tp(-30 * S, -hw * 1.5)); ctx.line_to(*tp(-30 * S, hw * 1.5)); setc(ctx, hx('ffd23f')); ctx.set_line_width(9 * S); ctx.stroke()
     ctx.restore()
+    if ch.get('tag'):   # name printed on the shirt (e.g. MOM / SON / DAD), follows the torso angle
+        ctx.save(); ctx.translate(*tp(TL * 0.36, 0)); ctx.rotate(math.atan2(pn[1], pn[0]))
+        ctx.select_font_face("Lilita One", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        fs = 26 * S * ch.get('tag_size', 1.0); ctx.set_font_size(fs)
+        e_ = ctx.text_extents(ch['tag'])
+        if e_.width > 70 * S:
+            fs *= 70 * S / e_.width; ctx.set_font_size(fs); e_ = ctx.text_extents(ch['tag'])
+        ctx.new_path(); ctx.move_to(-e_.width / 2 - e_.x_bearing, e_.height / 2); ctx.text_path(ch['tag'])
+        setc(ctx, INK); ctx.set_line_width(max(2.5, fs * 0.16)); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve()
+        setc(ctx, ch.get('tag_col', (1, 1, 1))); ctx.fill()
+        ctx.restore()
     if ch.get('dupatta'):
         ctx.new_path(); ctx.move_to(*tp(TL - 4 * S, sw * 0.9)); ctx.curve_to(*tp(TL * 0.6, sw * 0.2), *tp(TL * 0.3, -hw * 0.6), *tp(TL * 0.05, -hw * 1.08))
         ctx.line_to(*tp(-20 * S, -hw * 1.15)); ctx.line_to(*tp(-20 * S, -hw * 0.55)); ctx.curve_to(*tp(TL * 0.3, -hw * 0.05), *tp(TL * 0.5, sw * 0.75), *tp(TL - 26 * S, sw * 1.25)); ctx.close_path()

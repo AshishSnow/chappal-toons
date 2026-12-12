@@ -78,17 +78,12 @@ def shell(ctx, lf):
     g = cairo.RadialGradient(420, 700, 50, 700, 900, 1500)
     g.add_color_stop_rgba(0, *WALL_HI, 1); g.add_color_stop_rgba(0.55, *WALL, 1); g.add_color_stop_rgba(1, *mix(WALL, (0.55, 0.2, 0.3), 0.3), 1)
     ctx.set_source(g); ctx.rectangle(L, TOP, R - L, FLOOR - TOP); ctx.fill()
-    # wallpaper: little soft stars
-    rnd = random.Random(7)
-    for i in range(46):
-        x, y = rnd.uniform(L + 30, R - 30), rnd.uniform(TOP + 40, 1080)
-        r = rnd.uniform(7, 12)
-        ctx.save(); ctx.translate(x, y); ctx.rotate(rnd.uniform(0, 1))
-        ctx.new_path()
-        for k in range(10):
-            a = k * math.pi / 5; rr = r if k % 2 == 0 else r * 0.45
-            ctx.line_to(rr * math.cos(a), rr * math.sin(a))
-        ctx.close_path(); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.fill(); ctx.restore()
+    # wallpaper: soft vertical stripes (paper texture is added in the grade)
+    x = L
+    while x < R:
+        ctx.rectangle(x, TOP, 34, 1120 - TOP); ctx.set_source_rgba(1, 1, 1, 0.10); ctx.fill()
+        ctx.rectangle(x + 34, TOP, 3, 1120 - TOP); ctx.set_source_rgba(0.6, 0.25, 0.2, 0.06); ctx.fill()
+        x += 74
     # wainscot with raised 3D panels
     wy = 1120
     lin(ctx, 0, wy, 0, FLOOR, [(0, WAIN), (1, mix(WAIN, (0.85, 0.6, 0.55), 0.35))])
@@ -110,6 +105,21 @@ def shell(ctx, lf):
     lin(ctx, 0, FLOOR, 0, FLOOR + 900, [(0, mix(FLOORC, (0.45, 0.18, 0.1), 0.35)), (0.35, FLOORC), (1, mix(FLOORC, (1, 0.8, 0.55), 0.15))])
     poly(ctx, fl_pts); ctx.fill()
     ctx.save(); poly(ctx, fl_pts); ctx.clip()
+    rndp = random.Random(5)
+    for i in range(-14, 15):   # per-plank tone + grain streaks
+        p0, p1 = (VP[0] + i * 120, FLOOR), (VP[0] + (i + 1) * 120, FLOOR)
+        q0, q1 = toward_vp(p0, 3), toward_vp(p1, 3)
+        poly(ctx, [p0, p1, q1, q0])
+        tone = rndp.uniform(-0.09, 0.09)
+        ctx.set_source_rgba(0.45 + tone, 0.2 + tone * 0.6, 0.05, 0.16 + abs(tone)); ctx.fill()
+        for g_ in range(7):
+            t0 = rndp.uniform(0.05, 0.95)
+            a0 = (p0[0] + (p1[0] - p0[0]) * t0, FLOOR)
+            a1 = toward_vp(a0, 3)
+            ctx.move_to(*a0)
+            w_ = rndp.uniform(-6, 6)
+            ctx.curve_to(a0[0] + (a1[0] - a0[0]) * 0.3 + w_, a0[1] + (a1[1] - a0[1]) * 0.3, a0[0] + (a1[0] - a0[0]) * 0.6 - w_, a0[1] + (a1[1] - a0[1]) * 0.6, *a1)
+            ctx.set_source_rgba(0.35, 0.12, 0.03, rndp.uniform(0.05, 0.13)); ctx.set_line_width(rndp.uniform(1.0, 3.0)); ctx.stroke()
     for i in range(-14, 15):
         xb = VP[0] + i * 120
         p0 = (xb, FLOOR)
@@ -316,6 +326,15 @@ def cat_bed(ctx, lf, cx=1720, cy=FLOOR + 80):
         ctx.select_font_face("Lilita One"); ctx.set_font_size(30 + 10 * k); ctx.show_text("z"); ctx.restore()
 
 
+def god_rays(ctx, lf):
+    """soft beams of light from the window down to the floor"""
+    for k, (x0, x1) in enumerate(((210, 330), (360, 470), (480, 560))):
+        a = 0.10 + 0.02 * math.sin(lf * 0.04 + k)
+        g = cairo.LinearGradient(0, 560, 0, FLOOR + 380)
+        g.add_color_stop_rgba(0, 1, 0.95, 0.75, a); g.add_color_stop_rgba(1, 1, 0.95, 0.75, 0)
+        poly(ctx, [(x0, 560), (x1, 560), (x1 + 520, FLOOR + 380), (x0 + 300, FLOOR + 380)]); ctx.set_source(g); ctx.fill()
+
+
 def light_patch(ctx, lf):
     """warm window light on the floor (perspective) + dust motes"""
     pts = [(260, FLOOR + 10), (600, FLOOR + 10), (980, FLOOR + 380), (380, FLOOR + 380)]
@@ -347,6 +366,7 @@ def hall(ctx, lf):
     hooks(ctx, lf)
     door(ctx, lf)
     light_patch(ctx, lf)
+    god_rays(ctx, lf)
     rug(ctx)
     bench(ctx, lf=lf)
     boot_tray(ctx)

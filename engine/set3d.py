@@ -272,23 +272,52 @@ def bench(ctx, x=230, w=420, top=FLOOR - 190, lf=0):
     sphere(ctx, x + 360, top - 36, 30, hx('ff3b7a'))
 
 
-def door(ctx, lf, x=1560, w=300, top=820):
+def door(ctx, lf, x=1560, w=300, top=820, open_=0.0):
     soft_shadow(ctx, lambda c, s: rrect(c, x - 30 - s / 2, top - 30 - s / 2, w + 60 + s, FLOOR - top + 30 + s, 10), 12, 0, 0.3)
     rrect(ctx, x - 30, top - 30, w + 60, FLOOR - top + 30, 10)
     lin(ctx, 0, top, 0, FLOOR, [(0, hx('ffffff')), (1, hx('ead4c2'))]); ctx.fill()
-    ctx.rectangle(x, top, w, FLOOR - top)
-    lin(ctx, x, 0, x + w, 0, [(0, hx('3fd6b0')), (0.5, hx('1fb592')), (1, hx('0b7a64'))]); ctx.fill()
+    if open_ > 0:   # snowy morning outside the open doorway
+        ctx.save(); ctx.rectangle(x, top, w, FLOOR - top); ctx.clip()
+        lin(ctx, 0, top, 0, FLOOR, [(0, hx('7fd0ff')), (0.65, hx('d6f1ff')), (1, hx('ffffff'))]); ctx.paint()
+        for (px, ph, c) in ((x + 60, 300, hx('1f9e5a')), (x + 210, 380, hx('17874c'))):
+            poly(ctx, [(px - 80, FLOOR - 150), (px, FLOOR - 150 - ph), (px + 80, FLOOR - 150)])
+            lin(ctx, px - 80, 0, px + 80, 0, [(0, mix(c, (1, 1, 1), 0.25)), (1, mix(c, (0, 0.1, 0.1), 0.3))]); ctx.fill()
+            sphere(ctx, px, FLOOR - 150 - ph * 0.55, 26, hx('ffffff'), 0.9)
+        ctx.save(); ctx.translate(x + w / 2, FLOOR + 40); ctx.scale(1, 0.35)
+        ctx.arc(0, 0, w * 1.1, 0, 2 * math.pi); ctx.restore()
+        lin(ctx, 0, FLOOR - 200, 0, FLOOR, [(0, hx('ffffff')), (1, hx('cfe6ff'))]); ctx.fill()
+        rnd = random.Random(9)
+        for k in range(22):
+            sx = x + (rnd.uniform(0, w) + 10 * math.sin(lf * 0.05 + k)) % w
+            sy = top + (rnd.uniform(0, FLOOR - top) + lf * 3.0 * rnd.uniform(0.6, 1.2)) % (FLOOR - top)
+            ctx.arc(sx, sy, rnd.uniform(3, 6), 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill()
+        ctx.restore()
+        # cold light spilling onto the floor
+        g = cairo.LinearGradient(0, FLOOR, 0, FLOOR + 300)
+        g.add_color_stop_rgba(0, 0.8, 0.92, 1, 0.35 * open_); g.add_color_stop_rgba(1, 0.8, 0.92, 1, 0)
+        poly(ctx, [(x, FLOOR), (x + w, FLOOR), (x + w + 160, FLOOR + 300), (x - 120, FLOOR + 300)]); ctx.set_source(g); ctx.fill()
+    # door leaf, hinged on the right: swings toward the camera and narrows as it opens
+    lw_ = w * (1 - 0.84 * open_)
+    x0 = x + w - lw_
+    ctx.save()
+    poly(ctx, [(x0, top - 14 * open_), (x + w, top), (x + w, FLOOR), (x0, FLOOR + 14 * open_)])
+    ctx.clip_preserve()
+    lin(ctx, x0, 0, x + w, 0, [(0, hx('3fd6b0')), (0.5, hx('1fb592')), (1, hx('0b7a64'))]); ctx.fill()
+    ctx.translate(x0, 0); ctx.scale(lw_ / w, 1); ctx.translate(-x, 0)
     for (py, ph) in ((top + 50, 260), (top + 360, 290)):
         rrect(ctx, x + 40, py, w - 80, ph, 12)
         lin(ctx, x + 40, py, x + w - 40, py + ph, [(0, (1, 1, 1, 0.3)), (0.5, (1, 1, 1, 0)), (1, (0, 0.2, 0.2, 0.3))]); ctx.fill()
-    sphere(ctx, x + 40, top + 390, 18, hx('ffd23f'))
-    # wreath (torus of spheres)
-    for k in range(18):
-        a = k / 18 * 2 * math.pi
-        sphere(ctx, x + w / 2 + 70 * math.cos(a), top + 150 + 70 * math.sin(a), 24, hx('1fa35a') if k % 3 else hx('2fcc6e'))
-    for k in range(5):
-        a = k / 5 * 2 * math.pi + 0.3
-        sphere(ctx, x + w / 2 + 72 * math.cos(a), top + 150 + 72 * math.sin(a), 10, hx('ff2d55'))
+    ctx.restore()
+    if open_ < 0.5:
+        ctx.save(); ctx.translate(x0, 0); ctx.scale(lw_ / w, 1); ctx.translate(-x, 0)
+        sphere(ctx, x + 40, top + 390, 18, hx('ffd23f'))
+        for k in range(18):
+            a = k / 18 * 2 * math.pi
+            sphere(ctx, x + w / 2 + 70 * math.cos(a), top + 150 + 70 * math.sin(a), 24, hx('1fa35a') if k % 3 else hx('2fcc6e'))
+        for k in range(5):
+            a = k / 5 * 2 * math.pi + 0.3
+            sphere(ctx, x + w / 2 + 72 * math.cos(a), top + 150 + 72 * math.sin(a), 10, hx('ff2d55'))
+        ctx.restore()
 
 
 def rug(ctx, cx=760, cy=FLOOR + 140, rx=560, ry=120, col=hx('b07cff')):
@@ -357,14 +386,14 @@ def boot_tray(ctx, x=1300):
         lin(ctx, 0, FLOOR - 40, 0, FLOOR - 6, [(0, hx('b06a36')), (1, hx('5a2e14'))]); ctx.fill()
 
 
-def hall(ctx, lf):
+def hall(ctx, lf, door_open=0.0):
     shell(ctx, lf)
     window(ctx, lf)
     frame_pic(ctx, 680, 520, 170, 210, hx('9a5cff'), lambda c, x, y: heart(c, x, y, 1.0))
     frame_pic(ctx, 900, 470, 190, 250, hx('2f8bff'), lambda c, x, y: sphere(c, x, y, 40, hx('ffc93c')))
     frame_pic(ctx, 1150, 560, 150, 180, hx('ff4fa0'), lambda c, x, y: [sphere(c, x + dx, y, 16, hx('ff8a3d')) for dx in (-34, 0, 34)])
     hooks(ctx, lf)
-    door(ctx, lf)
+    door(ctx, lf, open_=door_open)
     light_patch(ctx, lf)
     god_rays(ctx, lf)
     rug(ctx)

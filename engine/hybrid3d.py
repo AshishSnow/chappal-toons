@@ -12,6 +12,7 @@ import sketch, soft3d
 from eng3 import W, H
 
 SAT = 1.10        # colour boost for the set
+_TEX = []
 REAL = [True]     # photographic texture + grade on the set
 DOF = 3.4         # background depth-of-field blur (px sigma)
 
@@ -48,10 +49,12 @@ def grade_bg(s, floor_y=None):
         # ceiling corner falls off too (room depth)
         img *= 1 - 0.18 * np.clip((420 - yy) / 420, 0, 1) ** 1.5
     if REAL[0]:   # photographic realism: plaster/wood micro-texture, soft mottling, filmic grade
-        rng = np.random.default_rng(1)
-        fine = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
-        fine = cv2.resize(cv2.GaussianBlur(fine, (0, 0), 0.8), (W, H))
-        mott = cv2.resize(cv2.GaussianBlur(rng.normal(0, 1, (H // 16, W // 16)).astype(np.float32), (0, 0), 2), (W, H))
+        if not _TEX:
+            rng = np.random.default_rng(1)
+            fine = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
+            _TEX.append(cv2.resize(cv2.GaussianBlur(fine, (0, 0), 0.8), (W, H)))
+            _TEX.append(cv2.resize(cv2.GaussianBlur(rng.normal(0, 1, (H // 16, W // 16)).astype(np.float32), (0, 0), 2), (W, H)))
+        fine, mott = _TEX
         img *= (1 + 0.035 * fine + 0.05 * mott)[..., None]
         lum = img.mean(2, keepdims=True)
         img = lum + (img - lum) * 0.92                         # a touch less cartoon-saturated

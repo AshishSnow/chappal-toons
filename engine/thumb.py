@@ -4,7 +4,7 @@ usage: python3 thumb.py scenesNN FRAME "LINE ONE" "LINE TWO" out/<slug>_thumb.jp
 The hook frame is rendered WITHOUT its caption card, zoomed so the character fills the lower 2/3."""
 import sys, importlib
 import cairo, numpy as np, cv2
-from eng3 import W, H, hx, text, setc, OUT
+from eng3 import W, H, hx, text, setc, OUT, TITLE_FONT
 
 mod, fr, l1, l2, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
 acc = hx(sys.argv[6]) if len(sys.argv) > 6 else hx('ffc93c')
@@ -29,8 +29,8 @@ ctx = cairo.Context(s)
 g = cairo.LinearGradient(0, 0, 0, 900)
 g.add_color_stop_rgba(0, 0.05, 0.03, 0.1, 0.55); g.add_color_stop_rgba(1, 0.05, 0.03, 0.1, 0)
 ctx.set_source(g); ctx.rectangle(0, 0, W, 900); ctx.fill()
-text(ctx, l1, W / 2, 420, 150, (1, 1, 1), ow=22, maxw=900)
-text(ctx, l2, W / 2, 590, 170, acc, ow=24, maxw=900, ang=-0.03)
+text(ctx, l1, W / 2, 420, 160, (1, 1, 1), ow=22, maxw=900, font=TITLE_FONT)
+text(ctx, l2, W / 2, 590, 180, acc, ow=24, maxw=900, ang=-0.03, font=TITLE_FONT)
 s.write_to_png(out + '.png')
 cv2.imwrite(out, cv2.imread(out + '.png'), [cv2.IMWRITE_JPEG_QUALITY, 92])
 import os; os.remove(out + '.png')

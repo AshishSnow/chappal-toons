@@ -3,6 +3,7 @@ import cairo, math, random
 W, H = 1080, 1920
 OUT = (0.07, 0.04, 0.10)
 FONT = "Noto Sans CJK JP Black"
+TITLE_FONT = "Lilita One"   # round, heavy, free for commercial use (OFL) - engine/fonts, install to ~/.local/share/fonts
 
 
 def hx(s, a=None):

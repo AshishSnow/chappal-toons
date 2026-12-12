@@ -1,0 +1,353 @@
+"""3D-look sets for the HYBRID style (sketch characters in front of a vibrant, volumetric room).
+Real perspective (vanishing point), boxes with top/front faces, recessed window, cast shadows, floor sheen.
+Drawn with plain cairo gradients (no pencil line) so it reads as a rendered 3D set; world coords match the
+2D hallway (FLOOR 1560) so existing character blocking still works."""
+import cairo, math, random
+from eng3 import hx
+
+FLOOR = 1560
+VP = (1000, 1050)          # vanishing point (eye level)
+BACK = (120, 1880)         # back wall x-range
+TOP = 260                  # back wall top (ceiling line)
+
+
+def rgb(c, a=1.0):
+    return (c[0], c[1], c[2], a)
+
+
+def mix(c, d, t):
+    return tuple(c[i] + (d[i] - c[i]) * t for i in range(3))
+
+
+def lin(ctx, x0, y0, x1, y1, stops):
+    g = cairo.LinearGradient(x0, y0, x1, y1)
+    for t, c in stops:
+        g.add_color_stop_rgba(t, *rgb(c) if len(c) == 3 else c)
+    ctx.set_source(g)
+
+
+def poly(ctx, pts):
+    ctx.new_path(); ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.close_path()
+
+
+def rrect(ctx, x, y, w, h, r):
+    r = min(r, w / 2, h / 2)
+    ctx.new_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0); ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi); ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+def soft_shadow(ctx, path_fn, dx=14, dy=18, a=0.22, n=6, spread=10):
+    """fake blurred cast shadow: the shape drawn n times, growing and fading"""
+    for i in range(n):
+        k = i / max(1, n - 1)
+        ctx.save(); ctx.translate(dx, dy)
+        path_fn(ctx, spread * k)
+        ctx.set_source_rgba(0.25, 0.08, 0.2, a / n * (1.6 - k)); ctx.fill()
+        ctx.restore()
+
+
+def toward_vp(p, t):
+    """point p moved a fraction t toward the camera (away from the vanishing point)"""
+    return (p[0] + (p[0] - VP[0]) * t, p[1] + (p[1] - VP[1]) * t)
+
+
+def outline(ctx, w=3.0, col=(0.32, 0.16, 0.2, 0.55)):
+    ctx.set_source_rgba(*col); ctx.set_line_width(w); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke()
+
+
+# ------------------------------------------------------------------ room shell
+WALL = hx('ffb38a'); WALL_HI = hx('ffd9a8'); WAIN = hx('fff1d6'); FLOORC = hx('d98a4e'); SIDE = hx('ff8f7a')
+
+
+def shell(ctx, lf):
+    L, R = BACK
+    far = 6000
+    # side walls + ceiling + floor as perspective trapezoids
+    lin(ctx, -far, 0, L, 0, [(0, mix(SIDE, (0.3, 0.1, 0.2), 0.35)), (1, SIDE)])
+    poly(ctx, [(L, TOP), (L, FLOOR), toward_vp((L, FLOOR), 3), toward_vp((L, TOP), 3)]); ctx.fill()
+    lin(ctx, R, 0, R + far, 0, [(0, SIDE), (1, mix(SIDE, (0.3, 0.1, 0.2), 0.35))])
+    poly(ctx, [(R, TOP), (R, FLOOR), toward_vp((R, FLOOR), 3), toward_vp((R, TOP), 3)]); ctx.fill()
+    lin(ctx, 0, TOP, 0, TOP - 600, [(0, hx('fff3e0')), (1, hx('ffd2b0'))])
+    poly(ctx, [(L, TOP), (R, TOP), toward_vp((R, TOP), 3), toward_vp((L, TOP), 3)]); ctx.fill()
+    # back wall: warm gradient lit from the window (left)
+    g = cairo.RadialGradient(420, 700, 50, 700, 900, 1500)
+    g.add_color_stop_rgba(0, *WALL_HI, 1); g.add_color_stop_rgba(0.55, *WALL, 1); g.add_color_stop_rgba(1, *mix(WALL, (0.55, 0.2, 0.3), 0.3), 1)
+    ctx.set_source(g); ctx.rectangle(L, TOP, R - L, FLOOR - TOP); ctx.fill()
+    # wallpaper: little soft stars
+    rnd = random.Random(7)
+    for i in range(46):
+        x, y = rnd.uniform(L + 30, R - 30), rnd.uniform(TOP + 40, 1080)
+        r = rnd.uniform(7, 12)
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rnd.uniform(0, 1))
+        ctx.new_path()
+        for k in range(10):
+            a = k * math.pi / 5; rr = r if k % 2 == 0 else r * 0.45
+            ctx.line_to(rr * math.cos(a), rr * math.sin(a))
+        ctx.close_path(); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.fill(); ctx.restore()
+    # wainscot with raised 3D panels
+    wy = 1120
+    lin(ctx, 0, wy, 0, FLOOR, [(0, WAIN), (1, mix(WAIN, (0.85, 0.6, 0.55), 0.35))])
+    ctx.rectangle(L, wy, R - L, FLOOR - wy); ctx.fill()
+    lin(ctx, 0, wy - 16, 0, wy + 14, [(0, hx('ffffff')), (1, mix(WAIN, (0.7, 0.45, 0.4), 0.4))])     # chair rail
+    ctx.rectangle(L, wy - 16, R - L, 30); ctx.fill()
+    x = L + 40
+    while x < R - 160:
+        w_ = 190
+        rrect(ctx, x, wy + 50, w_, FLOOR - wy - 140, 10)
+        lin(ctx, x, wy + 50, x + w_, FLOOR - 90, [(0, (1, 1, 1, 0.55)), (0.5, (1, 1, 1, 0.0)), (1, (0.55, 0.3, 0.3, 0.28))])
+        ctx.fill_preserve(); outline(ctx, 2.0, (0.55, 0.32, 0.3, 0.35))
+        x += w_ + 40
+    # baseboard (box: top face + front)
+    lin(ctx, 0, FLOOR - 60, 0, FLOOR, [(0, hx('ffffff')), (1, hx('e9cdb8'))])
+    ctx.rectangle(L, FLOOR - 60, R - L, 60); ctx.fill()
+    # floor: planks converging to the vanishing point + sheen
+    fl_pts = [(L, FLOOR), (R, FLOOR), toward_vp((R, FLOOR), 3), toward_vp((L, FLOOR), 3)]
+    lin(ctx, 0, FLOOR, 0, FLOOR + 900, [(0, mix(FLOORC, (0.45, 0.18, 0.1), 0.35)), (0.35, FLOORC), (1, mix(FLOORC, (1, 0.8, 0.55), 0.15))])
+    poly(ctx, fl_pts); ctx.fill()
+    ctx.save(); poly(ctx, fl_pts); ctx.clip()
+    for i in range(-14, 15):
+        xb = VP[0] + i * 120
+        p0 = (xb, FLOOR)
+        p1 = toward_vp(p0, 3)
+        ctx.move_to(*p0); ctx.line_to(*p1)
+        ctx.set_source_rgba(0.45, 0.17, 0.08, 0.35); ctx.set_line_width(3); ctx.stroke()
+    for j, d in enumerate((40, 110, 210, 350, 540, 800)):   # plank end joints (staggered)
+        y = FLOOR + d
+        for i in range(-14, 15):
+            if (i + j) % 3:
+                continue
+            t = (y - FLOOR) / (FLOOR - VP[1])
+            xa = VP[0] + i * 120 * (1 + t); xb = VP[0] + (i + 1) * 120 * (1 + t)
+            ctx.move_to(xa, y); ctx.line_to(xb, y)
+        ctx.set_source_rgba(0.45, 0.17, 0.08, 0.25); ctx.set_line_width(2.5); ctx.stroke()
+    # glossy sheen streak under the window
+    g = cairo.RadialGradient(420, FLOOR + 260, 20, 420, FLOOR + 260, 520)
+    g.add_color_stop_rgba(0, 1, 0.95, 0.8, 0.35); g.add_color_stop_rgba(1, 1, 0.95, 0.8, 0)
+    ctx.set_source(g); ctx.paint()
+    ctx.restore()
+    # room-corner ambient occlusion
+    for x0 in (L, R):
+        g = cairo.LinearGradient(x0 - 60, 0, x0 + 60, 0)
+        g.add_color_stop_rgba(0, 0.3, 0.08, 0.15, 0); g.add_color_stop_rgba(0.5, 0.3, 0.08, 0.15, 0.22); g.add_color_stop_rgba(1, 0.3, 0.08, 0.15, 0)
+        ctx.set_source(g); ctx.rectangle(x0 - 60, TOP, 120, FLOOR - TOP); ctx.fill()
+    g = cairo.LinearGradient(0, FLOOR - 50, 0, FLOOR + 40)
+    g.add_color_stop_rgba(0, 0.3, 0.08, 0.15, 0); g.add_color_stop_rgba(0.6, 0.3, 0.08, 0.15, 0.28); g.add_color_stop_rgba(1, 0.3, 0.08, 0.15, 0)
+    ctx.set_source(g); ctx.rectangle(L, FLOOR - 50, R - L, 90); ctx.fill()
+
+
+# ------------------------------------------------------------------ props
+def window(ctx, lf, x=190, y=520, w=380, h=520):
+    d = 34   # recess depth
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 26 - s / 2, y - 26 - s / 2, w + 52 + s, h + 52 + s, 16), 10, 14, 0.3)
+    rrect(ctx, x - 26, y - 26, w + 52, h + 52, 16)
+    lin(ctx, x, y - 26, x, y + h + 26, [(0, hx('ffffff')), (1, hx('f0dccb'))]); ctx.fill()
+    # sky + snowy hill inside
+    ctx.save(); ctx.rectangle(x, y, w, h); ctx.clip()
+    lin(ctx, 0, y, 0, y + h, [(0, hx('5ec8ff')), (0.7, hx('bfeaff')), (1, hx('ffffff'))]); ctx.paint()
+    ctx.arc(x + w * 0.75, y + 110, 60, 0, 2 * math.pi)
+    g = cairo.RadialGradient(x + w * 0.75, y + 110, 0, x + w * 0.75, y + 110, 120)
+    g.add_color_stop_rgba(0, 1, 0.98, 0.85, 1); g.add_color_stop_rgba(1, 1, 0.98, 0.85, 0)
+    ctx.set_source(g); ctx.paint()
+    for (px, ph, c) in ((x + 90, 230, hx('1f9e5a')), (x + 230, 300, hx('17874c'))):
+        poly(ctx, [(px - 70, y + h - 60), (px, y + h - 60 - ph), (px + 70, y + h - 60)])
+        lin(ctx, px - 70, 0, px + 70, 0, [(0, mix(c, (1, 1, 1), 0.25)), (1, mix(c, (0, 0.1, 0.1), 0.3))]); ctx.fill()
+    ctx.arc(x + w / 2, y + h + 140, w * 0.85, 0, 2 * math.pi)
+    lin(ctx, 0, y + h - 120, 0, y + h, [(0, hx('ffffff')), (1, hx('d7ecff'))]); ctx.fill()
+    rnd = random.Random(3)
+    for k in range(26):
+        sx = x + (rnd.uniform(0, w) + 12 * math.sin(lf * 0.05 + k)) % w
+        sy = y + (rnd.uniform(0, h) + lf * 3.2 * rnd.uniform(0.6, 1.2)) % h
+        ctx.arc(sx, sy, rnd.uniform(3, 6), 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill()
+    ctx.restore()
+    # recess inner faces (depth)
+    poly(ctx, [(x, y), (x + w, y), (x + w - d, y + d), (x + d, y + d)]); ctx.set_source_rgba(0.55, 0.35, 0.35, 0.35); ctx.fill()
+    poly(ctx, [(x, y), (x + d, y + d), (x + d, y + h), (x, y + h)]); ctx.set_source_rgba(0.55, 0.35, 0.35, 0.22); ctx.fill()
+    # mullions
+    for (a0, a1) in (((x + w / 2, y), (x + w / 2, y + h)), ((x, y + h * 0.45), (x + w, y + h * 0.45))):
+        ctx.move_to(*a0); ctx.line_to(*a1); ctx.set_source_rgba(1, 1, 1, 1); ctx.set_line_width(16); ctx.stroke()
+    # sill: a box (top face + front face)
+    poly(ctx, [(x - 46, y + h + 20), (x + w + 46, y + h + 20), (x + w + 66, y + h + 46), (x - 66, y + h + 46)])
+    lin(ctx, 0, y + h + 20, 0, y + h + 46, [(0, hx('ffffff')), (1, hx('f3e4d6'))]); ctx.fill()
+    ctx.rectangle(x - 66, y + h + 46, w + 132, 26)
+    lin(ctx, 0, y + h + 46, 0, y + h + 72, [(0, hx('e8cdb8')), (1, hx('c99f8c'))]); ctx.fill()
+    # little potted plant on the sill
+    pot(ctx, x + w - 40, y + h + 22, 0.75, lf)
+
+
+def pot(ctx, x, y, s, lf):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    for k, a in enumerate((-0.7, -0.25, 0.2, 0.65)):
+        ctx.save(); ctx.translate(0, -70); ctx.rotate(a + 0.04 * math.sin(lf * 0.1 + k))
+        ctx.new_path(); ctx.move_to(0, 0); ctx.curve_to(-40, -60, -20, -130, 0, -150); ctx.curve_to(20, -130, 40, -60, 0, 0)
+        lin(ctx, -40, 0, 40, 0, [(0, hx('5fe08a')), (1, hx('15884a'))]); ctx.fill()
+        ctx.restore()
+    ctx.new_path(); ctx.move_to(-48, -80); ctx.line_to(48, -80); ctx.line_to(36, 0); ctx.line_to(-36, 0); ctx.close_path()
+    lin(ctx, -48, 0, 48, 0, [(0, hx('ff9a6a')), (0.45, hx('ff6a3d')), (1, hx('b83a2a'))]); ctx.fill()
+    ctx.save(); ctx.translate(0, -80); ctx.scale(1, 0.22); ctx.arc(0, 0, 48, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgba(*hx('6a3020'), 1); ctx.fill()
+    ctx.restore()
+
+
+def frame_pic(ctx, x, y, w, h, col, inner):
+    soft_shadow(ctx, lambda c, s: rrect(c, x - s / 2, y - s / 2, w + s, h + s, 8), 12, 16, 0.35)
+    rrect(ctx, x, y, w, h, 8)
+    lin(ctx, x, y, x + w, y + h, [(0, mix(col, (1, 1, 1), 0.45)), (0.5, col), (1, mix(col, (0.2, 0, 0.2), 0.35))]); ctx.fill()
+    rrect(ctx, x + 18, y + 18, w - 36, h - 36, 4)
+    lin(ctx, x, y, x, y + h, [(0, hx('fffaf0')), (1, hx('ffe9d2'))]); ctx.fill()
+    inner(ctx, x + w / 2, y + h / 2)
+    # glass glint
+    poly(ctx, [(x + 24, y + 24), (x + w * 0.45, y + 24), (x + 24, y + h * 0.5)]); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
+
+
+def heart(ctx, cx, cy, s=1.0, col=hx('ff3b7a')):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s)
+    ctx.new_path(); ctx.move_to(0, 22); ctx.curve_to(-50, -10, -26, -46, 0, -20); ctx.curve_to(26, -46, 50, -10, 0, 22)
+    g = cairo.RadialGradient(-12, -14, 2, 0, 0, 44); g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.5), 1); g.add_color_stop_rgba(1, *col, 1)
+    ctx.set_source(g); ctx.fill(); ctx.restore()
+
+
+def sphere(ctx, cx, cy, r, col, a=1.0):
+    g = cairo.RadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.08, cx, cy, r * 1.05)
+    g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.6), a); g.add_color_stop_rgba(0.5, *col, a); g.add_color_stop_rgba(1, *mix(col, (0.2, 0, 0.25), 0.4), a)
+    ctx.arc(cx, cy, r, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+
+
+def hooks(ctx, lf, x=1090, y=980, w=380):
+    soft_shadow(ctx, lambda c, s: rrect(c, x - s / 2, y - s / 2, w + s, 40 + s, 10), 10, 16, 0.35)
+    rrect(ctx, x, y, w, 40, 10)
+    lin(ctx, 0, y, 0, y + 40, [(0, hx('e9a66a')), (0.4, hx('c47a42')), (1, hx('8a4f28'))]); ctx.fill()
+    sw = 5 * math.sin(lf * 0.08)
+    # red puffy coat (shaded, quilted)
+    ctx.save(); ctx.translate(x + 70, y + 40); ctx.rotate(math.radians(sw * 0.4))
+    soft_shadow(ctx, lambda c, s: poly(c, [(-10, 0), (-90 - s, 260 + s), (90 + s, 260 + s), (10, 0)]), 16, 10, 0.3)
+    ctx.new_path(); ctx.move_to(-14, 0); ctx.curve_to(-60, 40, -100, 160, -92, 262); ctx.line_to(92, 262); ctx.curve_to(100, 160, 60, 40, 14, 0); ctx.close_path()
+    lin(ctx, -100, 0, 100, 0, [(0, hx('ff7a8a')), (0.4, hx('ff2d55')), (1, hx('a8103a'))]); ctx.fill()
+    for k in range(4):
+        ctx.move_to(-80 + 4 * k, 70 + 50 * k); ctx.curve_to(-30, 80 + 50 * k, 30, 80 + 50 * k, 80 - 4 * k, 70 + 50 * k)
+        ctx.set_source_rgba(0.55, 0.02, 0.15, 0.45); ctx.set_line_width(5); ctx.stroke()
+    ctx.restore()
+    # green scarf
+    ctx.save(); ctx.translate(x + 300, y + 40); ctx.rotate(math.radians(-sw * 0.5))
+    ctx.new_path(); ctx.move_to(-30, 0); ctx.line_to(30, 0); ctx.line_to(40, 210); ctx.line_to(-20, 210); ctx.close_path()
+    lin(ctx, -30, 0, 40, 0, [(0, hx('5fe08a')), (1, hx('118a48'))]); ctx.fill()
+    for k in range(5):
+        ctx.move_to(-20 + 4 * k, 230); ctx.line_to(-20 + 4 * k + 6, 200); ctx.set_source_rgba(*hx('118a48'), 1); ctx.set_line_width(6); ctx.stroke()
+    ctx.restore()
+    # blue beanie with pompom
+    sphere(ctx, x + 190, y + 90, 46, hx('2f8bff'))
+    sphere(ctx, x + 190, y + 38, 20, hx('ffffff'))
+    for k in range(4):
+        sphere(ctx, x + 30 + k * 105, y + 20, 11, hx('ffd23f'))
+
+
+def bench(ctx, x=230, w=420, top=FLOOR - 190, lf=0):
+    soft_shadow(ctx, lambda c, s: poly(c, [(x - s, FLOOR - 4), (x + w + s, FLOOR - 4), (x + w + 30 + s, FLOOR + 30 + s), (x - 30 - s, FLOOR + 30 + s)]), 0, 0, 0.5)
+    for lx in (x + 30, x + w - 60):   # legs (boxes)
+        ctx.rectangle(lx, top + 40, 30, FLOOR - top - 40)
+        lin(ctx, lx, 0, lx + 30, 0, [(0, hx('d48a50')), (1, hx('7a4320'))]); ctx.fill()
+    d = 46
+    poly(ctx, [(x, top), (x + w, top), (x + w + 24, top + d * 0.5), (x - 24, top + d * 0.5)])   # top face
+    lin(ctx, 0, top, 0, top + d * 0.5, [(0, hx('f7c08a')), (1, hx('e09a5c'))]); ctx.fill()
+    ctx.rectangle(x - 24, top + d * 0.5, w + 48, 30)                                            # front face
+    lin(ctx, 0, top + d * 0.5, 0, top + d * 0.5 + 30, [(0, hx('c47a42')), (1, hx('8a4f28'))]); ctx.fill()
+    # cushions + a pile of hats
+    for cx, cy, col in ((x + 110, top - 20, hx('ffb02e')), (x + 260, top - 18, hx('9a5cff'))):
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.55)
+        sphere(ctx, 0, 0, 80, col); ctx.restore()
+    sphere(ctx, x + 360, top - 36, 30, hx('ff3b7a'))
+
+
+def door(ctx, lf, x=1560, w=300, top=820):
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 30 - s / 2, top - 30 - s / 2, w + 60 + s, FLOOR - top + 30 + s, 10), 12, 0, 0.3)
+    rrect(ctx, x - 30, top - 30, w + 60, FLOOR - top + 30, 10)
+    lin(ctx, 0, top, 0, FLOOR, [(0, hx('ffffff')), (1, hx('ead4c2'))]); ctx.fill()
+    ctx.rectangle(x, top, w, FLOOR - top)
+    lin(ctx, x, 0, x + w, 0, [(0, hx('3fd6b0')), (0.5, hx('1fb592')), (1, hx('0b7a64'))]); ctx.fill()
+    for (py, ph) in ((top + 50, 260), (top + 360, 290)):
+        rrect(ctx, x + 40, py, w - 80, ph, 12)
+        lin(ctx, x + 40, py, x + w - 40, py + ph, [(0, (1, 1, 1, 0.3)), (0.5, (1, 1, 1, 0)), (1, (0, 0.2, 0.2, 0.3))]); ctx.fill()
+    sphere(ctx, x + 40, top + 390, 18, hx('ffd23f'))
+    # wreath (torus of spheres)
+    for k in range(18):
+        a = k / 18 * 2 * math.pi
+        sphere(ctx, x + w / 2 + 70 * math.cos(a), top + 150 + 70 * math.sin(a), 24, hx('1fa35a') if k % 3 else hx('2fcc6e'))
+    for k in range(5):
+        a = k / 5 * 2 * math.pi + 0.3
+        sphere(ctx, x + w / 2 + 72 * math.cos(a), top + 150 + 72 * math.sin(a), 10, hx('ff2d55'))
+
+
+def rug(ctx, cx=760, cy=FLOOR + 140, rx=560, ry=120, col=hx('b07cff')):
+    ctx.save(); ctx.translate(cx, cy + 10); ctx.scale(1, ry / rx); ctx.arc(0, 0, rx, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgba(*mix(col, (0.25, 0.05, 0.3), 0.5), 1); ctx.fill()                     # thickness
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx)
+    g = cairo.RadialGradient(-rx * 0.3, -rx * 0.3, 10, 0, 0, rx)
+    g.add_color_stop_rgba(0, *mix(col, (1, 1, 1), 0.4), 1); g.add_color_stop_rgba(1, *col, 1)
+    ctx.arc(0, 0, rx, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    ctx.arc(0, 0, rx * 0.72, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.22); ctx.set_line_width(14); ctx.stroke()
+    ctx.restore()
+
+
+def cat_bed(ctx, lf, cx=1720, cy=FLOOR + 80):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.32)
+    sphere(ctx, 0, 0, 150, hx('5ac8ff')); sphere(ctx, 0, -20, 110, hx('b8ecff'))
+    ctx.restore()
+    # sleeping orange cat: body + head spheres, breathing
+    br = 1 + 0.03 * math.sin(lf * 0.15)
+    ctx.save(); ctx.translate(cx, cy - 34); ctx.scale(br, 0.62 * br); sphere(ctx, 0, 0, 90, hx('ffa53d')); ctx.restore()
+    sphere(ctx, cx + 70, cy - 52, 46, hx('ffb355'))
+    for ex in (-1, 1):
+        poly(ctx, [(cx + 70 + ex * 18 - 14, cy - 82), (cx + 70 + ex * 30, cy - 112), (cx + 70 + ex * 38, cy - 76)])
+        ctx.set_source_rgba(*hx('f08a20'), 1); ctx.fill()
+        ctx.move_to(cx + 70 + ex * 16 - 8, cy - 54); ctx.curve_to(cx + 70 + ex * 16 - 4, cy - 48, cx + 70 + ex * 16 + 4, cy - 48, cx + 70 + ex * 16 + 8, cy - 54)
+        ctx.set_source_rgba(0.3, 0.12, 0.05, 0.9); ctx.set_line_width(3.5); ctx.stroke()
+    t = math.sin(lf * 0.12)
+    ctx.move_to(cx - 80, cy - 20); ctx.curve_to(cx - 140, cy - 30 + 25 * t, cx - 150, cy - 80 - 25 * t, cx - 110 + 20 * t, cy - 110)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*hx('f08a20'), 1); ctx.set_line_width(22); ctx.stroke()
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    # zzz
+    for k in range(3):
+        ph = (lf * 0.02 + k / 3) % 1
+        ctx.save(); ctx.translate(cx + 120 + 30 * ph, cy - 140 - 90 * ph); ctx.set_source_rgba(1, 1, 1, 0.8 * (1 - ph))
+        ctx.select_font_face("Lilita One"); ctx.set_font_size(30 + 10 * k); ctx.show_text("z"); ctx.restore()
+
+
+def light_patch(ctx, lf):
+    """warm window light on the floor (perspective) + dust motes"""
+    pts = [(260, FLOOR + 10), (600, FLOOR + 10), (980, FLOOR + 380), (380, FLOOR + 380)]
+    g = cairo.LinearGradient(0, FLOOR, 0, FLOOR + 380)
+    g.add_color_stop_rgba(0, 1, 0.93, 0.62, 0.38); g.add_color_stop_rgba(1, 1, 0.93, 0.62, 0.12)
+    poly(ctx, pts); ctx.set_source(g); ctx.fill()
+    rnd = random.Random(11)
+    for k in range(14):
+        x = rnd.uniform(240, 900) + 20 * math.sin(lf * 0.03 + k); y = rnd.uniform(1050, FLOOR + 300) - (lf * 0.6) % 200
+        ctx.arc(x, y, rnd.uniform(2, 4), 0, 2 * math.pi); ctx.set_source_rgba(1, 0.97, 0.8, 0.55); ctx.fill()
+
+
+def boot_tray(ctx, x=1300):
+    poly(ctx, [(x, FLOOR - 6), (x + 230, FLOOR - 6), (x + 250, FLOOR + 20), (x - 20, FLOOR + 20)])
+    lin(ctx, 0, FLOOR - 6, 0, FLOOR + 20, [(0, hx('8fb6ff')), (1, hx('4a72c0'))]); ctx.fill()
+    for bx in (x + 40, x + 140):   # two brown grown-up boots
+        rrect(ctx, bx, FLOOR - 120, 46, 110, 12)
+        lin(ctx, bx, 0, bx + 46, 0, [(0, hx('c47a42')), (1, hx('6a3a1c'))]); ctx.fill()
+        rrect(ctx, bx, FLOOR - 40, 90, 34, 14)
+        lin(ctx, 0, FLOOR - 40, 0, FLOOR - 6, [(0, hx('b06a36')), (1, hx('5a2e14'))]); ctx.fill()
+
+
+def hall(ctx, lf):
+    shell(ctx, lf)
+    window(ctx, lf)
+    frame_pic(ctx, 680, 520, 170, 210, hx('9a5cff'), lambda c, x, y: heart(c, x, y, 1.0))
+    frame_pic(ctx, 900, 470, 190, 250, hx('2f8bff'), lambda c, x, y: sphere(c, x, y, 40, hx('ffc93c')))
+    frame_pic(ctx, 1150, 560, 150, 180, hx('ff4fa0'), lambda c, x, y: [sphere(c, x + dx, y, 16, hx('ff8a3d')) for dx in (-34, 0, 34)])
+    hooks(ctx, lf)
+    door(ctx, lf)
+    light_patch(ctx, lf)
+    rug(ctx)
+    bench(ctx, lf=lf)
+    boot_tray(ctx)
+    cat_bed(ctx, lf)

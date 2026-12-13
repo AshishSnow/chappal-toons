@@ -7,6 +7,7 @@ Original characters only. They mirror the 2D sketch cast (`engine/doodle.py`), s
 - **KID**: a small chubby 7-year-old boy with a big round head, round brown eyes, rosy cheeks, messy black hair with one curl on top, green knit sweater, blue trousers.
 - **MOM**: a short round-faced mom with warm brown skin, big brown eyes, dark brown hair in a low bun, small gold earrings, purple sweater, navy jeans, mustard-yellow shoes.
 - **DAD**: a stocky round-faced dad with warm brown skin, short black hair, a thick black mustache, orange sweater, dark grey trousers, brown shoes.
+- **NEIGHBOR**: a friendly round-faced man with light skin, short brown hair, round black glasses, a big cheerful smile, blue sweater, dark brown trousers, black shoes.
 
 Per-episode props (add after the DNA, same words every shot), e.g. winter_boots: "bright red snow boots with fluffy white cuffs and a thick dark sole".
 

@@ -64,19 +64,20 @@ def outline(ctx, w=3.0, col=(0.32, 0.16, 0.2, 0.55)):
 WALL = hx('ffb38a'); WALL_HI = hx('ffd9a8'); WAIN = hx('fff1d6'); FLOORC = hx('d98a4e'); SIDE = hx('ff8f7a')
 
 
-def shell(ctx, lf):
+def shell(ctx, lf, wall=None, wall_hi=None, side=None):
+    WALL_, WALL_HI_, SIDE_ = wall or WALL, wall_hi or WALL_HI, side or SIDE
     L, R = BACK
     far = 6000
     # side walls + ceiling + floor as perspective trapezoids
-    lin(ctx, -far, 0, L, 0, [(0, mix(SIDE, (0.3, 0.1, 0.2), 0.35)), (1, SIDE)])
+    lin(ctx, -far, 0, L, 0, [(0, mix(SIDE_, (0.3, 0.1, 0.2), 0.35)), (1, SIDE_)])
     poly(ctx, [(L, TOP), (L, FLOOR), toward_vp((L, FLOOR), 3), toward_vp((L, TOP), 3)]); ctx.fill()
-    lin(ctx, R, 0, R + far, 0, [(0, SIDE), (1, mix(SIDE, (0.3, 0.1, 0.2), 0.35))])
+    lin(ctx, R, 0, R + far, 0, [(0, SIDE_), (1, mix(SIDE_, (0.3, 0.1, 0.2), 0.35))])
     poly(ctx, [(R, TOP), (R, FLOOR), toward_vp((R, FLOOR), 3), toward_vp((R, TOP), 3)]); ctx.fill()
     lin(ctx, 0, TOP, 0, TOP - 600, [(0, hx('fff3e0')), (1, hx('ffd2b0'))])
     poly(ctx, [(L, TOP), (R, TOP), toward_vp((R, TOP), 3), toward_vp((L, TOP), 3)]); ctx.fill()
     # back wall: warm gradient lit from the window (left)
     g = cairo.RadialGradient(420, 700, 50, 700, 900, 1500)
-    g.add_color_stop_rgba(0, *WALL_HI, 1); g.add_color_stop_rgba(0.55, *WALL, 1); g.add_color_stop_rgba(1, *mix(WALL, (0.55, 0.2, 0.3), 0.3), 1)
+    g.add_color_stop_rgba(0, *WALL_HI_, 1); g.add_color_stop_rgba(0.55, *WALL_, 1); g.add_color_stop_rgba(1, *mix(WALL_, (0.55, 0.2, 0.3), 0.3), 1)
     ctx.set_source(g); ctx.rectangle(L, TOP, R - L, FLOOR - TOP); ctx.fill()
     # wallpaper: soft vertical stripes (paper texture is added in the grade)
     x = L
@@ -331,10 +332,12 @@ def rug(ctx, cx=760, cy=FLOOR + 140, rx=560, ry=120, col=hx('b07cff')):
     ctx.restore()
 
 
-def cat_bed(ctx, lf, cx=1720, cy=FLOOR + 80):
+def cat_bed(ctx, lf, cx=1720, cy=FLOOR + 80, cat=True):
     ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.32)
     sphere(ctx, 0, 0, 150, hx('5ac8ff')); sphere(ctx, 0, -20, 110, hx('b8ecff'))
     ctx.restore()
+    if not cat:
+        return
     # sleeping orange cat: body + head spheres, breathing
     br = 1 + 0.03 * math.sin(lf * 0.15)
     ctx.save(); ctx.translate(cx, cy - 34); ctx.scale(br, 0.62 * br); sphere(ctx, 0, 0, 90, hx('ffa53d')); ctx.restore()
@@ -400,3 +403,169 @@ def hall(ctx, lf, door_open=0.0):
     bench(ctx, lf=lf)
     boot_tray(ctx)
     cat_bed(ctx, lf)
+
+
+# ------------------------------------------------------------------ living room (Dec 2026, tangled_lights)
+def box3(ctx, x, y, w, h, d, col, ribbon=None):
+    """a gift / crate box: front face x..x+w, y..y+h, top + right faces receding by d"""
+    soft_shadow(ctx, lambda c, s: poly(c, [(x - s, y + h), (x + w + d * 0.6 + s, y + h - d * 0.4), (x + w + d + s, y + h + 14 + s), (x - 10 - s, y + h + 18 + s)]), 0, 0, 0.4)
+    poly(ctx, [(x, y), (x + w, y), (x + w + d * 0.6, y - d * 0.45), (x + d * 0.6, y - d * 0.45)])
+    lin(ctx, 0, y - d * 0.45, 0, y, [(0, mix(col, (1, 1, 1), 0.45)), (1, mix(col, (1, 1, 1), 0.2))]); ctx.fill()
+    poly(ctx, [(x + w, y), (x + w + d * 0.6, y - d * 0.45), (x + w + d * 0.6, y + h - d * 0.45), (x + w, y + h)])
+    ctx.set_source_rgba(*mix(col, (0.2, 0, 0.2), 0.4), 1); ctx.fill()
+    ctx.rectangle(x, y, w, h)
+    lin(ctx, x, 0, x + w, 0, [(0, mix(col, (1, 1, 1), 0.15)), (1, mix(col, (0.2, 0, 0.2), 0.15))]); ctx.fill()
+    if ribbon:
+        ctx.rectangle(x + w * 0.42, y, w * 0.16, h); ctx.set_source_rgba(*ribbon, 1); ctx.fill()
+        poly(ctx, [(x + w * 0.42 + d * 0.3, y - d * 0.22 - 3), (x + w * 0.58 + d * 0.3, y - d * 0.22 - 3), (x + w * 0.58, y), (x + w * 0.42, y)])
+        ctx.set_source_rgba(*mix(ribbon, (1, 1, 1), 0.3), 1); ctx.fill()
+        for e in (-1, 1):
+            ctx.save(); ctx.translate(x + w * 0.5 + d * 0.3 + e * 18, y - d * 0.25 - 10); ctx.scale(1, 0.6)
+            sphere(ctx, 0, 0, 20, ribbon); ctx.restore()
+
+
+def flames(ctx, cx, yb, w, lf):
+    rnd = random.Random(2)
+    for k in range(7):
+        u = (k / 6) * 2 - 1
+        h = (150 - 60 * abs(u)) * (0.85 + 0.25 * math.sin(lf * 0.45 + k * 1.7))
+        x = cx + u * w * 0.36 + 6 * math.sin(lf * 0.3 + k)
+        ww = w * 0.16 * (1 - 0.3 * abs(u))
+        for layer, (c0, c1, sc) in enumerate(((hx('ff4a1f'), hx('ff9a1f'), 1.0), (hx('ffb02e'), hx('fff27a'), 0.6))):
+            hh = h * sc; ww2 = ww * sc
+            ctx.new_path(); ctx.move_to(x - ww2, yb)
+            ctx.curve_to(x - ww2 * 1.2, yb - hh * 0.5, x - ww2 * 0.2 + 8 * math.sin(lf * 0.6 + k), yb - hh * 0.8, x + 6 * math.sin(lf * 0.5 + k), yb - hh)
+            ctx.curve_to(x + ww2 * 0.3, yb - hh * 0.7, x + ww2 * 1.2, yb - hh * 0.5, x + ww2, yb)
+            ctx.close_path()
+            lin(ctx, 0, yb - hh, 0, yb, [(0, c1), (1, c0)]); ctx.fill()
+    for k in range(3):   # logs
+        rrect(ctx, cx - w * 0.36 + k * w * 0.2, yb - 18 + 6 * (k % 2), w * 0.34, 34, 16)
+        lin(ctx, 0, yb - 18, 0, yb + 16, [(0, hx('a8643a')), (1, hx('4a2410'))]); ctx.fill()
+
+
+def fireplace(ctx, lf, x=700, w=420, top=1100):
+    d = 44
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 30 - s / 2, top - 40 - s / 2, w + 60 + s, FLOOR - top + 40 + s, 6), 14, 6, 0.35)
+    # brick body
+    ctx.rectangle(x, top, w, FLOOR - top)
+    lin(ctx, x, 0, x + w, 0, [(0, hx('e8603f')), (0.5, hx('d4492e')), (1, hx('a8341f'))]); ctx.fill()
+    ctx.save(); ctx.rectangle(x, top, w, FLOOR - top); ctx.clip()
+    for j, y in enumerate(range(top, FLOOR, 38)):
+        ctx.move_to(x, y); ctx.line_to(x + w, y)
+        for xx in range(x + (0 if j % 2 else 40), x + w, 80):
+            ctx.move_to(xx, y); ctx.line_to(xx, y + 38)
+    ctx.set_source_rgba(1, 0.85, 0.7, 0.55); ctx.set_line_width(4); ctx.stroke()
+    ctx.restore()
+    # firebox (arch) with fire + glow
+    fx0, fx1, fy0 = x + 80, x + w - 80, top + 150
+    ctx.new_path(); ctx.move_to(fx0, FLOOR - 30); ctx.line_to(fx0, fy0 + 60); ctx.curve_to(fx0, fy0 - 10, fx1, fy0 - 10, fx1, fy0 + 60); ctx.line_to(fx1, FLOOR - 30); ctx.close_path()
+    lin(ctx, 0, fy0, 0, FLOOR, [(0, hx('2a0e10')), (1, hx('5a2010'))]); ctx.fill()
+    flames(ctx, (fx0 + fx1) / 2, FLOOR - 40, fx1 - fx0, lf)
+    g = cairo.RadialGradient((fx0 + fx1) / 2, FLOOR - 80, 10, (fx0 + fx1) / 2, FLOOR - 80, 520)
+    fl_ = 0.32 + 0.06 * math.sin(lf * 0.5)
+    g.add_color_stop_rgba(0, 1, 0.7, 0.3, fl_); g.add_color_stop_rgba(1, 1, 0.6, 0.2, 0)
+    ctx.set_source(g); ctx.rectangle(x - 400, top - 300, w + 800, FLOOR - top + 700); ctx.fill()
+    # hearth slab on the floor (top face + front face)
+    poly(ctx, [(x - 30, FLOOR), (x + w + 30, FLOOR), (x + w + 60, FLOOR + 40), (x - 60, FLOOR + 40)])
+    lin(ctx, 0, FLOOR, 0, FLOOR + 40, [(0, hx('d8c8c0')), (1, hx('b8a49a'))]); ctx.fill()
+    ctx.rectangle(x - 60, FLOOR + 40, w + 120, 18); ctx.set_source_rgba(*hx('8a766c'), 1); ctx.fill()
+    # mantel shelf (box)
+    poly(ctx, [(x - 50, top - 30), (x + w + 50, top - 30), (x + w + 70, top - 30 + d * 0.5), (x - 70, top - 30 + d * 0.5)])
+    lin(ctx, 0, top - 30, 0, top - 8, [(0, hx('fff4e6')), (1, hx('e9d2bd'))]); ctx.fill()
+    ctx.rectangle(x - 70, top - 8, w + 140, 34)
+    lin(ctx, 0, top - 8, 0, top + 26, [(0, hx('e3c4a8')), (1, hx('a8826a'))]); ctx.fill()
+    # stockings
+    for k, (sx, col) in enumerate(((x + 40, hx('ff2d55')), (x + 170, hx('22b45a')), (x + 300, hx('2f8bff')))):
+        sw_ = 3 * math.sin(lf * 0.05 + k)
+        ctx.save(); ctx.translate(sx + 30, top + 24); ctx.rotate(math.radians(sw_))
+        ctx.new_path(); ctx.move_to(-26, 0); ctx.line_to(26, 0); ctx.line_to(26, 120); ctx.curve_to(26, 160, 70, 150, 78, 172)
+        ctx.curve_to(80, 200, 10, 206, -14, 186); ctx.curve_to(-30, 172, -26, 150, -26, 120); ctx.close_path()
+        lin(ctx, -26, 0, 80, 0, [(0, mix(col, (1, 1, 1), 0.3)), (1, mix(col, (0.2, 0, 0.2), 0.3))]); ctx.fill()
+        rrect(ctx, -32, -6, 64, 34, 12); lin(ctx, 0, -6, 0, 28, [(0, hx('ffffff')), (1, hx('dfe6ee'))]); ctx.fill()
+        ctx.restore()
+    # candles + a little clock on the mantel
+    for cx_, hh in ((x + 20, 70), (x + 60, 50)):
+        rrect(ctx, cx_ - 12, top - 30 - hh, 24, hh, 6); lin(ctx, cx_ - 12, 0, cx_ + 12, 0, [(0, hx('fffaf0')), (1, hx('e8d8c8'))]); ctx.fill()
+        fy = top - 30 - hh - 16 + 2 * math.sin(lf * 0.7 + cx_)
+        ctx.save(); ctx.translate(cx_, fy); ctx.scale(0.55, 1); sphere(ctx, 0, 0, 14, hx('ffc93c')); ctx.restore()
+        g = cairo.RadialGradient(cx_, fy, 2, cx_, fy, 60); g.add_color_stop_rgba(0, 1, 0.9, 0.5, 0.45); g.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+        ctx.set_source(g); ctx.arc(cx_, fy, 60, 0, 2 * math.pi); ctx.fill()
+    sphere(ctx, x + w - 50, top - 72, 40, hx('3fd6b0'))
+    ctx.arc(x + w - 50, top - 72, 28, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill()
+    ctx.move_to(x + w - 50, top - 72); ctx.line_to(x + w - 50, top - 92); ctx.move_to(x + w - 50, top - 72); ctx.line_to(x + w - 36, top - 72)
+    ctx.set_source_rgba(0.2, 0.1, 0.2, 1); ctx.set_line_width(4); ctx.stroke()
+
+
+def xmas_tree(ctx, lf, cx=1620, base=FLOOR - 10, star=False):
+    # skirt + trunk
+    ctx.save(); ctx.translate(cx, base + 30); ctx.scale(1, 0.26)
+    sphere(ctx, 0, 0, 230, hx('ff3b5c')); ctx.restore()
+    ctx.rectangle(cx - 26, base - 110, 52, 120); lin(ctx, cx - 26, 0, cx + 26, 0, [(0, hx('a8643a')), (1, hx('5a2e14'))]); ctx.fill()
+    tiers = ((base - 90, 250, 230), (base - 260, 205, 220), (base - 420, 160, 200), (base - 560, 110, 180))
+    rnd = random.Random(8)
+    for k, (yb, hw, h) in enumerate(tiers):
+        soft_shadow(ctx, lambda c, s, yb=yb, hw=hw, h=h: poly(c, [(cx - hw - s, yb), (cx, yb - h - s), (cx + hw + s, yb)]), 10, 14, 0.25)
+        ctx.new_path(); ctx.move_to(cx - hw, yb)
+        n_ = 6
+        for j in range(n_):      # scalloped lower edge
+            x0 = cx - hw + 2 * hw * j / n_; x1 = cx - hw + 2 * hw * (j + 1) / n_
+            ctx.curve_to(x0 + (x1 - x0) * 0.2, yb + 26, x1 - (x1 - x0) * 0.2, yb + 26, x1, yb)
+        ctx.line_to(cx, yb - h); ctx.close_path()
+        lin(ctx, cx - hw, 0, cx + hw, 0, [(0, hx('3ad07a')), (0.45, hx('19a356')), (1, hx('0b6a3a'))]); ctx.fill()
+        for j in range(5):   # needle texture strokes
+            yy = yb - h * (0.2 + 0.16 * j); ww = hw * (0.2 + 0.16 * j)
+            ctx.move_to(cx - ww * 0.9, yy + 12); ctx.curve_to(cx - ww * 0.3, yy + 22, cx + ww * 0.3, yy + 22, cx + ww * 0.9, yy + 12)
+            ctx.set_source_rgba(0.02, 0.3, 0.12, 0.35); ctx.set_line_width(4); ctx.stroke()
+    cols = (hx('ff2d55'), hx('ffc93c'), hx('2f8bff'), hx('ff5fa8'), hx('ffffff'))
+    for k, (yb, hw, h) in enumerate(tiers):
+        for j in range(3):
+            u = (j - 1) * 0.55 + rnd.uniform(-0.1, 0.1)
+            sphere(ctx, cx + u * hw * 0.75, yb - 14 + rnd.uniform(-20, 4), 17 + 3 * (k < 2), cols[(k * 3 + j) % len(cols)])
+    if star:
+        ctx.save(); ctx.translate(cx, base - 750); poly(ctx, [(46 * math.cos(math.radians(-90 + 36 * i)) * (1 if i % 2 == 0 else 0.45),
+                                                               46 * math.sin(math.radians(-90 + 36 * i)) * (1 if i % 2 == 0 else 0.45)) for i in range(10)])
+        lin(ctx, -40, -40, 40, 40, [(0, hx('fff27a')), (1, hx('ffb02e'))]); ctx.fill(); ctx.restore()
+    # gifts under the tree
+    box3(ctx, cx - 250, base - 70, 120, 90, 50, hx('8a3cff'), hx('ffc93c'))
+    box3(ctx, cx + 120, base - 100, 110, 120, 50, hx('2fbf8f'), hx('ff3b5c'))
+
+
+def outlet(ctx, x=1250, y=1440):
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 30 - s / 2, y - 46 - s / 2, 60 + s, 92 + s, 10), 5, 7, 0.35)
+    rrect(ctx, x - 30, y - 46, 60, 92, 10); lin(ctx, x - 30, y - 46, x + 30, y + 46, [(0, hx('ffffff')), (1, hx('e2dcd6'))]); ctx.fill()
+    for yy in (y - 20, y + 20):
+        for dx in (-9, 9):
+            rrect(ctx, x + dx - 3, yy - 9, 6, 16, 2); ctx.set_source_rgba(0.25, 0.15, 0.15, 1); ctx.fill()
+
+
+def bookshelf_lamp(ctx, lf, x=1290):
+    """tall floor lamp with a glowing shade, between the fireplace and the tree"""
+    ctx.rectangle(x - 6, 900, 12, FLOOR - 900); lin(ctx, x - 6, 0, x + 6, 0, [(0, hx('ffd88a')), (1, hx('9a6a2a'))]); ctx.fill()
+    ctx.save(); ctx.translate(x, FLOOR - 6); ctx.scale(1, 0.3); sphere(ctx, 0, 0, 60, hx('c8962e')); ctx.restore()
+    poly(ctx, [(x - 70, 900), (x + 70, 900), (x + 100, 1010), (x - 100, 1010)])
+    lin(ctx, x - 100, 0, x + 100, 0, [(0, hx('fff6d8')), (0.5, hx('ffe3a0')), (1, hx('e8b860'))]); ctx.fill()
+    g = cairo.RadialGradient(x, 1000, 10, x, 1060, 380)
+    g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.4); g.add_color_stop_rgba(1, 1, 0.9, 0.6, 0)
+    ctx.set_source(g); ctx.rectangle(x - 420, 700, 840, 800); ctx.fill()
+
+
+def living(ctx, lf, cat=True, star=False):
+    """cosy December living room: mint striped walls, snowy window, brick fireplace + stockings, floor lamp,
+    bare Christmas tree with gifts, wall outlet, rug, cat bed"""
+    shell(ctx, lf, wall=hx('8fe0c8'), wall_hi=hx('d8fff0'), side=hx('5cc4a8'))
+    window(ctx, lf, x=170, y=560, w=360, h=470)
+    frame_pic(ctx, 790, 640, 240, 300, hx('ff8a1f'), lambda c, x, y: [sphere(c, x + dx, y + 10, 34, col) for dx, col in ((-46, hx('2f8bff')), (46, hx('ff5fa8')))])
+    for k in range(9):     # paper snowflake garland across the wall
+        u = k / 8
+        xx = 600 + 1180 * u; yy = 420 + 60 * math.sin(u * math.pi)
+        sphere(ctx, xx, yy, 13, hx('ffffff'))
+    ctx.move_to(600, 420)
+    ctx.curve_to(1000, 520, 1380, 520, 1780, 420); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.set_line_width(3); ctx.stroke()
+    fireplace(ctx, lf)
+    bookshelf_lamp(ctx, lf)
+    outlet(ctx)
+    light_patch(ctx, lf)
+    god_rays(ctx, lf)
+    rug(ctx, cx=980, cy=FLOOR + 150, rx=600, ry=125, col=hx('ff8fb8'))
+    xmas_tree(ctx, lf, star=star)
+    cat_bed(ctx, lf, cx=440, cy=FLOOR + 90, cat=cat)

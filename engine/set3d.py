@@ -569,3 +569,48 @@ def living(ctx, lf, cat=True, star=False):
     rug(ctx, cx=980, cy=FLOOR + 150, rx=600, ry=125, col=hx('ff8fb8'))
     xmas_tree(ctx, lf, star=star)
     cat_bed(ctx, lf, cx=440, cy=FLOOR + 90, cat=cat)
+
+
+# ------------------------------------------------------------------ couch (Dec 2026, fake_sleep)
+def couch(ctx, lf, x=640, w=720, seat=1445, col=None, pillow=True):
+    """big plush 3D sofa facing the camera: back cushions, two armrests, seat front, wooden feet, throw pillow.
+    seat = y of the seat top; front face drops to FLOOR + 10"""
+    col = col or hx('3a7bd5')
+    bot = FLOOR + 22
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 20 - s, bot - 30 - s, w + 40 + 2 * s, 60 + 2 * s, 30), 0, 0, 0.35, spread=16)
+    for fx in (x + 40, x + w - 60):        # wooden feet
+        ctx.rectangle(fx, bot - 20, 20, 26); lin(ctx, fx, 0, fx + 20, 0, [(0, hx('a8743a')), (1, hx('6a4220'))]); ctx.fill()
+    # back
+    rrect(ctx, x + 20, seat - 200, w - 40, 230, 46)
+    lin(ctx, 0, seat - 200, 0, seat + 30, [(0, mix(col, (1, 1, 1), 0.35)), (1, mix(col, (0.1, 0, 0.2), 0.25))]); ctx.fill()
+    for k in range(2):                     # two back cushions with soft seams
+        cx0 = x + 110 + k * (w - 220) / 2
+        rrect(ctx, cx0, seat - 180, (w - 220) / 2 - 10, 190, 40)
+        lin(ctx, 0, seat - 180, 0, seat + 10, [(0, mix(col, (1, 1, 1), 0.45)), (1, mix(col, (0.1, 0, 0.2), 0.1))]); ctx.fill()
+        outline(ctx, 2.5)
+    # seat
+    rrect(ctx, x + 60, seat - 30, w - 120, 70, 26)
+    lin(ctx, 0, seat - 30, 0, seat + 40, [(0, mix(col, (1, 1, 1), 0.4)), (1, mix(col, (1, 1, 1), 0.1))]); ctx.fill()
+    ctx.rectangle(x + 40, seat + 30, w - 80, bot - seat - 40)
+    lin(ctx, 0, seat + 30, 0, bot, [(0, mix(col, (0.1, 0, 0.2), 0.05)), (1, mix(col, (0.1, 0, 0.2), 0.35))]); ctx.fill()
+    ctx.move_to(x + w / 2, seat + 34); ctx.line_to(x + w / 2, bot - 16); ctx.set_source_rgba(0, 0, 0.1, 0.18); ctx.set_line_width(3); ctx.stroke()
+    # armrests (rounded tops, front faces)
+    for ax in (x, x + w - 110):
+        rrect(ctx, ax, seat - 110, 110, bot - seat + 100, 48)
+        lin(ctx, ax, 0, ax + 110, 0, [(0, mix(col, (1, 1, 1), 0.3)), (0.5, mix(col, (1, 1, 1), 0.12)), (1, mix(col, (0.1, 0, 0.2), 0.25))]); ctx.fill()
+        ctx.save(); ctx.translate(ax + 55, seat - 92); ctx.scale(1, 0.32); sphere(ctx, 0, 0, 50, mix(col, (1, 1, 1), 0.45), 0.9); ctx.restore()
+        outline(ctx, 2.5)
+    if pillow:                             # pink throw pillow on the right
+        px, py = x + w - 200, seat - 60
+        ctx.save(); ctx.translate(px, py); ctx.rotate(0.18)
+        rrect(ctx, -62, -62, 124, 124, 34)
+        lin(ctx, -62, -62, 62, 62, [(0, hx('ffb3d1')), (1, hx('ff5fa8'))]); ctx.fill()
+        for dx in (-30, 0, 30):
+            sphere(ctx, dx, 0, 9, hx('ffffff'), 0.8)
+        ctx.restore()
+    # knitted blanket draped over the left arm
+    poly(ctx, [(x - 6, seat - 96), (x + 120, seat - 104), (x + 140, seat + 120), (x + 110, seat + 170), (x - 10, seat + 150)])
+    lin(ctx, x, 0, x + 140, 0, [(0, hx('ffd35a')), (1, hx('f0a020'))]); ctx.fill()
+    for k in range(5):
+        yy = seat - 70 + 46 * k
+        ctx.move_to(x, yy); ctx.line_to(x + 128, yy - 6); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.set_line_width(5); ctx.stroke()

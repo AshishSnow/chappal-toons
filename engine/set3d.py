@@ -406,9 +406,10 @@ def hall(ctx, lf, door_open=0.0):
 
 
 # ------------------------------------------------------------------ living room (Dec 2026, tangled_lights)
-def box3(ctx, x, y, w, h, d, col, ribbon=None):
+def box3(ctx, x, y, w, h, d, col, ribbon=None, shadow=True):
     """a gift / crate box: front face x..x+w, y..y+h, top + right faces receding by d"""
-    soft_shadow(ctx, lambda c, s: poly(c, [(x - s, y + h), (x + w + d * 0.6 + s, y + h - d * 0.4), (x + w + d + s, y + h + 14 + s), (x - 10 - s, y + h + 18 + s)]), 0, 0, 0.4)
+    if shadow:
+        soft_shadow(ctx, lambda c, s: poly(c, [(x - s, y + h), (x + w + d * 0.6 + s, y + h - d * 0.4), (x + w + d + s, y + h + 14 + s), (x - 10 - s, y + h + 18 + s)]), 0, 0, 0.4)
     poly(ctx, [(x, y), (x + w, y), (x + w + d * 0.6, y - d * 0.45), (x + d * 0.6, y - d * 0.45)])
     lin(ctx, 0, y - d * 0.45, 0, y, [(0, mix(col, (1, 1, 1), 0.45)), (1, mix(col, (1, 1, 1), 0.2))]); ctx.fill()
     poly(ctx, [(x + w, y), (x + w + d * 0.6, y - d * 0.45), (x + w + d * 0.6, y + h - d * 0.45), (x + w, y + h)])
@@ -827,3 +828,101 @@ def yard(ctx, lf, door_open=1.0, glow=1.0):
         sx = (rnd.uniform(-600, 2600) + 30 * math.sin(lf * 0.05 + k)) % 3200 - 600
         sy = (rnd.uniform(-600, 2200) + lf * 2.6 * rnd.uniform(0.6, 1.2)) % 2800 - 600
         ctx.arc(sx, sy, r, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
+
+
+# ------------------------------------------------------------------ kitchen (Dec 2026, gift_secret)
+FRIDGE = (1430, 300, 1050)     # x, width, top of the fridge (things can be hidden up there)
+
+
+def fridge(ctx, lf):
+    x, w, top = FRIDGE
+    bot = FLOOR + 14; d = 46; col = hx('ff4a5e')
+    soft_shadow(ctx, lambda c, s: rrect(c, x - s, top - s, w + 2 * s, bot - top + s, 30), -18, 12, 0.35, spread=16)
+    poly(ctx, [(x + 14, top), (x + w - 14, top), (x + w - 34, top - d), (x + 34, top - d)])      # top face
+    lin(ctx, 0, top - d, 0, top, [(0, mix(col, (0.2, 0, 0.2), 0.15)), (1, mix(col, (1, 1, 1), 0.35))]); ctx.fill()
+    rrect(ctx, x, top - 4, w, bot - top, 34)
+    lin(ctx, x, 0, x + w, 0, [(0, mix(col, (1, 1, 1), 0.35)), (0.25, mix(col, (1, 1, 1), 0.12)), (0.7, col), (1, mix(col, (0.2, 0, 0.2), 0.35))]); ctx.fill()
+    for yy in (top + 150,):                # freezer split
+        ctx.rectangle(x + 6, yy, w - 12, 8); ctx.set_source_rgba(0.3, 0, 0.1, 0.45); ctx.fill()
+        ctx.rectangle(x + 6, yy + 8, w - 12, 4); ctx.set_source_rgba(1, 1, 1, 0.4); ctx.fill()
+    for yy, h in ((top + 50, 70), (top + 190, 130)):     # chrome handles
+        soft_shadow(ctx, lambda c, s: rrect(c, x + 22 - s / 2, yy, 20 + s, h, 10), 6, 6, 0.3)
+        rrect(ctx, x + 22, yy, 18, h, 9); lin(ctx, x + 22, 0, x + 40, 0, [(0, hx('ffffff')), (0.5, hx('d8dcea')), (1, hx('8a8fa8'))]); ctx.fill()
+    rrect(ctx, x + 60, top + 14, w - 90, 12, 6); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
+    # a kid's drawing (sun + hill) and magnets
+    ctx.save(); ctx.translate(x + 185, top + 280); ctx.rotate(0.05)
+    soft_shadow(ctx, lambda c, s: c.rectangle(-74 - s / 2, -62 - s / 2, 148 + s, 124 + s), 6, 8, 0.3)
+    ctx.rectangle(-74, -62, 148, 124); ctx.set_source_rgba(*hx('fffdf2'), 1); ctx.fill()
+    sphere(ctx, 34, -22, 20, hx('ffc93c'))
+    ctx.new_path(); ctx.move_to(-66, 54); ctx.curve_to(-30, -6, 10, 14, 66, 54); ctx.close_path(); ctx.set_source_rgba(*hx('2fbf6f'), 1); ctx.fill()
+    ctx.restore()
+    for mx, my, c in ((x + 185, top + 216, hx('2f8bff')), (x + 110, top + 80, hx('ffc93c')), (x + 235, top + 96, hx('22b45a')), (x + 170, top + 70, hx('ffffff'))):
+        sphere(ctx, mx, my, 13, c)
+
+
+def counter(ctx, lf, x0=120, x1=1390, top=1270):
+    """white cabinets with sunny doors, thick wooden worktop, kettle, cookie jar, fruit bowl"""
+    bot = FLOOR - 4; d = 60
+    ctx.rectangle(x0, top + 30, x1 - x0, bot - top - 30)
+    lin(ctx, 0, top, 0, bot, [(0, hx('fff6e6')), (1, hx('e6cfc4'))]); ctx.fill()
+    ctx.rectangle(x0, bot - 34, x1 - x0, 34); ctx.set_source_rgba(*hx('6a4a5a'), 1); ctx.fill()
+    n = 6; wd = (x1 - x0) / n
+    for k in range(n):
+        xx = x0 + k * wd + 10
+        rrect(ctx, xx, top + 46, wd - 20, bot - top - 96, 12)
+        lin(ctx, xx, top, xx + wd, bot, [(0, hx('ffe38a')), (0.5, hx('ffc93c')), (1, hx('e89a20'))]); ctx.fill_preserve(); outline(ctx, 2.5)
+        rrect(ctx, xx + 22, top + 68, wd - 64, bot - top - 140, 8)
+        lin(ctx, xx, top, xx + wd, bot, [(0, (1, 1, 1, 0.45)), (0.6, (1, 1, 1, 0)), (1, (0.5, 0.2, 0, 0.3))]); ctx.fill()
+        sphere(ctx, xx + (wd - 44 if k % 2 == 0 else 22), top + 130, 10, hx('ffffff'))
+    poly(ctx, [(x0, top + 4), (x1 + 14, top + 4), (x1 - 12, top - d), (x0, top - d)])
+    lin(ctx, 0, top - d, 0, top, [(0, hx('c98a52')), (1, hx('e8b27a'))]); ctx.fill()
+    ctx.rectangle(x0, top, x1 + 14 - x0, 34); lin(ctx, 0, top, 0, top + 34, [(0, hx('d89a5a')), (1, hx('9a5f30'))]); ctx.fill()
+    # kettle with steam
+    kx, ky = 1275, top - 26
+    ctx.save(); ctx.translate(kx, ky); ctx.scale(1, 0.25); ctx.arc(0, 0, 70, 0, 2 * math.pi); ctx.restore(); ctx.set_source_rgba(0.3, 0.1, 0.1, 0.35); ctx.fill()
+    ctx.new_path(); ctx.arc(kx, ky - 74, 46, math.pi, 2 * math.pi); ctx.set_source_rgba(*hx('3a3a4a'), 1); ctx.set_line_width(11); ctx.stroke()
+    poly(ctx, [(kx - 40, ky - 40), (kx - 92, ky - 84), (kx - 78, ky - 92), (kx - 30, ky - 64)]); ctx.set_source_rgba(*hx('1f8fb0'), 1); ctx.fill()
+    ctx.save(); ctx.translate(kx, ky - 44); ctx.scale(1, 0.85); sphere(ctx, 0, 0, 56, hx('2fb5d8')); ctx.restore()
+    sphere(ctx, kx, ky - 96, 10, hx('ffc93c'))
+    for k in range(5):
+        u = ((lf * 0.012 + k / 5) % 1)
+        ctx.arc(kx - 92 + 14 * math.sin(lf * 0.06 + k * 2), ky - 100 - 170 * u, 10 + 20 * u, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.35 * (1 - u)); ctx.fill()
+    # fruit bowl
+    bx, by = 760, top - 28
+    for dx, dy, c in ((-34, -44, hx('ff8a1f')), (32, -46, hx('ff3b5c')), (0, -62, hx('7fd13b'))):
+        sphere(ctx, bx + dx, by + dy, 30, c)
+    ctx.new_path(); ctx.arc(bx, by - 40, 74, 0, math.pi); ctx.close_path()
+    lin(ctx, bx - 74, 0, bx + 74, 0, [(0, hx('ffffff')), (1, hx('b8c0e0'))]); ctx.fill()
+
+
+def kitchen(ctx, lf, cat=True):
+    """bright winter kitchen: sky-blue walls, snowy window over a sunny counter, jar shelf, pendant lamps,
+    cherry-red fridge on the right (hiding place on top), checked rug"""
+    shell(ctx, lf, wall=hx('7cc8ff'), wall_hi=hx('d4f0ff'), side=hx('4aa4e8'))
+    window(ctx, lf, x=200, y=640, w=400, h=440)
+    # jar shelf
+    sx, sy, sw = 800, 1000, 560
+    soft_shadow(ctx, lambda c, s: rrect(c, sx - s / 2, sy, sw + s, 24 + s, 8), 8, 18, 0.35)
+    for k, c in enumerate((hx('ff5fa8'), hx('ffc93c'), hx('2fbf6f'), hx('8a3cff'), hx('ff8a1f'))):
+        jx = sx + 30 + k * 104; jh = 92 + 22 * (k % 2)
+        rrect(ctx, jx, sy - jh, 76, jh, 14); lin(ctx, jx, 0, jx + 76, 0, [(0, hx('ffffff')), (1, hx('c8dcf0'))]); ctx.fill()
+        rrect(ctx, jx + 6, sy - jh * 0.66, 64, jh * 0.6, 10); lin(ctx, jx, 0, jx + 76, 0, [(0, mix(c, (1, 1, 1), 0.35)), (1, mix(c, (0.2, 0, 0.2), 0.2))]); ctx.fill()
+        rrect(ctx, jx + 4, sy - jh - 16, 68, 20, 6); lin(ctx, jx, 0, jx + 76, 0, [(0, hx('e8b27a')), (1, hx('9a5f30'))]); ctx.fill()
+    ctx.rectangle(sx, sy, sw, 24); lin(ctx, 0, sy, 0, sy + 24, [(0, hx('f0c48a')), (1, hx('a8683a'))]); ctx.fill()
+    # fairy lights across the wall
+    ctx.move_to(120, 470); ctx.curve_to(600, 620, 1300, 620, 1880, 470); ctx.set_source_rgba(0.1, 0.35, 0.2, 0.8); ctx.set_line_width(5); ctx.stroke()
+    cols = (hx('ff2d55'), hx('ffc93c'), hx('2fbf6f'), hx('ff5fa8'))
+    for k in range(15):
+        u = (k + 0.5) / 15
+        bx = 120 * (1 - u) ** 3 + 1800 * u * (1 - u) ** 2 + 3900 * u * u * (1 - u) + 1880 * u ** 3
+        by = 470 + 450 * u * (1 - u)
+        on = 0.6 + 0.4 * math.sin(lf * 0.15 + k * 1.9); c = cols[k % 4]
+        g = cairo.RadialGradient(bx, by + 14, 2, bx, by + 14, 46); g.add_color_stop_rgba(0, *c, 0.55 * on); g.add_color_stop_rgba(1, *c, 0)
+        ctx.set_source(g); ctx.arc(bx, by + 14, 46, 0, 2 * math.pi); ctx.fill()
+        sphere(ctx, bx, by + 14, 13, mix(c, (1, 1, 1), 0.3 * on))
+    counter(ctx, lf)
+    fridge(ctx, lf)
+    light_patch(ctx, lf)
+    god_rays(ctx, lf)
+    rug(ctx, cx=1080, cy=FLOOR + 150, rx=600, ry=120, col=hx('ff9ac0'))
+    cat_bed(ctx, lf, cx=420, cy=FLOOR + 90, cat=cat)

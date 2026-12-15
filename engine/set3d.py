@@ -614,3 +614,216 @@ def couch(ctx, lf, x=640, w=720, seat=1445, col=None, pillow=True):
     for k in range(5):
         yy = seat - 70 + 46 * k
         ctx.move_to(x, yy); ctx.line_to(x + 128, yy - 6); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.set_line_width(5); ctx.stroke()
+
+
+# ------------------------------------------------------------------ front yard (Dec 2026, come_inside)
+HORIZ = 1250       # where the snowy yard meets the far hills
+
+
+def pine(ctx, cx, base, h, w, col=hx('1f9e5a'), snow=True):
+    """chunky 3D pine: 3 shaded tiers with snow caps"""
+    ctx.rectangle(cx - w * 0.08, base - h * 0.14, w * 0.16, h * 0.16)
+    lin(ctx, cx - w * 0.08, 0, cx + w * 0.08, 0, [(0, hx('a8643a')), (1, hx('5a2e14'))]); ctx.fill()
+    for k in range(3):
+        yb = base - h * (0.1 + 0.26 * k); hw = w * (0.5 - 0.12 * k); th = h * 0.42
+        soft_shadow(ctx, lambda c, s, yb=yb, hw=hw, th=th: poly(c, [(cx - hw - s, yb), (cx, yb - th - s), (cx + hw + s, yb)]), 8, 10, 0.2)
+        poly(ctx, [(cx - hw, yb), (cx, yb - th), (cx + hw, yb)])
+        lin(ctx, cx - hw, 0, cx + hw, 0, [(0, mix(col, (1, 1, 1), 0.2)), (0.45, col), (1, mix(col, (0, 0.1, 0.1), 0.4))]); ctx.fill()
+        if snow:
+            ctx.new_path(); ctx.move_to(cx - hw * 0.55, yb - th * 0.45)
+            ctx.curve_to(cx - hw * 0.3, yb - th * 0.35, cx - hw * 0.15, yb - th * 0.5, cx, yb - th * 0.42)
+            ctx.curve_to(cx + hw * 0.2, yb - th * 0.34, cx + hw * 0.35, yb - th * 0.48, cx + hw * 0.55, yb - th * 0.45)
+            ctx.line_to(cx, yb - th); ctx.close_path()
+            lin(ctx, 0, yb - th, 0, yb - th * 0.4, [(0, hx('ffffff')), (1, hx('d6ecff'))]); ctx.fill()
+
+
+def snowman(ctx, lf, cx=330, base=1440, s=1.0):
+    ctx.save(); ctx.translate(cx, base); ctx.scale(s, s)
+    ctx.save(); ctx.scale(1, 0.25); sphere(ctx, 0, 30, 150, hx('b8d6ff'), 0.6); ctx.restore()
+    for r, y in ((120, -100), (90, -280), (64, -420)):
+        sphere(ctx, 0, y, r, hx('ffffff'))
+    for y in (-300, -250, -205):
+        sphere(ctx, 0, y, 9, hx('3a3a4a'))
+    for dx in (-22, 22):
+        sphere(ctx, dx, -432, 8, hx('2a2a3a'))
+    poly(ctx, [(0, -418), (70, -406), (0, -400)]); lin(ctx, 0, 0, 70, 0, [(0, hx('ffa53d')), (1, hx('e06a10'))]); ctx.fill()
+    # red scarf, tail swaying
+    rrect(ctx, -70, -360, 140, 30, 14); lin(ctx, 0, -360, 0, -330, [(0, hx('ff5a7a')), (1, hx('c0103a'))]); ctx.fill()
+    sw = 6 * math.sin(lf * 0.1)
+    poly(ctx, [(30, -340), (64 + sw, -250), (36 + sw, -246), (12, -336)]); lin(ctx, 0, 0, 60, 0, [(0, hx('ff5a7a')), (1, hx('c0103a'))]); ctx.fill()
+    # stick arms
+    for e in (-1, 1):
+        ctx.move_to(e * 80, -300); ctx.line_to(e * 190, -380 + 8 * math.sin(lf * 0.08 + e)); ctx.line_to(e * 215, -400)
+        ctx.move_to(e * 165, -366); ctx.line_to(e * 175, -410)
+        ctx.set_source_rgba(*hx('6a3a1c'), 1); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    # blue bucket hat
+    poly(ctx, [(-50, -470), (50, -470), (40, -540), (-40, -540)]); lin(ctx, -50, 0, 50, 0, [(0, hx('7fb8ff')), (1, hx('1f5fc0'))]); ctx.fill()
+    ctx.restore()
+
+
+def picket_fence(ctx, x0=-400, x1=1440, y=1320):
+    ctx.rectangle(x0, y - 120, x1 - x0, 18); lin(ctx, 0, y - 120, 0, y - 100, [(0, hx('e0a06a')), (1, hx('9a5a2e'))]); ctx.fill()
+    ctx.rectangle(x0, y - 60, x1 - x0, 18); ctx.fill()
+    x = x0
+    while x < x1:
+        poly(ctx, [(x, y), (x, y - 150), (x + 18, y - 172), (x + 36, y - 150), (x + 36, y)])
+        lin(ctx, x, 0, x + 36, 0, [(0, hx('f0b47a')), (0.5, hx('d08a50')), (1, hx('8a4f28'))]); ctx.fill()
+        sphere(ctx, x + 18, y - 168, 14, hx('ffffff'))   # snow cap
+        x += 62
+    ctx.save(); ctx.translate((x0 + x1) / 2, y + 6); ctx.scale(1, 0.05)
+    ctx.arc(0, 0, (x1 - x0) / 2, 0, 2 * math.pi); ctx.restore(); ctx.set_source_rgba(0.45, 0.6, 0.85, 0.25); ctx.fill()
+
+
+def mailbox(ctx, x=1240, base=1360):
+    ctx.rectangle(x - 10, base - 170, 20, 170); lin(ctx, x - 10, 0, x + 10, 0, [(0, hx('a8743a')), (1, hx('6a4220'))]); ctx.fill()
+    rrect(ctx, x - 60, base - 240, 120, 76, 34); lin(ctx, 0, base - 240, 0, base - 164, [(0, hx('6ab4ff')), (1, hx('1f5fc0'))]); ctx.fill()
+    ctx.rectangle(x + 46, base - 260, 10, 50); ctx.set_source_rgba(*hx('ff2d55'), 1); ctx.fill()
+    rrect(ctx, x - 64, base - 254, 128, 28, 14); lin(ctx, 0, base - 254, 0, base - 226, [(0, hx('ffffff')), (1, hx('d6ecff'))]); ctx.fill()
+
+
+def house_front(ctx, lf, door_open=1.0, x0=1420, glow=1.0):
+    """yellow siding house front with the teal front door (opening x 1560..1860), warm hallway inside,
+    snowy eave with string lights + icicles, wall lamp, doormat, shovelled path"""
+    dx0, dw, top = 1560, 300, 820
+    soft_shadow(ctx, lambda c, s: c.rectangle(x0 - 30 - s, 200, 60 + s, FLOOR - 200), -20, 0, 0.35)
+    ctx.rectangle(x0, 200, 3000, FLOOR - 200 + 10)
+    lin(ctx, x0, 0, x0 + 900, 0, [(0, hx('ffd77a')), (0.5, hx('ffcf5c')), (1, hx('f0b640'))]); ctx.fill()
+    for y in range(230, FLOOR, 46):   # siding boards: highlight + shadow line
+        ctx.rectangle(x0, y, 3000, 6); ctx.set_source_rgba(1, 1, 1, 0.22); ctx.fill()
+        ctx.rectangle(x0, y + 40, 3000, 5); ctx.set_source_rgba(0.6, 0.35, 0.05, 0.22); ctx.fill()
+    # foundation
+    ctx.rectangle(x0, FLOOR - 70, 3000, 80); lin(ctx, 0, FLOOR - 70, 0, FLOOR + 10, [(0, hx('b8a6c8')), (1, hx('7a6a8e'))]); ctx.fill()
+    # eave + snow + lights
+    ctx.rectangle(x0 - 60, 200, 3100, 46); lin(ctx, 0, 200, 0, 246, [(0, hx('ffffff')), (1, hx('d0c8e0'))]); ctx.fill()
+    ctx.new_path(); ctx.move_to(x0 - 70, 205)
+    for k in range(12):
+        ctx.curve_to(x0 - 70 + k * 90 + 30, 160, x0 - 70 + k * 90 + 60, 165, x0 - 70 + (k + 1) * 90, 200)
+    ctx.line_to(x0 + 1100, 215); ctx.line_to(x0 - 70, 215); ctx.close_path()
+    lin(ctx, 0, 160, 0, 215, [(0, hx('ffffff')), (1, hx('d6ecff'))]); ctx.fill()
+    rnd = random.Random(21)
+    for k in range(14):   # icicles
+        ix = x0 - 40 + k * 70 + rnd.uniform(-10, 10); ln = rnd.uniform(30, 90)
+        poly(ctx, [(ix - 9, 246), (ix + 9, 246), (ix, 246 + ln)]); lin(ctx, ix - 9, 0, ix + 9, 0, [(0, hx('ffffff')), (1, hx('9fd8ff'))]); ctx.fill()
+    ctx.move_to(x0 - 50, 256)
+    for k in range(10):
+        ctx.curve_to(x0 - 50 + k * 110 + 35, 300, x0 - 50 + k * 110 + 75, 300, x0 - 50 + (k + 1) * 110, 256)
+    ctx.set_source_rgba(0.1, 0.25, 0.15, 0.8); ctx.set_line_width(3); ctx.stroke()
+    cols = (hx('ff2d55'), hx('ffc93c'), hx('2fbf6f'), hx('2f8bff'), hx('ff5fa8'))
+    for k in range(20):
+        u = (k % 2) * 0.5 + 0.25
+        bx = x0 - 50 + (k // 2) * 110 + 110 * u; by = 256 + 34 * math.sin(math.pi * u)
+        on = 0.6 + 0.4 * math.sin(lf * 0.2 + k * 1.7)
+        g = cairo.RadialGradient(bx, by + 10, 2, bx, by + 10, 34)
+        c = cols[k % 5]; g.add_color_stop_rgba(0, *c, 0.5 * on); g.add_color_stop_rgba(1, *c, 0)
+        ctx.set_source(g); ctx.arc(bx, by + 10, 34, 0, 2 * math.pi); ctx.fill()
+        ctx.save(); ctx.translate(bx, by + 10); ctx.scale(0.7, 1); sphere(ctx, 0, 0, 12, mix(c, (1, 1, 1), 0.3 * on)); ctx.restore()
+    # door frame + warm hallway inside
+    soft_shadow(ctx, lambda c, s: rrect(c, dx0 - 34 - s / 2, top - 40 - s / 2, dw + 68 + s, FLOOR - top + 40 + s, 10), 14, 0, 0.3)
+    rrect(ctx, dx0 - 34, top - 40, dw + 68, FLOOR - top + 40, 10)
+    lin(ctx, 0, top, 0, FLOOR, [(0, hx('ffffff')), (1, hx('e6dcef'))]); ctx.fill()
+    ctx.save(); ctx.rectangle(dx0, top, dw, FLOOR - top); ctx.clip()
+    g = cairo.RadialGradient(dx0 + dw * 0.5, top + 250, 20, dx0 + dw * 0.5, top + 300, 520)
+    g.add_color_stop_rgb(0, *hx('fff0c8')); g.add_color_stop_rgb(0.5, *hx('ffc08a')); g.add_color_stop_rgb(1, *hx('e88a5a'))
+    ctx.set_source(g); ctx.paint()
+    ctx.rectangle(dx0, top + 500, dw, FLOOR - top - 500); lin(ctx, 0, top + 500, 0, FLOOR, [(0, hx('fff1d6')), (1, hx('e8cdb8'))]); ctx.fill()
+    poly(ctx, [(dx0, FLOOR - 110), (dx0 + dw, FLOOR - 110), (dx0 + dw + 120, FLOOR), (dx0 - 120, FLOOR)])
+    lin(ctx, 0, FLOOR - 110, 0, FLOOR, [(0, hx('c4763e')), (1, hx('e0985a'))]); ctx.fill()
+    frame_pic(ctx, dx0 + 70, top + 120, 120, 150, hx('9a5cff'), lambda c, x, y: heart(c, x, y, 0.7))
+    rrect(ctx, dx0 + 150, top + 380, 200, 26, 8); lin(ctx, 0, top + 380, 0, top + 406, [(0, hx('e9a66a')), (1, hx('8a4f28'))]); ctx.fill()
+    sphere(ctx, dx0 + 230, top + 460, 40, hx('ff2d55'))
+    ctx.restore()
+    # door leaf: closed = full teal door with wreath; open = swung inward, a narrow sliver on the left
+    if door_open < 1:
+        lw_ = dw * (1 - 0.85 * door_open)
+        poly(ctx, [(dx0, top), (dx0 + lw_, top + 10 * door_open), (dx0 + lw_, FLOOR - 10 * door_open), (dx0, FLOOR)])
+        lin(ctx, dx0, 0, dx0 + lw_, 0, [(0, hx('0b7a64')), (0.5, hx('1fb592')), (1, hx('3fd6b0'))]); ctx.fill()
+        if door_open < 0.4:
+            ctx.save(); ctx.translate(dx0, 0); ctx.scale(lw_ / dw, 1); ctx.translate(-dx0, 0)
+            for (py, ph) in ((top + 50, 260), (top + 360, 290)):
+                rrect(ctx, dx0 + 40, py, dw - 80, ph, 12)
+                lin(ctx, dx0 + 40, py, dx0 + dw - 40, py + ph, [(0, (1, 1, 1, 0.3)), (0.5, (1, 1, 1, 0)), (1, (0, 0.2, 0.2, 0.3))]); ctx.fill()
+            for k in range(18):
+                a = k / 18 * 2 * math.pi
+                sphere(ctx, dx0 + dw / 2 + 70 * math.cos(a), top + 150 + 70 * math.sin(a), 24, hx('1fa35a') if k % 3 else hx('2fcc6e'))
+            for k in range(5):
+                a = k / 5 * 2 * math.pi + 0.3
+                sphere(ctx, dx0 + dw / 2 + 72 * math.cos(a), top + 150 + 72 * math.sin(a), 10, hx('ff2d55'))
+            sphere(ctx, dx0 + dw - 40, top + 390, 18, hx('ffd23f'))
+            ctx.restore()
+    else:
+        poly(ctx, [(dx0, top), (dx0 + 46, top + 14), (dx0 + 46, FLOOR - 14), (dx0, FLOOR)])
+        lin(ctx, dx0, 0, dx0 + 46, 0, [(0, hx('0b7a64')), (1, hx('3fd6b0'))]); ctx.fill()
+    # wall lamp left of the door, glowing
+    lx, ly = dx0 - 90, 900
+    rrect(ctx, lx - 26, ly - 50, 52, 90, 12); lin(ctx, lx - 26, 0, lx + 26, 0, [(0, hx('fff6c8')), (1, hx('ffc85a'))]); ctx.fill()
+    ctx.rectangle(lx - 30, ly - 62, 60, 14); ctx.set_source_rgba(*hx('3a3a4a'), 1); ctx.fill()
+    g = cairo.RadialGradient(lx, ly, 10, lx, ly, 260)
+    g.add_color_stop_rgba(0, 1, 0.9, 0.55, 0.45 * glow); g.add_color_stop_rgba(1, 1, 0.9, 0.55, 0)
+    ctx.set_source(g); ctx.arc(lx, ly, 260, 0, 2 * math.pi); ctx.fill()
+    # doormat + warm light spilling out of the open door onto the snow
+    poly(ctx, [(dx0 + 10, FLOOR + 6), (dx0 + dw - 10, FLOOR + 6), (dx0 + dw + 30, FLOOR + 46), (dx0 - 30, FLOOR + 46)])
+    lin(ctx, 0, FLOOR, 0, FLOOR + 46, [(0, hx('c46a3a')), (1, hx('8a3a1c'))]); ctx.fill()
+    if door_open > 0:
+        g = cairo.LinearGradient(0, FLOOR, 0, FLOOR + 420)
+        g.add_color_stop_rgba(0, 1, 0.82, 0.45, 0.42 * door_open); g.add_color_stop_rgba(1, 1, 0.82, 0.45, 0)
+        poly(ctx, [(dx0, FLOOR + 40), (dx0 + dw, FLOOR + 40), (dx0 + dw + 260, FLOOR + 420), (dx0 - 340, FLOOR + 420)]); ctx.set_source(g); ctx.fill()
+
+
+def yard(ctx, lf, door_open=1.0, glow=1.0):
+    """snowy front yard on a bright winter afternoon: sky, far hills + pines, neighbor's house, picket fence,
+    snowman, mailbox, the house front with an opening door on the right, falling snow"""
+    # sky
+    lin(ctx, 0, -900, 0, HORIZ, [(0, hx('1f7fff')), (0.55, hx('5cb8ff')), (1, hx('c8ecff'))])
+    ctx.rectangle(-1500, -900, 5200, HORIZ + 900 + 10); ctx.fill()
+    g = cairo.RadialGradient(260, 360, 20, 260, 360, 700)
+    g.add_color_stop_rgba(0, 1, 0.98, 0.85, 0.9); g.add_color_stop_rgba(0.15, 1, 0.97, 0.8, 0.5); g.add_color_stop_rgba(1, 1, 0.97, 0.8, 0)
+    ctx.set_source(g); ctx.rectangle(-1500, -900, 5200, HORIZ + 900); ctx.fill()
+    for (cx, cy, s) in ((600, 420, 1.0), (1150, 260, 0.8), (-150, 230, 0.9)):   # soft clouds drifting
+        cx += (lf * 0.4) % 200
+        for dx, dy, r in ((-90, 10, 70), (0, -20, 95), (95, 5, 75), (40, 30, 70), (-40, 30, 65)):
+            ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, 0.85); ctx.fill()
+    # far hills
+    for (hx_, hy_, rx, col) in ((-200, HORIZ + 40, 900, hx('dcefff')), (900, HORIZ + 60, 1000, hx('cfe8ff')), (2000, HORIZ + 40, 900, hx('dcefff'))):
+        ctx.save(); ctx.translate(hx_, hy_); ctx.scale(1, 0.22); ctx.arc(0, 0, rx, 0, 2 * math.pi); ctx.restore()
+        lin(ctx, 0, HORIZ - 200, 0, HORIZ + 40, [(0, hx('ffffff')), (1, col)]); ctx.fill()
+    for k, px in enumerate(range(-500, 1500, 130)):   # distant pine row
+        pine(ctx, px + 40 * math.sin(k * 1.7), HORIZ + 10, 170 + 40 * ((k * 7) % 3), 110, mix(hx('1f9e5a'), hx('9fd0e8'), 0.45), True)
+    # neighbor's house far left
+    hxx, hb = -120, HORIZ + 20
+    ctx.rectangle(hxx, hb - 230, 360, 230); lin(ctx, hxx, 0, hxx + 360, 0, [(0, hx('c9a6ff')), (1, hx('9a72e0'))]); ctx.fill()
+    poly(ctx, [(hxx - 30, hb - 225), (hxx + 180, hb - 360), (hxx + 390, hb - 225)]); lin(ctx, 0, hb - 360, 0, hb - 225, [(0, hx('ffffff')), (1, hx('d6ecff'))]); ctx.fill()
+    for wx in (hxx + 50, hxx + 230):
+        rrect(ctx, wx, hb - 170, 80, 80, 6); lin(ctx, 0, hb - 170, 0, hb - 90, [(0, hx('fff3b0')), (1, hx('ffc85a'))]); ctx.fill()
+    # snowy ground plane
+    lin(ctx, 0, HORIZ, 0, HORIZ + 1300, [(0, hx('a9d2ff')), (0.3, hx('d9ecff')), (1, hx('f6fbff'))])
+    ctx.rectangle(-1500, HORIZ, 5200, 2000); ctx.fill()
+    rnd = random.Random(31)
+    for k in range(16):    # soft drifts / bumps with blue shadow side
+        x = rnd.uniform(-600, 2600); y = rnd.uniform(HORIZ + 60, FLOOR + 500); r = rnd.uniform(90, 260) * (0.5 + (y - HORIZ) / 700)
+        ctx.save(); ctx.translate(x + r * 0.15, y + r * 0.06); ctx.scale(1, 0.18); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgba(0.55, 0.72, 0.95, 0.22); ctx.fill()
+        ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.16); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()
+    for k in range(9):     # sparkles on the snow
+        x = rnd.uniform(-200, 2200); y = rnd.uniform(HORIZ + 80, FLOOR + 400)
+        a = 0.5 + 0.5 * math.sin(lf * 0.3 + k * 2.1)
+        ctx.arc(x, y, 4 + 3 * a, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.9 * a); ctx.fill()
+    picket_fence(ctx)
+    pine(ctx, -120, FLOOR + 40, 820, 520)
+    pine(ctx, 560, 1470, 640, 400, hx('1a9a58'))
+    snowman(ctx, lf, 1265, 1420, 0.6)
+    mailbox(ctx, 790, 1380)
+    house_front(ctx, lf, door_open, glow=glow)
+    # shovelled path from the door: pale stones
+    for k in range(6):
+        u = k / 5
+        px = 1710 - 520 * u; py = FLOOR + 90 + 220 * u
+        ctx.save(); ctx.translate(px, py); ctx.scale(1, 0.32); sphere(ctx, 0, 0, 70 + 40 * u, hx('c8c0d8'), 0.9); ctx.restore()
+    # falling snow (far layer)
+    for k in range(70):
+        r = rnd.uniform(3, 7)
+        sx = (rnd.uniform(-600, 2600) + 30 * math.sin(lf * 0.05 + k)) % 3200 - 600
+        sy = (rnd.uniform(-600, 2200) + lf * 2.6 * rnd.uniform(0.6, 1.2)) % 2800 - 600
+        ctx.arc(sx, sy, r, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.fill()

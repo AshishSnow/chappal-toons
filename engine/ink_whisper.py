@@ -1,9 +1,10 @@
-"""INK style test 2: ONE continuous take (no cuts). Small characters in a big library; the camera follows the sound.
+"""THE MODEL FILE for the INK one-shot style (approved by Ashish 16 Dec 2026). "HIS WHISPER IN THE LIBRARY" (ink_whisper).
+ONE continuous take (no cuts). Small characters in a big library; the camera follows the sound.
 Everything is a function of time, so whatever falls stays fallen. Screen sides never swap: door = left, librarian = right."""
 import sys, subprocess, os
 from ink import *
 import ink
-FPS = 24; T = 25.4; N = int(T * FPS)
+NAME = 'ink_whisper'; FPS = 24; T = 25.4; N = int(T * FPS)
 WALL = 1180; GY = 1275                                     # wall/floor line, feet line
 V1, V2 = (5.05, 950, 820), (15.35, 470, 700)               # sound waves: start time, x, speed
 CASES = [(1330, 16.75, 50), (1560, 17.15, 46), (1790, 17.5, 42)]   # x, topple time, final angle
@@ -124,7 +125,7 @@ def floor_stuff(c, t, air):
         x, y, u, a = flying(t, x0, y0, e, 900 + k, False)
         if (u < 1) == air: sheet(c, x, y, a, u, k, t)
     for k in range(48):
-        r = random.Random(300 + k); wv = V1 if k < 9 else V2; x0 = r.uniform(960, 2450) if k < 9 else (r.uniform(620, 2450) if k < 30 else r.uniform(1480, 2060)); y0 = r.uniform(330, 980); e = since(t, x0, wv) - (.5 if k >= 30 else r.uniform(0, .3))
+        r = random.Random(300 + k); wv = V1 if k < 9 else V2; x0 = r.uniform(960, 2450) if k < 9 else (r.uniform(1080, 2450) if k < 30 else r.uniform(1480, 2060)); y0 = r.uniform(330, 980); e = since(t, x0, wv) - (.5 if k >= 30 else r.uniform(0, .3))
         if e <= 0: continue
         x, y, u, a = flying(t, x0, y0, e, 300 + k, True)
         if (u < 1) != air: continue
@@ -140,8 +141,10 @@ def rings(c, t):
             r = (t - wv[0] - k * .13) * wv[2]
             if not 150 < r < rng: continue
             al = (1 - r / rng) ** .6 * (1 - .15 * k); p = [(wv[1] + r * math.cos(a), y + r * .62 * math.sin(a)) for a in [(-.62 + 1.24 * i / 14) for i in range(15)]]
-            for i in range(14):
-                w_ = 20 * math.sin((i + .5) / 14 * math.pi) * al + 1; c.move_to(*p[i]); c.line_to(*p[i + 1]); c.set_line_width(w_); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*C[col], .9 * al); c.stroke()
+            o, q = [], []                                       # one clean crescent (fat middle, pointed ends)
+            for i, (px, py) in enumerate(p):
+                a = -.62 + 1.24 * i / 14; h = 11 * math.sin(i / 14 * math.pi) * al; o.append((px + h * math.cos(a), py + h * math.sin(a))); q.append((px - h * math.cos(a), py - h * math.sin(a)))
+            flat(c, o + q[::-1], col, .9 * al)
 
 # ------------------------------------------------------------ cast
 def put(c, ch, x, y, s, **kw):
@@ -228,10 +231,11 @@ def render(f):
     for i in (2, 1, 0):
         if vis(CASES[i][0] - 60, CASES[i][0] + 760): free_case(c, i, t)
     if vis(980, 1290): table(c, t); cat(c, t)
+    rings(c, t)                                             # behind the cast: never over a face
     if t < 18.9 and vis(200, 1100): mom(c, t)
     if t < 18.9 and vis(300, 1200) or t >= 18.9: son(c, t)
     dad(c, t)
-    floor_stuff(c, t, True); hero_sheet(c, t); rings(c, t)
+    floor_stuff(c, t, True); hero_sheet(c, t)
     c.restore()
     # foreground silhouettes: slide faster than the room (depth)
     for x, k in ((260, 0), (1500, 2), (2500, 0), (3500, 2)):
@@ -257,4 +261,5 @@ if __name__ == '__main__':
     else:
         n = 4; st = -(-N // n); ps = [subprocess.Popen([sys.executable, __file__, 'chunk', f'out/_i{i}.mp4', str(i * st), str(min(N, (i + 1) * st))]) for i in range(n)]
         [p.wait() for p in ps]; open('out/_i.txt', 'w').writelines(f"file '_i{i}.mp4'\n" for i in range(n))
-        subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i out/_i.txt -c copy out/ink_flow_silent.mp4'.split(), check=True)
+        subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i out/_i.txt -c copy out/_silent.mp4'.split(), check=True)
+        subprocess.run(f'ffmpeg -v error -y -i out/_silent.mp4 -i out/{NAME}_audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart {sys.argv[2]}'.split(), check=True)

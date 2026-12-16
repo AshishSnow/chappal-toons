@@ -1,9 +1,9 @@
 """Sound for the one-take test. New palette: real CC0 foley (Kenney) + mumble 'voices' + upright-bass trio. No cut drums."""
 import numpy as np, glob, subprocess, wave, sys
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-import ink_flow as V
+import ink_whisper as V
 SR = 48000; T = V.T; n = int(T * SR); fx = np.zeros((n + 3 * SR, 2)); vo = np.zeros_like(fx); mu = np.zeros_like(fx); rng = np.random.default_rng(9)
-K = sys.argv[1]
+K = 'sfx_lib/kenney'
 def flt(x, f, kind, o=2): return sosfilt(butter(o, f, kind, fs=SR, output='sos'), x)
 def put(bus, x, t, g=1, pan=0.0):
     i = int(t * SR); x = x[:max(0, len(bus) - i)]; a = (np.clip(pan, -.5, .5) + 1) * np.pi / 4
@@ -92,5 +92,5 @@ for m in (50, 57, 65, 69): put(mu, vib(m, 1.0), 24.62, .16, (m - 60) / 16)
 ir = np.stack([flt(rng.normal(0, 1, int(1.5 * SR)), 3800, 'low') * np.exp(-tt(1.5) * 4.2) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); dry = fx + vo; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:len(dry)] for c in range(2)], 1)
 e = np.abs(dry).max(1); e = sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), e); mu *= (1 / (1 + 5 * np.clip(e, 0, None)))[:, None]
 m = (dry + .16 * wet + .30 * mu)[:n]; m = np.stack([flt(m[:, c], 35, 'high') for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.6); m /= np.abs(m).max() / .89; m[-int(.25 * SR):] *= np.linspace(1, 0, int(.25 * SR))[:, None]
-with wave.open('out/flow_raw.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((m * 32767).astype(np.int16).tobytes())
+with wave.open('out/ink_whisper_raw.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((m * 32767).astype(np.int16).tobytes())
 for nm, bus in (('fx', fx), ('voice', vo), ('music', mu * .3)): print(nm, 'rms dB', round(20 * np.log10(np.sqrt((bus ** 2).mean())), 1), 'peak', round(np.abs(bus).max(), 2))

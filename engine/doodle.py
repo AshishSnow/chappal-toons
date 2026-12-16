@@ -324,6 +324,8 @@ def draw(ctx, x, y, k, f, ch, p):
         sp = tp(TL - 20 * S, side * 44 * S)
         e = (sp[0] + dn(a1)[0] * 40 * S * CUTE_BODY, sp[1] + dn(a1)[1] * 40 * S * CUTE_BODY)
         h = (e[0] + dn(a1 + a2)[0] * 36 * S * CUTE_BODY, e[1] + dn(a1 + a2)[1] * 36 * S * CUTE_BODY)
+        if p.get('noarms'):      # arms are drawn by the caller (e.g. hands clamped over the mouth)
+            hands['back' if back else 'front'] = ctx.user_to_device(*h); return
         sl = ch.get('sleeve', 1.0)
         sc = dark(skin, 0.9) if back else skin
         limb([sp, e, h], 30 * S, sc)

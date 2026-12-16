@@ -926,3 +926,147 @@ def kitchen(ctx, lf, cat=True):
     god_rays(ctx, lf)
     rug(ctx, cx=1080, cy=FLOOR + 150, rx=600, ry=120, col=hx('ff9ac0'))
     cat_bed(ctx, lf, cx=420, cy=FLOOR + 90, cat=cat)
+
+
+# ------------------------------------------------------------------ kid's bedroom (Dec 2026, one_spoon)
+BED = (870, 1600, 1400)        # foot x, headboard x, mattress top y
+
+
+def star(ctx, x, y, r, col, a=1.0):
+    poly(ctx, [(x + r * (1 if i % 2 == 0 else 0.45) * math.cos(math.radians(-90 + 36 * i)), y + r * (1 if i % 2 == 0 else 0.45) * math.sin(math.radians(-90 + 36 * i))) for i in range(10)])
+    lin(ctx, x - r, y - r, x + r, y + r, [(0, mix(col, (1, 1, 1), 0.5) + (a,)), (1, col + (a,))]); ctx.fill()
+
+
+def bed_back(ctx, lf):
+    """side-on wooden kid's bed: headboard (right), low footboard (left), mattress + big pillow"""
+    x0, x1, top = BED
+    soft_shadow(ctx, lambda c, s: poly(c, [(x0 - 20 - s, FLOOR + 24), (x1 + 40 + s, FLOOR + 24), (x1 + 70 + s, FLOOR + 62 + s), (x0 - 50 - s, FLOOR + 62 + s)]), 0, 0, 0.5)
+    wood = [(0, hx('ffd08a')), (0.5, hx('e8a055')), (1, hx('a8642e'))]
+    rrect(ctx, x1 - 14, top - 330, 60, FLOOR - top + 370, 26); lin(ctx, x1 - 14, 0, x1 + 46, 0, wood); ctx.fill()
+    sphere(ctx, x1 + 16, top - 340, 34, hx('ff5f8f'))
+    rrect(ctx, x0 - 36, top - 70, 50, FLOOR - top + 110, 22); lin(ctx, x0 - 36, 0, x0 + 14, 0, wood); ctx.fill()
+    sphere(ctx, x0 - 11, top - 78, 28, hx('ff5f8f'))
+    rrect(ctx, x0, top - 14, x1 - x0, 92, 24); lin(ctx, 0, top - 14, 0, top + 78, [(0, hx('ffffff')), (1, hx('cfdcf4'))]); ctx.fill()
+    for k, c in enumerate((hx('fff3c0'), hx('ffffff'))):                 # two stacked pillows leaning on the headboard
+        ctx.save(); ctx.translate(x1 - 70 - 26 * k, top - 130 + 50 * k); ctx.rotate(-0.2 + 0.08 * k)
+        rrect(ctx, -56, -100, 112, 200, 46); lin(ctx, -56, -90, 60, 100, [(0, c), (1, mix(c, (0.5, 0.55, 0.9), 0.35))]); ctx.fill_preserve(); outline(ctx, 2.0, (0.4, 0.4, 0.7, 0.3))
+        ctx.restore()
+
+
+def bed_front(ctx, lf, lump=0.0, pulled=0.0, lumpx=1250):
+    """star blanket (covers the legs of whoever sits in the bed) + wooden side rail.
+    lump 0..1 = somebody curled up underneath; pulled 0..1 = blanket yanked toward the foot end"""
+    x0, x1, top = BED
+    for lx in (x0 - 30, x1 - 6):                                           # front legs
+        rrect(ctx, lx, top + 60, 46, FLOOR + 56 - top - 60, 14); lin(ctx, lx, 0, lx + 46, 0, [(0, hx('ffc47a')), (1, hx('a8642e'))]); ctx.fill()
+    ctx.rectangle(x0, top + 120, x1 - x0, 74); lin(ctx, 0, top + 120, 0, top + 194, [(0, hx('f4b46a')), (0.2, hx('e8a055')), (1, hx('a8642e'))]); ctx.fill()
+    xr = (x1 - 130) * (1 - pulled) + (x0 + 210) * pulled                   # right edge of the blanket
+    if pulled > 0.3:
+        rrect(ctx, x0, top - 14, x1 - x0, 140, 24); lin(ctx, 0, top - 14, 0, top + 126, [(0, hx('ffffff')), (1, hx('cfdcf4'))]); ctx.fill()
+    col = hx('2f7bff')
+    w = 3 * math.sin(lf * 0.09)
+
+    def path(c):
+        c.new_path(); c.move_to(x0 + 4, top + 6)
+        if lump > 0 and pulled < 0.3:
+            h = 215 * lump
+            c.curve_to(x0 + 60, top - 50, lumpx - 260, top - 40, lumpx - 190, top - 60)
+            c.curve_to(lumpx - 150, top - h * 0.9, lumpx - 90, top - h - 10 + w, lumpx, top - h + w)
+            c.curve_to(lumpx + 110, top - h + w, lumpx + 150, top - h * 0.5, xr, top - 8)
+        else:
+            m = (x0 + xr) / 2
+            c.curve_to(x0 + 50, top - 60 - 60 * pulled, m - 90, top - 78 - 90 * pulled + w, m, top - 62 - 70 * pulled + w)
+            c.curve_to(m + 90, top - 50, xr - 70, top - 34, xr, top - 26)
+        c.line_to(xr + 12, top + 130)
+        n = 7
+        for k in range(n):
+            a = xr + 12 + (x0 - 14 - xr - 12) * k / n; b = xr + 12 + (x0 - 14 - xr - 12) * (k + 1) / n
+            c.curve_to(a + (b - a) * 0.3, top + 168, a + (b - a) * 0.7, top + 168, b, top + 138)
+        c.close_path()
+    soft_shadow(ctx, lambda c, s: path(c), 0, 16, 0.3)
+    path(ctx); lin(ctx, 0, top - 180, 0, top + 160, [(0, mix(col, (1, 1, 1), 0.45)), (0.45, col), (1, mix(col, (0.1, 0, 0.35), 0.4))]); ctx.fill()
+    ctx.save(); path(ctx); ctx.clip()
+    rnd = random.Random(4)
+    for j in range(4):
+        for k in range(9):
+            star(ctx, x0 + 30 + k * 84 + 42 * (j % 2), top - 120 + j * 76, 17, hx('ffd84a') if (j + k) % 3 else hx('ffffff'))
+    for k in range(5):                                                     # soft folds
+        xx = x0 + 60 + k * 130
+        ctx.move_to(xx, top + 30); ctx.curve_to(xx - 14, top + 70, xx + 10, top + 110, xx - 6, top + 160)
+        ctx.set_source_rgba(0.05, 0.05, 0.4, 0.22); ctx.set_line_width(10); ctx.stroke()
+    ctx.restore()
+    if pulled < 0.3:                                                       # folded white cuff at the edge
+        ctx.move_to(xr - 4, top - 24 if not lump else top - 6); ctx.curve_to(xr + 12, top + 30, xr + 2, top + 90, xr + 10, top + 134)
+        ctx.set_source_rgba(1, 1, 1, 0.95); ctx.set_line_width(30); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke(); ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+
+
+def syrup_bottle(ctx, x, yb, s=1.0, a=0.0, level=0.75):
+    """green cough-syrup bottle, bottom-centre at (x, yb)"""
+    ctx.save(); ctx.translate(x, yb); ctx.rotate(a); ctx.scale(s, s)
+    rrect(ctx, -18, -176, 36, 44, 8); lin(ctx, -18, 0, 18, 0, [(0, hx('ffffff')), (1, hx('b8c0e0'))]); ctx.fill()
+    ctx.new_path(); ctx.move_to(-16, -136); ctx.line_to(16, -136); ctx.curve_to(18, -116, 46, -116, 46, -92); ctx.line_to(46, -10)
+    ctx.curve_to(46, 0, 40, 0, 34, 0); ctx.line_to(-34, 0); ctx.curve_to(-40, 0, -46, 0, -46, -10); ctx.line_to(-46, -92); ctx.curve_to(-46, -116, -18, -116, -16, -136); ctx.close_path()
+    lin(ctx, -46, 0, 46, 0, [(0, hx('d8ff7a')), (0.3, hx('8fe022')), (1, hx('3f8a10'))]); ctx.fill()
+    rrect(ctx, -46, -84, 92, 54, 4); lin(ctx, -46, 0, 46, 0, [(0, hx('ffffff')), (1, hx('dfe6ee'))]); ctx.fill()
+    ctx.select_font_face("Lilita One"); ctx.set_font_size(26); e = ctx.text_extents("COUGH"); ctx.move_to(-e.x_advance / 2, -48); ctx.set_source_rgba(*hx('e0264a'), 1); ctx.show_text("COUGH")
+    ctx.rectangle(-32, -110, 8, 100); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.fill()
+    ctx.restore()
+
+
+def tissue(ctx, x, y, r):
+    for dx, dy, q in ((-0.4, 0.1, 0.6), (0.4, 0.05, 0.6), (0, -0.3, 0.7), (0.05, 0.2, 0.6)):
+        sphere(ctx, x + dx * r, y + dy * r, r * q, hx('f6f8ff'))
+
+
+def bedroom(ctx, lf, cat=True, bottle=True):
+    """kid's sick-day bedroom: raspberry-pink wall with stars, snowy window, toy shelf, rocket picture, moon lamp,
+    wooden bed with a star blanket (draw bed_front() over the characters in bed), nightstand + cough syrup, tissues"""
+    shell(ctx, lf, wall=hx('ff9dbb'), wall_hi=hx('ffdbe4'), side=hx('ee7a9e'))
+    rnd = random.Random(12)
+    for k in range(17):
+        star(ctx, 620 + (k % 6) * 215 + 60 * ((k // 6) % 2) + rnd.uniform(-20, 20), 340 + (k // 6) * 250 + rnd.uniform(-30, 30), 20 + 6 * (k % 3), hx('ffe27a') if k % 2 else hx('ffffff'), 0.75)
+    window(ctx, lf, x=170, y=560, w=360, h=470)
+    # toy shelf
+    sx, sy, sw = 690, 960, 440
+    soft_shadow(ctx, lambda c, s: rrect(c, sx - s / 2, sy, sw + s, 26 + s, 8), 8, 18, 0.35)
+    for k, c in enumerate((hx('2f8bff'), hx('ffc93c'), hx('2fbf6f'))):     # books
+        ctx.rectangle(sx + 24 + 36 * k, sy - 112 + 12 * (k % 2), 32, 112 - 12 * (k % 2)); lin(ctx, sx + 24 + 36 * k, 0, sx + 56 + 36 * k, 0, [(0, mix(c, (1, 1, 1), 0.35)), (1, mix(c, (0.2, 0, 0.2), 0.25))]); ctx.fill()
+    bx = sx + 220                                                          # teddy bear
+    for dx, dy, r in ((-28, -116, 15), (28, -116, 15), (0, -34, 42), (0, -86, 36), (-38, -44, 15), (38, -44, 15), (-22, -8, 16), (22, -8, 16)):
+        sphere(ctx, bx + dx, sy + dy, r, hx('c98a4a'))
+    sphere(ctx, bx, sy - 78, 13, hx('ffe2b8'))
+    for dx in (-12, 12):
+        ctx.arc(bx + dx, sy - 94, 4.5, 0, 2 * math.pi); ctx.set_source_rgba(0.15, 0.08, 0.1, 1); ctx.fill()
+    ctx.arc(bx, sy - 82, 5, 0, 2 * math.pi); ctx.fill()
+    sphere(ctx, sx + 340, sy - 46, 46, hx('ff8a1f'))                       # striped ball
+    ctx.save(); ctx.arc(sx + 340, sy - 46, 46, 0, 2 * math.pi); ctx.clip(); ctx.rectangle(sx + 280, sy - 58, 120, 24); ctx.set_source_rgba(1, 1, 1, 0.8); ctx.fill(); ctx.restore()
+    rrect(ctx, sx, sy, sw, 26, 8); lin(ctx, 0, sy, 0, sy + 26, [(0, hx('ffd69a')), (1, hx('b8743a'))]); ctx.fill()
+
+    def rocket(c, x, y):
+        c.new_path(); c.move_to(x, y - 74); c.curve_to(x + 44, y - 30, x + 34, y + 20, x + 26, y + 40); c.line_to(x - 26, y + 40); c.curve_to(x - 34, y + 20, x - 44, y - 30, x, y - 74)
+        lin(c, x - 40, 0, x + 40, 0, [(0, hx('ffffff')), (1, hx('c4d0ee'))]); c.fill()
+        sphere(c, x, y - 16, 14, hx('2f8bff'))
+        for e in (-1, 1):
+            poly(c, [(x + e * 26, y + 10), (x + e * 54, y + 50), (x + e * 24, y + 40)]); c.set_source_rgba(*hx('ff3b5c'), 1); c.fill()
+        poly(c, [(x - 16, y + 42), (x, y + 78 + 6 * math.sin(lf * 0.4)), (x + 16, y + 42)]); c.set_source_rgba(*hx('ffb02e'), 1); c.fill()
+    frame_pic(ctx, 1240, 720, 200, 250, hx('2f8bff'), rocket)
+    # moon lamp glowing on the wall above the bed
+    mx, my = 1640, 820
+    g = cairo.RadialGradient(mx, my, 20, mx, my, 300); g.add_color_stop_rgba(0, 1, 0.95, 0.6, 0.6); g.add_color_stop_rgba(1, 1, 0.95, 0.6, 0)
+    ctx.set_source(g); ctx.arc(mx, my, 300, 0, 2 * math.pi); ctx.fill()
+    ctx.new_path(); ctx.arc(mx, my, 70, 0.6, 2 * math.pi - 0.9); ctx.arc_negative(mx + 34, my - 8, 52, 2 * math.pi - 1.25, 0.95); ctx.close_path()
+    lin(ctx, mx - 70, my - 70, mx + 40, my + 70, [(0, hx('fffbe0')), (1, hx('ffd04a'))]); ctx.fill()
+    light_patch(ctx, lf); god_rays(ctx, lf)
+    rug(ctx, cx=960, cy=FLOOR + 170, rx=600, ry=115, col=hx('5fd0e8'))
+    # nightstand at the foot end: cough syrup + tissue box
+    box3(ctx, 600, 1330, 190, 230, 50, hx('38c6b0'))
+    for yy in (1356, 1456):
+        rrect(ctx, 616, yy, 158, 82, 10); ctx.set_source_rgba(1, 1, 1, 0.28); ctx.fill(); sphere(ctx, 695, yy + 41, 10, hx('ffd23f'))
+    rrect(ctx, 625, 1262, 82, 60, 8); lin(ctx, 625, 0, 707, 0, [(0, hx('ffb0dc')), (1, hx('d84a9a'))]); ctx.fill()
+    tissue(ctx, 666, 1250, 22)
+    if bottle:
+        syrup_bottle(ctx, 755, 1322, 0.85)
+    bed_back(ctx, lf)
+    for k, (x, y) in enumerate(((820, 1650), (1160, 1690), (1270, 1668), (560, 1640), (1420, 1700))):
+        tissue(ctx, x, y, 24 + 4 * (k % 2))
+    cat_bed(ctx, lf, cx=330, cy=FLOOR + 90, cat=cat)

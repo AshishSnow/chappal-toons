@@ -1222,3 +1222,107 @@ def bath_cut(ctx, lf, bang=0.0):
         cut_door(ctx, lf, bang)
     finally:
         BACK = old
+
+
+# ------------------------------------------------------------------ public library (Dec 2026, loud_whisper)
+BOOKC = [hx(c) for c in ('ff3b5c', '2f8bff', 'ffc93c', '22b45a', '8a3cff', 'ff8a1f', 'ff5fa8', '1fc0c8')]
+DESK = (1330, 330, 1352)      # library front desk: x, width, y of the top edge
+
+
+def book(ctx, x, yb, w, h, col, a=0.0, band=True):
+    """one upright book, bottom-left corner at (x, yb), rotated by a around that corner"""
+    ctx.save(); ctx.translate(x, yb); ctx.rotate(a)
+    rrect(ctx, 0, -h, w, h, min(6, w * 0.18))
+    lin(ctx, 0, 0, w, 0, [(0, mix(col, (1, 1, 1), 0.4)), (0.45, col), (1, mix(col, (0.2, 0, 0.25), 0.38))]); ctx.fill()
+    if band:
+        for yy in (0.14, 0.8):
+            ctx.rectangle(0, -h * (1 - yy), w, h * 0.05); ctx.set_source_rgba(1, 0.95, 0.75, 0.8); ctx.fill()
+    ctx.restore()
+
+
+def bookcase(ctx, lf, x, w, top=560, rows=4, shake=0.0, missing=0.0, seed=1):
+    """tall honey-wood bookcase packed with colourful books; shake rattles them, missing = share of books already fallen"""
+    h = FLOOR - top
+    soft_shadow(ctx, lambda c, s: c.rectangle(x - s / 2, top - s / 2, w + s, h + s / 2), 16, 14, 0.35)
+    rrect(ctx, x - 16, top - 26, w + 32, 34, 10); lin(ctx, 0, top - 26, 0, top + 8, [(0, hx('ffd69a')), (1, hx('c07a3a'))]); ctx.fill()
+    ctx.rectangle(x, top, w, h); lin(ctx, x, 0, x + w, 0, [(0, hx('e9a45c')), (0.5, hx('d08a44')), (1, hx('a8622c'))]); ctx.fill()
+    rh = (h - 60) / rows
+    r = random.Random(seed)
+    for j in range(rows):
+        y0 = top + 18 + j * rh; y1 = y0 + rh - 22
+        ctx.rectangle(x + 18, y0, w - 36, rh - 22); lin(ctx, 0, y0, 0, y1, [(0, hx('6a3418')), (1, hx('a0602e'))]); ctx.fill()
+        bx = x + 24
+        while bx < x + w - 56:
+            bw = r.uniform(24, 42); bh = (rh - 34) * r.uniform(0.66, 0.96); col = BOOKC[r.randrange(8)]; q = r.random(); u = r.random()
+            lean = 0.16 if u > 0.93 else 0
+            if q >= missing:
+                a = lean + shake * 0.10 * math.sin(lf * 1.7 + bx); dy = shake * 7 * abs(math.sin(lf * 1.3 + bx * 2))
+                book(ctx, bx, y1 - dy, bw, bh, col, a)
+            bx += bw + (9 if lean else 2)
+        ctx.rectangle(x + 8, y1, w - 16, 20); lin(ctx, 0, y1, 0, y1 + 20, [(0, hx('ffd69a')), (1, hx('b8743a'))]); ctx.fill()
+
+
+def flat_book(ctx, x, y, col, w=96, a=0.0):
+    """closed book lying on the floor"""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a)
+    ctx.save(); ctx.translate(4, 14); ctx.scale(1, 0.25); ctx.arc(0, 0, w * 0.6, 0, 2 * math.pi); ctx.restore(); ctx.set_source_rgba(0.3, 0.08, 0.15, 0.3); ctx.fill()
+    rrect(ctx, -w / 2, -16, w, 28, 7); lin(ctx, 0, -16, 0, 12, [(0, mix(col, (1, 1, 1), 0.3)), (1, mix(col, (0.2, 0, 0.2), 0.3))]); ctx.fill()
+    ctx.rectangle(-w / 2 + 8, -8, w - 6, 12); ctx.set_source_rgba(1, 0.97, 0.88, 1); ctx.fill()
+    ctx.restore()
+
+
+def globe(ctx, x, yb, s, lf, spin=0.04):
+    ctx.save(); ctx.translate(x, yb); ctx.scale(s, s)
+    ctx.save(); ctx.scale(1, 0.3); sphere(ctx, 0, -14, 40, hx('c07a3a')); ctx.restore()
+    ctx.rectangle(-5, -34, 10, 30); ctx.set_source_rgba(*hx('a8622c'), 1); ctx.fill()
+    sphere(ctx, 0, -84, 52, hx('2f9bff'))
+    ctx.save(); ctx.arc(0, -84, 52, 0, 2 * math.pi); ctx.clip()
+    for k in range(4):
+        px = ((k * 62 + lf * 60 * spin) % 220) - 110
+        ctx.save(); ctx.translate(px, -96 + 26 * (k % 2)); ctx.scale(1, 0.75); ctx.arc(0, 0, 22, 0, 2 * math.pi); ctx.restore(); ctx.set_source_rgba(*hx('4fd06a'), 0.95); ctx.fill()
+    ctx.restore()
+    ctx.arc(-18, -104, 12, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.fill()
+    ctx.arc(0, -84, 60, -1.9, 1.6); ctx.set_source_rgba(*hx('ffc93c'), 1); ctx.set_line_width(7); ctx.stroke()
+    ctx.restore()
+
+
+def lib_desk(ctx, lf, jolt=0.0):
+    """front desk (drawn OVER the librarian): QUIET PLEASE sign, green lamp, book stack, bell"""
+    x, w, top = DESK
+    soft_shadow(ctx, lambda c, s: rrect(c, x - 10 - s, FLOOR + 40 - s / 2, w + 420 + 2 * s, 46 + s, 20), 0, 10, 0.4)
+    ctx.rectangle(x, top + 20, w + 400, FLOOR + 60 - top); lin(ctx, x, 0, x + w, 0, [(0, hx('3fd0c0')), (0.5, hx('1fb0a6')), (1, hx('0f8088'))]); ctx.fill()
+    ctx.rectangle(x, FLOOR + 50, w + 400, 30); ctx.set_source_rgba(*hx('0b5a66'), 1); ctx.fill()
+    poly(ctx, [(x + 10, top - 22), (x + w + 400, top - 22), (x + w + 400, top + 8), (x - 22, top + 8)]); lin(ctx, 0, top - 22, 0, top + 8, [(0, hx('ffe6b8')), (1, hx('f0b870'))]); ctx.fill()
+    rrect(ctx, x - 22, top + 6, w + 440, 26, 8); lin(ctx, 0, top + 6, 0, top + 32, [(0, hx('d8924a')), (1, hx('9a5a2a'))]); ctx.fill()
+    # sign
+    sx, sy = x + 30, top + 62
+    ctx.save(); ctx.translate(sx + 120, sy + 62); ctx.rotate(0.03 * jolt * math.sin(lf * 1.9))
+    soft_shadow(ctx, lambda c, s: rrect(c, -120 - s / 2, -62 - s / 2, 240 + s, 124 + s, 16), 6, 8, 0.35)
+    rrect(ctx, -120, -62, 240, 124, 16); lin(ctx, 0, -62, 0, 62, [(0, hx('ffffff')), (1, hx('fff0c8'))]); ctx.fill_preserve(); outline(ctx, 7, (*hx('ff3b5c'), 1))
+    ctx.select_font_face("Lilita One")
+    for t, yy, sz, col in (("QUIET", -2, 62, hx('ff2d55')), ("PLEASE", 44, 42, hx('2a1a5a'))):
+        ctx.set_font_size(sz); e = ctx.text_extents(t); ctx.move_to(-e.x_advance / 2, yy); ctx.set_source_rgba(*col, 1); ctx.show_text(t)
+    ctx.restore()
+
+
+def desk_top(ctx, lf, jolt=0.0):
+    """things standing on the desk (right part, near the frame edge)"""
+    x, w, top = DESK
+    j = 8 * jolt * abs(math.sin(lf * 1.4))
+    for k, c in enumerate((hx('ff5fa8'), hx('2f8bff'), hx('ffc93c'))):
+        rrect(ctx, x + 2 + 6 * (k % 2), top - 30 - 22 * k - j * (k + 1) * 0.6, 92, 21, 5); lin(ctx, 0, top - 30 - 22 * k, 0, top - 9 - 22 * k, [(0, mix(c, (1, 1, 1), 0.35)), (1, mix(c, (0.2, 0, 0.2), 0.25))]); ctx.fill()
+
+
+def library(ctx, lf, shake=0.0, missing=0.0):
+    """cosy public library in winter: violet wall, two tall bookcases, snowy window with a globe, floor books; the desk is
+    drawn separately (lib_desk) so the librarian can stand behind it"""
+    shell(ctx, lf, wall=hx('b49bff'), wall_hi=hx('e6dcff'), side=hx('8f74e8'))
+    for k in range(13):      # paper-star garland
+        u = k / 12; sphere(ctx, 160 + 1700 * u, 400 + 60 * math.sin(u * 3 * math.pi) ** 2, 11, BOOKC[k % 8])
+    window(ctx, lf, x=1010, y=640, w=230, h=400)
+    bookcase(ctx, lf, 150, 330, shake=shake, missing=missing, seed=8)
+    bookcase(ctx, lf, 560, 390, shake=shake, missing=missing, seed=3)
+    bookcase(ctx, lf, 1300, 480, shake=shake, missing=missing, seed=5)
+    globe(ctx, 1060, 1078, 0.9, lf, 0.04 + 0.5 * shake)
+    light_patch(ctx, lf); god_rays(ctx, lf)
+    rug(ctx, cx=1000, cy=FLOOR + 150, rx=560, ry=115, col=hx('ff7ab0'))

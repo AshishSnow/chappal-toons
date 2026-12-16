@@ -1070,3 +1070,155 @@ def bedroom(ctx, lf, cat=True, bottle=True):
     for k, (x, y) in enumerate(((820, 1650), (1160, 1690), (1270, 1668), (560, 1640), (1420, 1700))):
         tissue(ctx, x, y, 24 + 4 * (k % 2))
     cat_bed(ctx, lf, cx=330, cy=FLOOR + 90, cat=cat)
+
+
+# ------------------------------------------------------------------ doll-house cutaway: bathroom | wall + door | hallway (Dec 2026, bath_five)
+CUTX = 1150                   # back-wall x of the dividing wall; its front edge is the strip DOORX0..DOORX1
+DOORX0, DOORX1, DOORB = 1187, 1229, 1687
+TUB = (640, 1110, 1290)       # left, right, rim y
+
+
+def bath_tiles(ctx, x0, x1, y0, y1, q=74):
+    lin(ctx, 0, y0, 0, y1, [(0, hx('62c6cc')), (1, hx('3aa6b2'))]); ctx.rectangle(x0, y0, x1 - x0, y1 - y0); ctx.fill()
+    j = 0; y = y0
+    while y < y1:
+        x = x0 - (q / 2 if j % 2 else 0)
+        while x < x1:
+            rrect(ctx, x + 3, y + 3, q * 1.0 - 6, q * 0.62 - 6, 6)
+            lin(ctx, x, y, x + q, y + q * 0.6, [(0, hx('d9fbf8')), (0.5, hx('a9ebea')), (1, hx('7ad6d9'))]); ctx.fill()
+            x += q
+        y += q * 0.62; j += 1
+
+
+def tub_back(ctx):
+    x0, x1, y = TUB; cx = (x0 + x1) / 2
+    soft_shadow(ctx, lambda c, s: poly(c, [(x0 + 20 - s, FLOOR + 40), (x1 - 20 + s, FLOOR + 40), (x1 + 20 + s, FLOOR + 76 + s), (x0 - 20 - s, FLOOR + 76 + s)]), 0, 0, 0.5)
+    ctx.save(); ctx.translate(cx, y); ctx.scale(1, 0.19); ctx.arc(0, 0, (x1 - x0) / 2 + 14, 0, 2 * math.pi); ctx.restore()
+    lin(ctx, 0, y - 50, 0, y + 50, [(0, hx('ffffff')), (1, hx('e6b8d4'))]); ctx.fill()
+
+
+def foam(ctx, lf, x0, x1, y, amp=1.0, seed=2, r0=34, r1=62):
+    rnd = random.Random(seed); n = int((x1 - x0) / 34)
+    for row in range(2):
+        for k in range(n + 1):
+            r = rnd.uniform(r0, r1) * amp; x = x0 + (x1 - x0) * k / n
+            sphere(ctx, x, y + 26 * row + rnd.uniform(-14, 10) + 4 * math.sin(lf * 0.1 + k * 1.3 + row), r, hx('f2fbff') if (k + row) % 4 else hx('ffe3f4'))
+
+
+def duck(ctx, x, y, s=1.0, a=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s)
+    ctx.save(); ctx.scale(1, 0.72); sphere(ctx, 0, -30, 46, hx('ffd21f')); ctx.restore()
+    poly(ctx, [(-40, -34), (-66, -60), (-30, -50)]); ctx.set_source_rgba(*hx('f5b800'), 1); ctx.fill()
+    sphere(ctx, 24, -62, 30, hx('ffdc3a'))
+    poly(ctx, [(48, -66), (76, -58), (48, -50)]); ctx.set_source_rgba(*hx('ff7a1f'), 1); ctx.fill()
+    ctx.arc(34, -70, 5, 0, 2 * math.pi); ctx.set_source_rgba(0.12, 0.08, 0.1, 1); ctx.fill()
+    ctx.restore()
+
+
+def tub_front(ctx, lf, foam_up=0.0, duck_=True, jump=0.0):
+    """foam + pink claw-foot tub front: draw OVER whoever sits in the bath"""
+    x0, x1, y = TUB
+    foam(ctx, lf, x0 + 34, x1 - 34, y - 14 - 16 * foam_up - 26 * jump)
+    if duck_:
+        duck(ctx, x1 - 92, y - 70 + 5 * math.sin(lf * 0.11) - 90 * jump, 0.95, 0.06 * math.sin(lf * 0.09) + 0.5 * jump)
+    for fx, e in ((x0 + 90, -1), (x1 - 90, 1)):       # golden claw feet
+        ctx.save(); ctx.translate(fx, FLOOR + 14); ctx.scale(1, 1.25); sphere(ctx, 0, 0, 34, hx('ffc93c')); ctx.restore(); sphere(ctx, fx + e * 14, FLOOR + 46, 22, hx('ffb31f'))
+    col = hx('ff7fb8')
+    ctx.new_path(); ctx.move_to(x0 - 6, y + 6); ctx.curve_to(x0 + 2, y + 160, x0 + 50, FLOOR + 22, x0 + 150, FLOOR + 24); ctx.line_to(x1 - 150, FLOOR + 24); ctx.curve_to(x1 - 50, FLOOR + 22, x1 - 2, y + 160, x1 + 6, y + 6); ctx.close_path()
+    lin(ctx, x0, 0, x1, 0, [(0, mix(col, (1, 1, 1), 0.35)), (0.3, mix(col, (1, 1, 1), 0.2)), (0.65, col), (1, mix(col, (0.3, 0, 0.3), 0.35))]); ctx.fill()
+    ctx.save(); ctx.translate(x0 + 100, y + 120); ctx.rotate(0.15); ctx.scale(0.32, 1); ctx.arc(0, 0, 76, 0, 2 * math.pi); ctx.restore(); ctx.set_source_rgba(1, 1, 1, 0.4); ctx.fill()
+    for k in range(5):                                  # little white hearts on the tub
+        heart(ctx, x0 + 100 + 70 * k, y + 150 + 24 * (k % 2), 0.5, hx('ffffff'))
+    rrect(ctx, x0 - 26, y - 10, x1 - x0 + 52, 36, 18); lin(ctx, 0, y - 10, 0, y + 26, [(0, hx('ffffff')), (1, hx('e3bcd6'))]); ctx.fill()
+    rnd = random.Random(8)
+    for k in range(6):                                  # foam slopping over the rim
+        fx = x0 + 60 + 76 * k
+        for j in range(3):
+            sphere(ctx, fx + rnd.uniform(-16, 16), y + 2 + 20 * j, 24 - 5 * j, hx('f6fdff'))
+
+
+def cut_door(ctx, lf, bang=0.0):
+    """the dividing wall seen edge-on: white wall end + a red door slab in profile (gold knobs both sides, light gap below)"""
+    dx = bang * 7 * math.sin(lf * 2.7)
+    poly(ctx, [(CUTX, TOP), (CUTX, FLOOR), (DOORX0, DOORB), (DOORX0, 110)])                  # bathroom-side face
+    lin(ctx, CUTX, 0, DOORX0, 0, [(0, hx('a9dfe2')), (1, hx('d9f6f6'))]); ctx.fill()
+    ctx.rectangle(DOORX0, -600, DOORX1 - DOORX0, 600 + 900); lin(ctx, DOORX0, 0, DOORX1, 0, [(0, hx('ffffff')), (1, hx('d9c8ea'))]); ctx.fill()
+    rrect(ctx, DOORX0 - 16, 872, DOORX1 - DOORX0 + 32, 34, 8); lin(ctx, 0, 872, 0, 906, [(0, hx('ffffff')), (1, hx('cdb8dc'))]); ctx.fill()
+    g = cairo.RadialGradient(1208, DOORB - 10, 5, 1208, DOORB - 10, 120); g.add_color_stop_rgba(0, 1, 0.95, 0.6, 0.9); g.add_color_stop_rgba(1, 1, 0.95, 0.6, 0); ctx.set_source(g); ctx.arc(1208, DOORB - 10, 120, 0, 2 * math.pi); ctx.fill()
+    rrect(ctx, DOORX0 + 3 + dx, 906, DOORX1 - DOORX0 - 6, DOORB - 906 - 26, 6)
+    lin(ctx, DOORX0, 0, DOORX1, 0, [(0, hx('ff8a7a')), (0.4, hx('ff3b4e')), (1, hx('b3123c'))]); ctx.fill()
+    for e, kx in ((-1, DOORX0 - 12), (1, DOORX1 + 12)):
+        ctx.rectangle(min(kx, kx - e * 16) + dx, 1322, 18, 12); ctx.set_source_rgba(*hx('d99a1f'), 1); ctx.fill(); sphere(ctx, kx + dx, 1328, 17, hx('ffd23f'))
+    for yy in (1000, 1560):
+        rrect(ctx, DOORX0 - 2 + dx, yy, DOORX1 - DOORX0 + 4, 40, 5); ctx.set_source_rgba(*hx('ffd98a'), 1); ctx.fill()
+
+
+def armchair_side(ctx, lf):
+    """plush teal armchair facing LEFT + round footstool + floor lamp (Dad's reading corner, right outside the bathroom)"""
+    ctx.save(); ctx.translate(60, 0)
+    col = hx('19b5a5'); lt, dk = mix(col, (1, 1, 1), 0.4), mix(col, (0, 0.05, 0.25), 0.35)
+    soft_shadow(ctx, lambda c, s: rrect(c, 1535 - s, FLOOR + 14, 360 + 2 * s, 40 + s, 20), 0, 0, 0.5)
+    lx = 1930                                           # lamp
+    ctx.rectangle(lx - 6, 960, 12, FLOOR - 930); lin(ctx, lx - 6, 0, lx + 6, 0, [(0, hx('ffe08a')), (1, hx('b87a1f'))]); ctx.fill()
+    g = cairo.RadialGradient(lx, 930, 20, lx, 930, 340); g.add_color_stop_rgba(0, 1, 0.92, 0.6, 0.6); g.add_color_stop_rgba(1, 1, 0.92, 0.6, 0); ctx.set_source(g); ctx.arc(lx, 930, 340, 0, 2 * math.pi); ctx.fill()
+    poly(ctx, [(lx - 50, 850), (lx + 50, 850), (lx + 92, 980), (lx - 92, 980)]); lin(ctx, 0, 850, 0, 980, [(0, hx('ffd35a')), (1, hx('ff9a3d'))]); ctx.fill()
+    rrect(ctx, 1770, 1150, 110, FLOOR - 1120, 46); lin(ctx, 1770, 0, 1880, 0, [(0, lt), (1, dk)]); ctx.fill()
+    rrect(ctx, 1640, 1456, 220, 120, 30); lin(ctx, 0, 1456, 0, 1576, [(0, lt), (1, dk)]); ctx.fill()
+    ctx.save(); ctx.translate(1600, 1506); ctx.scale(1, 0.75); sphere(ctx, 0, 24, 66, hx('ff8ac4')); ctx.restore()     # footstool
+    for fx in (1560, 1630, 1665, 1845):
+        ctx.rectangle(fx, FLOOR + 4, 16, 30); ctx.set_source_rgba(*hx('8a5228'), 1); ctx.fill()
+    ctx.restore()
+
+
+def armchair_arm(ctx):
+    col = hx('19b5a5'); ctx.save(); ctx.translate(60, 0)
+    rrect(ctx, 1690, 1408, 180, 62, 30); lin(ctx, 0, 1408, 0, 1470, [(0, mix(col, (1, 1, 1), 0.5)), (1, mix(col, (0, 0.05, 0.25), 0.2))]); ctx.fill()
+    rrect(ctx, 1712, 1450, 148, 120, 16); lin(ctx, 0, 1450, 0, 1570, [(0, mix(col, (1, 1, 1), 0.1)), (1, mix(col, (0, 0.05, 0.25), 0.35))]); ctx.fill(); ctx.restore()
+
+
+def bath_cut(ctx, lf, bang=0.0):
+    """cutaway: aqua tiled bathroom (left) | red door in profile | lilac hallway with Dad's armchair (right)"""
+    global BACK
+    old = BACK; BACK = (120, 2500)
+    try:
+        shell(ctx, lf, wall=hx('c79bff'), wall_hi=hx('ecd6ff'), side=hx('a878e6'))           # hallway
+        for x, y, w, h, c, fn in ((1330, 560, 170, 200, hx('ff8a1f'), lambda c, x, y: heart(c, x, y, 1.0)),
+                                  (1560, 500, 190, 240, hx('22b45a'), lambda c, x, y: sphere(c, x, y, 42, hx('ffc93c'))),
+                                  (2030, 600, 160, 190, hx('ff4fa0'), lambda c, x, y: [sphere(c, x + d, y, 15, hx('2f8bff')) for d in (-32, 0, 32)])):
+            frame_pic(ctx, x, y, w, h, c, fn)
+        rug(ctx, cx=1640, cy=FLOOR + 120, rx=420, ry=80, col=hx('ffb02e'))
+        pot(ctx, 2080, FLOOR + 40, 1.5, lf)
+        armchair_side(ctx, lf)
+        ctx.save()                                                                             # bathroom
+        poly(ctx, [(-5000, -3000), (DOORX0, -3000), (DOORX0, 110), (CUTX, TOP), (CUTX, FLOOR), toward_vp((CUTX, FLOOR), 3), (-5000, 4000)]); ctx.clip()
+        shell(ctx, lf, wall=hx('4fd0d6'), wall_hi=hx('b8f5f0'), side=hx('35b4c0'))
+        bath_tiles(ctx, 120, CUTX, 1000, FLOOR)
+        ctx.rectangle(120, 984, CUTX - 120, 22); lin(ctx, 0, 984, 0, 1006, [(0, hx('ff9ccb')), (1, hx('e0569a'))]); ctx.fill()
+        ds = (0, 42, 96, 166, 258, 380, 540, 760, 1100)
+        for j in range(len(ds) - 1):                                                          # checker floor
+            for i in range(-14, 4):
+                t0, t1 = ds[j] / (FLOOR - VP[1]), ds[j + 1] / (FLOOR - VP[1])
+                a, b = (VP[0] + i * 110, FLOOR), (VP[0] + (i + 1) * 110, FLOOR)
+                poly(ctx, [toward_vp(a, t0), toward_vp(b, t0), toward_vp(b, t1), toward_vp(a, t1)])
+                ctx.set_source_rgba(*(hx('ffffff') if (i + j) % 2 else hx('7fdfe0')), 1); ctx.fill()
+        g = cairo.LinearGradient(0, FLOOR, 0, FLOOR + 80); g.add_color_stop_rgba(0, 0, 0.25, 0.35, 0.35); g.add_color_stop_rgba(1, 0, 0.25, 0.35, 0); ctx.set_source(g); ctx.rectangle(-2000, FLOOR, 4000, 80); ctx.fill()
+        window(ctx, lf, x=640, y=560, w=230, h=300)
+        sx, sy, sw = 935, 880, 190                                                            # shelf: candles + rolled towels
+        soft_shadow(ctx, lambda c, s: rrect(c, sx - s / 2, sy, sw + s, 20 + s, 6), 6, 16, 0.35)
+        for k, (cx, h) in enumerate(((965, 70), (1000, 46))):
+            rrect(ctx, cx - 14, sy - h, 28, h, 6); lin(ctx, cx - 14, 0, cx + 14, 0, [(0, hx('fffaf0')), (1, hx('ffd9b0'))]); ctx.fill()
+            fy = sy - h - 18; q = 1 + 0.15 * math.sin(lf * 0.5 + k * 2)
+            g = cairo.RadialGradient(cx, fy, 2, cx, fy, 80); g.add_color_stop_rgba(0, 1, 0.85, 0.4, 0.7); g.add_color_stop_rgba(1, 1, 0.85, 0.4, 0); ctx.set_source(g); ctx.arc(cx, fy, 80, 0, 2 * math.pi); ctx.fill()
+            ctx.save(); ctx.translate(cx, fy); ctx.scale(0.5, q); sphere(ctx, 0, 0, 17, hx('ffb02e')); ctx.restore()
+        for k, (dx, dy, c) in enumerate(((1048, -22, hx('ff8ac4')), (1094, -22, hx('ffd23f')), (1071, -60, hx('9a5cff')))):
+            sphere(ctx, dx, sy + dy, 23, c); ctx.arc(dx, sy + dy, 11, 0, 5); ctx.set_source_rgba(1, 1, 1, 0.7); ctx.set_line_width(4); ctx.stroke()
+        rrect(ctx, sx, sy, sw, 20, 6); lin(ctx, 0, sy, 0, sy + 20, [(0, hx('ffffff')), (1, hx('d8b8d0'))]); ctx.fill()
+        rug(ctx, cx=880, cy=FLOOR + 190, rx=330, ry=58, col=hx('ff9ccb'))
+        tub_back(ctx)
+        for k in range(4):                                                                    # steam
+            u = (lf * 0.008 + k / 4) % 1; x = 690 + 110 * k
+            g = cairo.RadialGradient(x, 1180 - 420 * u, 4, x, 1180 - 420 * u, 90 + 60 * u); g.add_color_stop_rgba(0, 1, 1, 1, 0.35 * (1 - u)); g.add_color_stop_rgba(1, 1, 1, 1, 0); ctx.set_source(g); ctx.arc(x, 1180 - 420 * u, 160, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+        cut_door(ctx, lf, bang)
+    finally:
+        BACK = old

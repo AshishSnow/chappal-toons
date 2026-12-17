@@ -59,6 +59,8 @@ DAD = dict(n='DAD', leg=135, tor=265, sh=158, wa=84, R=116, neck=0, shirt='orang
   face=[(-.66,-.75),(-.4,-.98),(.4,-.98),(.66,-.75),(.8,.0),(1.0,.5),(.62,.98),(-.62,.98),(-1.0,.5),(-.8,.0)])
 LIB = dict(n='SHHH', leg=205, tor=225, sh=58, wa=82, R=100, neck=66, shirt='navy', pants='teal', skin='paper', shoe='brick',
   face=[(-.8,-.55),(-.4,-.95),(.4,-.95),(.8,-.55),(.62,.25),(.16,1.2),(-.16,1.2),(-.62,.25)])
+GUARD = dict(n='GUARD', leg=190, tor=250, sh=132, wa=96, R=92, neck=24, shirt='navy', pants='ink', skin='skin', shoe='ink',   # airport guard: wide shoulders, small egg head, flat cap
+  face=[(-.5,-.8),(.5,-.8),(.72,-.2),(.86,.45),(.5,1.05),(-.5,1.05),(-.86,.45),(-.72,-.2)])
 
 def eye(ctx, x, y, r, kind, sd, w, look=(0, 0), seed=1):
     if kind in ('closed', 'happy'):
@@ -110,6 +112,10 @@ def hair_front(ctx, c, R, w):
         line(ctx, S([(-.4,-1.02),(.1,-.98),(.6,-1.12)], R), w * .7, 79, 'navy')
     elif n == 'SHHH':
         shape(ctx, S([(-.86,-.1),(-.9,-.7),(-.3,-1.1),(.4,-1.1),(.92,-.7),(.86,-.1),(.6,-.55),(.2,-.45),(-.1,-.7),(-.5,-.45)], R), 'brick', w, 80)
+    elif n == 'GUARD':
+        shape(ctx, S([(-.74,-.3),(-.78,-.8),(.78,-.8),(.74,-.3),(.6,-.62),(-.6,-.62)], R), 'ink', w, 161)
+        shape(ctx, S([(-.82,-.72),(-1.12,-1.3),(-.5,-1.62),(.5,-1.62),(1.12,-1.3),(.82,-.72)], R), 'teal', w, 162, S([(.2,-1.8),(1.3,-1.8),(1.3,-.6),(.2,-.6)], R))
+        shape(ctx, S([(-.86,-.8),(.86,-.8),(1.08,-.52),(-1.08,-.52)], R), 'ink', w, 163); shape(ctx, S([(0,-1.42),(.2,-1.24),(0,-.98),(-.2,-1.24)], R), 'yellow', w * .6, 164)
 
 def head(ctx, c, R, eyes='open', mth='flat', brow=0.0, look=(0, 0), glasses=True, w=None, crack=False):
     """front (slightly 3/4) head, centre at 0,0"""
@@ -130,7 +136,7 @@ def head(ctx, c, R, eyes='open', mth='flat', brow=0.0, look=(0, 0), glasses=True
             if crack: line(ctx, [((.2 * e + .12) * R, -.2 * R), ((.36 * e + .06) * R, -.02 * R), ((.3 * e) * R, .06 * R), ((.46 * e + .05) * R, .2 * R)], w * .55, 93 + e)
         brush(ctx, (-.1 * R, -.04 * R), (.14 * R, -.04 * R), w, 91, 0, 'yellow')
     line(ctx, S([(.06,.08),(.2,.36),(.0,.42)], R), w * .8, 94)
-    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7}[c['n']] * R
+    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7, 'GUARD': .62}[c['n']] * R
     if mth == 'shout': my += .05 * R if c['n'] == 'DAD' else -.04 * R
     mouth(ctx, .03 * R, my, R * (.82 if c['n'] == 'SHHH' else .64 if c['n'] == 'MOM' and mth == 'shout' else 1), mth, w)
     ctx.save(); ctx.translate(0, -.12 * R if mth == 'shout' and c['n'] == 'DAD' else 0)
@@ -191,7 +197,7 @@ def body(ctx, c, x, y, s=1.0, hands=None, lean=0.0, side=False, hd=None, tilt=0.
     tp = [(-sh * k, ty + 12), (-sh * .4 * k, ty - 6), (sh * .4 * k, ty - 6), (sh * k, ty + 12), (wa * 1.1 * k, -lg + 6), (-wa * 1.1 * k, -lg + 6)]
     shape(ctx, tp, c['shirt'], w, 151, [(sh * .25 * k, ty - 20), (sh * 2, ty - 20), (sh * 2, 0), (wa * .5 * k, 0)])
     if not SIL[0] and not side:
-        fs = min(58, 118 / len(c['n']) * .62 * (1.5 if c['n'] == 'DAD' else 1)); ctx.select_font_face('Lilita One'); ctx.set_font_size(fs); e_ = ctx.text_extents(c['n'])
+        fs = min(58, 118 / len(c['n']) * .62 * ({'DAD': 1.5, 'GUARD': 2.2}.get(c['n'], 1))); ctx.select_font_face('Lilita One'); ctx.set_font_size(fs); e_ = ctx.text_extents(c['n'])
         ctx.move_to(-e_.x_advance / 2, ty + t * .62); ctx.text_path(c['n']); ctx.set_source_rgb(*C['ink']); ctx.set_line_width(9); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve(); ctx.set_source_rgb(*C['paper']); ctx.fill()
     hp = (0, ty - c['neck'] - R * .78)
     ctx.save(); ctx.translate(*hp); ctx.rotate(tilt)

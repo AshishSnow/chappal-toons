@@ -9,6 +9,7 @@ Original characters only. They mirror the 2D sketch cast (`engine/doodle.py`), s
 - **DAD**: a stocky round-faced dad with warm brown skin, short black hair, a thick black mustache, orange sweater, dark grey trousers, brown shoes.
 - **NEIGHBOR**: a friendly round-faced man with light skin, short brown hair, round black glasses, a big cheerful smile, blue sweater, dark brown trousers, black shoes.
 - **LIBRARIAN**: a short round-faced librarian woman with fair rosy skin, big curly red-orange hair, round yellow glasses, small gold earrings, turquoise sweater, navy trousers, pink shoes.
+- **GUARD**: a tall broad-shouldered airport guard man with light tan skin, a small egg-shaped head, thick dark eyebrows, a flat teal cap with a small golden diamond badge, navy uniform shirt, black trousers, black shoes.
 - **CAT**: a fluffy orange cat with a round face, pale green eyes, a pink nose and a long striped tail.
 
 Per-episode props (add after the DNA, same words every shot), e.g. winter_boots: "bright red snow boots with fluffy white cuffs and a thick dark sole".

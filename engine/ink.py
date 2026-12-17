@@ -62,6 +62,9 @@ LIB = dict(n='SHHH', leg=205, tor=225, sh=58, wa=82, R=100, neck=66, shirt='navy
 GUARD = dict(n='GUARD', leg=190, tor=250, sh=132, wa=96, R=92, neck=24, shirt='navy', pants='ink', skin='skin', shoe='ink',   # airport guard: wide shoulders, small egg head, flat cap
   face=[(-.5,-.8),(.5,-.8),(.72,-.2),(.86,.45),(.5,1.05),(-.5,1.05),(-.86,.45),(-.72,-.2)])
 
+CLERK = dict(n='CLERK', leg=225, tor=205, sh=60, wa=46, R=90, neck=58, shirt='yellow', pants='ink', skin='skin', shoe='teal',   # sleepy cashier: bean pole, very long face, curly mop under a visor
+  face=[(-.52,-.8),(.52,-.8),(.62,-.1),(.56,.8),(.26,1.34),(-.26,1.34),(-.56,.8),(-.62,-.1)])
+
 def eye(ctx, x, y, r, kind, sd, w, look=(0, 0), seed=1):
     if kind in ('closed', 'happy'):
         d = .35 if kind == 'closed' else -.55
@@ -96,6 +99,7 @@ def hair_back(ctx, c, R, w):
     if c['n'] == 'MOM':
         shape(ctx, S([(-.2,-1.0),(-.62,-1.2),(-.5,-1.72),(.02,-1.9),(.42,-1.5),(.3,-1.05)], R), 'ink', w, 71)
         shape(ctx, S([(-.8,-.7),(0,-1.2),(.8,-.7),(.98,.5),(.6,.75),(-.6,.75),(-.98,.5)], R), 'ink', w, 72)
+    if c['n'] == 'CLERK': shape(ctx, S([(-.7,.2),(-1.0,-.1),(-.86,-.45),(-1.12,-.8),(-.8,-1.1),(-.84,-1.5),(-.4,-1.5),(-.1,-1.85),(.25,-1.5),(.7,-1.62),(.76,-1.2),(1.12,-.95),(.86,-.5),(1.02,-.1),(.7,.2)], R), 'brick', w, 171)
     if c['n'] == 'SHHH':
         shape(ctx, S([(-.95,.1),(-1.1,-.5),(-.85,-.85),(-.98,-1.3),(-.6,-1.45),(-.55,-1.95),(-.1,-1.85),(.2,-2.25),(.42,-1.8),(.75,-1.65),(.7,-1.25),(1.02,-1.0),(.88,-.6),(1.12,-.3),(.9,.15)], R), 'brick', w, 73, S([(.1,-2.4),(1.4,-2.4),(1.4,.4),(.3,.4)], R))
 
@@ -112,6 +116,8 @@ def hair_front(ctx, c, R, w):
         line(ctx, S([(-.4,-1.02),(.1,-.98),(.6,-1.12)], R), w * .7, 79, 'navy')
     elif n == 'SHHH':
         shape(ctx, S([(-.86,-.1),(-.9,-.7),(-.3,-1.1),(.4,-1.1),(.92,-.7),(.86,-.1),(.6,-.55),(.2,-.45),(-.1,-.7),(-.5,-.45)], R), 'brick', w, 80)
+    elif n == 'CLERK':
+        shape(ctx, S([(-.66,-.72),(.66,-.72),(.7,-1.04),(-.7,-1.04)], R), 'teal', w, 172); shape(ctx, S([(-.7,-.74),(.7,-.74),(.95,-.5),(-.95,-.5)], R), 'teal', w, 173)
     elif n == 'GUARD':
         shape(ctx, S([(-.74,-.3),(-.78,-.8),(.78,-.8),(.74,-.3),(.6,-.62),(-.6,-.62)], R), 'ink', w, 161)
         shape(ctx, S([(-.82,-.72),(-1.12,-1.3),(-.5,-1.62),(.5,-1.62),(1.12,-1.3),(.82,-.72)], R), 'teal', w, 162, S([(.2,-1.8),(1.3,-1.8),(1.3,-.6),(.2,-.6)], R))
@@ -136,7 +142,7 @@ def head(ctx, c, R, eyes='open', mth='flat', brow=0.0, look=(0, 0), glasses=True
             if crack: line(ctx, [((.2 * e + .12) * R, -.2 * R), ((.36 * e + .06) * R, -.02 * R), ((.3 * e) * R, .06 * R), ((.46 * e + .05) * R, .2 * R)], w * .55, 93 + e)
         brush(ctx, (-.1 * R, -.04 * R), (.14 * R, -.04 * R), w, 91, 0, 'yellow')
     line(ctx, S([(.06,.08),(.2,.36),(.0,.42)], R), w * .8, 94)
-    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7, 'GUARD': .62}[c['n']] * R
+    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7, 'GUARD': .62, 'CLERK': .86}[c['n']] * R
     if mth == 'shout': my += .05 * R if c['n'] == 'DAD' else -.04 * R
     mouth(ctx, .03 * R, my, R * (.82 if c['n'] == 'SHHH' else .64 if c['n'] == 'MOM' and mth == 'shout' else 1), mth, w)
     ctx.save(); ctx.translate(0, -.12 * R if mth == 'shout' and c['n'] == 'DAD' else 0)

@@ -32,7 +32,7 @@ You are making one new original animated comedy Short per run for the Chappal To
 Replaces the hybrid 3D look, the v2 sketch characters, the cut-based shots and the old sound palette. Model every new video on `engine/ink_whisper.py` + `engine/ink_whisper_audio.py` (watch `videos/loud_whisper_ink.mp4`). Never go back to `scenesNN.py` / `doodle.py` / `set3d.py`.
 **Look (`engine/ink.py`)**
 - Thick uneven black brush outlines, flat fills, sharp angular faces, long hard shadows (`cast`), light paper grain (`grain`). ONLY the 8 locked colours in `PAL`; yellow + orange are the accents.
-- Cast: `SON`, `MOM`, `DAD`, `LIB`, `GUARD` (front view only) (names on shirts in front view). A new character = a new dict with its own clear silhouette (head shape, hair, proportions) in ink.py, added to `head`, `hair_*` and `head_side`; never redesign the existing ones.
+- Cast: `SON`, `MOM`, `DAD`, `LIB`, `GUARD` + `CLERK` (both front view only) (names on shirts in front view). A new character = a new dict with its own clear silhouette (head shape, hair, proportions) in ink.py, added to `head`, `hair_*` and `head_side`; never redesign the existing ones.
 - SMALL characters in a big detailed set: about 15-25% of the frame height (body scale ~.62-.70 at camera zoom ~1.0-1.25). No giant face close-ups. The set fills the frame: tall windows, shelves, lamps, small background life (snow, sleeping cat), dark foreground silhouettes that slide faster.
 **One continuous take - NO CUTS, no whip blurs, no split screens, no shot changes**
 - The whole Short (22-26 s, 24 fps) is one wide world (~2000-2700 units) that the camera glides through with `spline(t, CAMX / CAMZ)`. Everything is a function of time `t`.

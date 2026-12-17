@@ -132,7 +132,7 @@ def head(ctx, c, R, eyes='open', mth='flat', brow=0.0, look=(0, 0), glasses=True
     line(ctx, S([(.06,.08),(.2,.36),(.0,.42)], R), w * .8, 94)
     my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7}[c['n']] * R
     if mth == 'shout': my += .05 * R if c['n'] == 'DAD' else -.04 * R
-    mouth(ctx, .03 * R, my, R * (.82 if c['n'] == 'SHHH' else 1), mth, w)
+    mouth(ctx, .03 * R, my, R * (.82 if c['n'] == 'SHHH' else .64 if c['n'] == 'MOM' and mth == 'shout' else 1), mth, w)
     ctx.save(); ctx.translate(0, -.12 * R if mth == 'shout' and c['n'] == 'DAD' else 0)
     if c['n'] == 'DAD': shape(ctx, S([(.04,.42),(.3,.36),(.72,.62),(.36,.6),(.04,.56),(-.28,.62),(-.64,.66),(-.22,.38)], R), 'ink', w * .7, 96)
     ctx.restore()

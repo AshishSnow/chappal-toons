@@ -11,6 +11,7 @@ Original characters only. They mirror the 2D sketch cast (`engine/doodle.py`), s
 - **LIBRARIAN**: a short round-faced librarian woman with fair rosy skin, big curly red-orange hair, round yellow glasses, small gold earrings, turquoise sweater, navy trousers, pink shoes.
 - **GUARD**: a tall broad-shouldered airport guard man with light tan skin, a small egg-shaped head, thick dark eyebrows, a flat teal cap with a small golden diamond badge, navy uniform shirt, black trousers, black shoes.
 - **CLERK**: a tall very thin sleepy teenage cashier boy with light tan skin, a very long face, curly rust-red hair, a teal visor, plain yellow work shirt, black trousers, teal shoes.
+- **GRANDMA**: a short round grandma with warm light-brown skin, soft rosy cheeks, fluffy white curly hair with a tall white bun on top, a mustard-yellow cardigan, a dark red skirt, navy shoes.
 - **CAT**: a fluffy orange cat with a round face, pale green eyes, a pink nose and a long striped tail.
 
 Per-episode props (add after the DNA, same words every shot), e.g. winter_boots: "bright red snow boots with fluffy white cuffs and a thick dark sole".

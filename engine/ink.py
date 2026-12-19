@@ -65,6 +65,9 @@ GUARD = dict(n='GUARD', leg=190, tor=250, sh=132, wa=96, R=92, neck=24, shirt='n
 CLERK = dict(n='CLERK', leg=225, tor=205, sh=60, wa=46, R=90, neck=58, shirt='yellow', pants='ink', skin='skin', shoe='teal',   # sleepy cashier: bean pole, very long face, curly mop under a visor
   face=[(-.52,-.8),(.52,-.8),(.62,-.1),(.56,.8),(.26,1.34),(-.26,1.34),(-.56,.8),(-.62,-.1)])
 
+GRAN = dict(n='GRAN', leg=118, tor=192, sh=94, wa=100, R=98, neck=10, shirt='yellow', pants='brick', skin='skin', shoe='navy',   # grandma: short and round, white cloud of hair with a tall bun
+  face=[(-.8,-.5),(-.42,-.9),(.42,-.9),(.8,-.5),(.86,.25),(.46,.8),(0,.94),(-.46,.8),(-.86,.25)])
+
 def eye(ctx, x, y, r, kind, sd, w, look=(0, 0), seed=1):
     if kind in ('closed', 'happy'):
         d = .35 if kind == 'closed' else -.55
@@ -100,6 +103,9 @@ def hair_back(ctx, c, R, w):
         shape(ctx, S([(-.2,-1.0),(-.62,-1.2),(-.5,-1.72),(.02,-1.9),(.42,-1.5),(.3,-1.05)], R), 'ink', w, 71)
         shape(ctx, S([(-.8,-.7),(0,-1.2),(.8,-.7),(.98,.5),(.6,.75),(-.6,.75),(-.98,.5)], R), 'ink', w, 72)
     if c['n'] == 'CLERK': shape(ctx, S([(-.7,.2),(-1.0,-.1),(-.86,-.45),(-1.12,-.8),(-.8,-1.1),(-.84,-1.5),(-.4,-1.5),(-.1,-1.85),(.25,-1.5),(.7,-1.62),(.76,-1.2),(1.12,-.95),(.86,-.5),(1.02,-.1),(.7,.2)], R), 'brick', w, 171)
+    if c['n'] == 'GRAN':
+        shape(ctx, S([(-.3,-1.0),(-.42,-1.5),(-.2,-1.86),(.2,-1.86),(.42,-1.5),(.3,-1.0)], R), 'paper', w, 175)
+        shape(ctx, S([(-.92,.3),(-1.18,-.1),(-1.1,-.6),(-.8,-1.05),(-.3,-1.24),(.3,-1.24),(.8,-1.05),(1.1,-.6),(1.18,-.1),(.92,.3)], R), 'paper', w, 176)
     if c['n'] == 'SHHH':
         shape(ctx, S([(-.95,.1),(-1.1,-.5),(-.85,-.85),(-.98,-1.3),(-.6,-1.45),(-.55,-1.95),(-.1,-1.85),(.2,-2.25),(.42,-1.8),(.75,-1.65),(.7,-1.25),(1.02,-1.0),(.88,-.6),(1.12,-.3),(.9,.15)], R), 'brick', w, 73, S([(.1,-2.4),(1.4,-2.4),(1.4,.4),(.3,.4)], R))
 
@@ -116,6 +122,8 @@ def hair_front(ctx, c, R, w):
         line(ctx, S([(-.4,-1.02),(.1,-.98),(.6,-1.12)], R), w * .7, 79, 'navy')
     elif n == 'SHHH':
         shape(ctx, S([(-.86,-.1),(-.9,-.7),(-.3,-1.1),(.4,-1.1),(.92,-.7),(.86,-.1),(.6,-.55),(.2,-.45),(-.1,-.7),(-.5,-.45)], R), 'brick', w, 80)
+    elif n == 'GRAN':
+        shape(ctx, S([(-.86,.05),(-.98,-.55),(-.5,-1.02),(.5,-1.02),(.98,-.55),(.86,.05),(.72,-.38),(.36,-.56),(0,-.46),(-.36,-.58),(-.72,-.38)], R), 'paper', w, 177)
     elif n == 'CLERK':
         shape(ctx, S([(-.66,-.72),(.66,-.72),(.7,-1.04),(-.7,-1.04)], R), 'teal', w, 172); shape(ctx, S([(-.7,-.74),(.7,-.74),(.95,-.5),(-.95,-.5)], R), 'teal', w, 173)
     elif n == 'GUARD':
@@ -142,7 +150,7 @@ def head(ctx, c, R, eyes='open', mth='flat', brow=0.0, look=(0, 0), glasses=True
             if crack: line(ctx, [((.2 * e + .12) * R, -.2 * R), ((.36 * e + .06) * R, -.02 * R), ((.3 * e) * R, .06 * R), ((.46 * e + .05) * R, .2 * R)], w * .55, 93 + e)
         brush(ctx, (-.1 * R, -.04 * R), (.14 * R, -.04 * R), w, 91, 0, 'yellow')
     line(ctx, S([(.06,.08),(.2,.36),(.0,.42)], R), w * .8, 94)
-    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7, 'GUARD': .62, 'CLERK': .86}[c['n']] * R
+    my = {'SON': .6, 'MOM': .66, 'DAD': .74, 'SHHH': .7, 'GUARD': .62, 'CLERK': .86, 'GRAN': .6}[c['n']] * R
     if mth == 'shout': my += .05 * R if c['n'] == 'DAD' else -.04 * R
     mouth(ctx, .03 * R, my, R * (.82 if c['n'] == 'SHHH' else .64 if c['n'] == 'MOM' and mth == 'shout' else 1), mth, w)
     ctx.save(); ctx.translate(0, -.12 * R if mth == 'shout' and c['n'] == 'DAD' else 0)
@@ -156,6 +164,7 @@ def head_side(ctx, c, R, w=None, eyes='open', mth='flat'):
     """profile, facing right"""
     w = w or R * .085; n = c['n']; jaw = {'DAD': .2, 'SHHH': -.08}.get(n, 0); ch = {'MOM': .12, 'SHHH': .2}.get(n, 0)
     if n == 'MOM': shape(ctx, S([(-.7,-.7),(-1.25,-1.1),(-1.4,-.6),(-1.2,-.15),(-.8,-.2)], R), 'ink', w, 101)
+    if n == 'GRAN': shape(ctx, S([(-.7,-.9),(-.9,-1.4),(-.55,-1.7),(-.2,-1.45),(-.3,-1.0)], R), 'paper', w, 178)
     if n == 'SHHH': shape(ctx, S([(-1.0,.2),(-1.2,-.4),(-.95,-.9),(-.95,-1.5),(-.45,-1.6),(-.2,-2.2),(.15,-1.75),(.5,-1.5),(.4,-1.0),(.7,-.7)], R), 'brick', w, 102)
     shape(ctx, S([(-.75,-.6),(-.2,-.98),(.45,-.9),(.64,-.3),(1.12,.16),(.72,.28),(.8,.5),(.66 + jaw,.95 + ch),(.1,.98),(-.5,.6),(-.8,.1)], R), c['skin'], w, 103, S([(-1,-1),(.0,-1),(.1,.4),(.5,.8),(.4,1.3),(-1,1.2)], R))
     eye(ctx, .42 * R, -.04 * R, .17 * R, eyes, 1, w * .8, (.35, 0), 104); brush(ctx, (.2 * R, -.36 * R), (.62 * R, -.3 * R), w * 1.8, 105, 0, 'ink', .5)
@@ -168,8 +177,9 @@ def head_side(ctx, c, R, w=None, eyes='open', mth='flat'):
     h = {'SON': [(-.35,.1),(-.6,.5),(-.95,.2),(-1.2,-.1),(-1.0,-.45),(-1.25,-.85),(-.75,-.98),(-.6,-1.45),(-.15,-1.15),(.25,-1.5),(.4,-1.1),(.85,-1.1),(.72,-.4),(.45,-.6),(.2,-.3),(-.05,-.4)],
          'MOM': [(-.35,.1),(-.5,.6),(-.95,.3),(-1.0,-.5),(-.4,-1.15),(.4,-1.12),(.72,-.62),(.2,-.6),(-.1,-.3)],
          'DAD': [(-.35,.2),(-.6,.35),(-.95,-.1),(-.95,-.8),(-.5,-1.2),(.3,-1.2),(.95,-1.45),(.7,-.7),(.1,-.65),(-.15,-.3)],
-         'SHHH': [(-.35,.1),(-.5,.5),(-1.0,.3),(-1.0,-.6),(-.4,-1.1),(.45,-1.1),(.72,-.65),(.2,-.6),(-.1,-.3)]}[n]
-    shape(ctx, S(h, R), 'brick' if n == 'SHHH' else 'ink', w, 108)
+         'SHHH': [(-.35,.1),(-.5,.5),(-1.0,.3),(-1.0,-.6),(-.4,-1.1),(.45,-1.1),(.72,-.65),(.2,-.6),(-.1,-.3)],
+         'GRAN': [(-.35,.1),(-.62,.5),(-1.12,.3),(-1.16,-.5),(-.6,-1.2),(.4,-1.18),(.84,-.62),(.3,-.62),(-.1,-.35)]}[n]
+    shape(ctx, S(h, R), {'SHHH': 'brick', 'GRAN': 'paper'}.get(n, 'ink'), w, 108)
     if n == 'DAD': shape(ctx, S([(.62,.34),(.92,.4),(.98,.6),(.5,.62),(.3,.68),(.45,.42)], R), 'ink', w * .7, 109)
     if n == 'MOM': shape(ctx, S([(-.14,.3),(-.04,.48),(-.14,.64),(-.24,.48)], R), 'yellow', w * .6, 110)
     if n == 'SHHH':
@@ -203,7 +213,7 @@ def body(ctx, c, x, y, s=1.0, hands=None, lean=0.0, side=False, hd=None, tilt=0.
     tp = [(-sh * k, ty + 12), (-sh * .4 * k, ty - 6), (sh * .4 * k, ty - 6), (sh * k, ty + 12), (wa * 1.1 * k, -lg + 6), (-wa * 1.1 * k, -lg + 6)]
     shape(ctx, tp, c['shirt'], w, 151, [(sh * .25 * k, ty - 20), (sh * 2, ty - 20), (sh * 2, 0), (wa * .5 * k, 0)])
     if not SIL[0] and not side:
-        fs = min(58, 118 / len(c['n']) * .62 * ({'DAD': 1.5, 'GUARD': 2.2}.get(c['n'], 1))); ctx.select_font_face('Lilita One'); ctx.set_font_size(fs); e_ = ctx.text_extents(c['n'])
+        fs = min(58, 118 / len(c['n']) * .62 * ({'DAD': 1.5, 'GUARD': 2.2, 'GRAN': 1.3}.get(c['n'], 1))); ctx.select_font_face('Lilita One'); ctx.set_font_size(fs); e_ = ctx.text_extents(c['n'])
         ctx.move_to(-e_.x_advance / 2, ty + t * .62); ctx.text_path(c['n']); ctx.set_source_rgb(*C['ink']); ctx.set_line_width(9); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve(); ctx.set_source_rgb(*C['paper']); ctx.fill()
     hp = (0, ty - c['neck'] - R * .78)
     ctx.save(); ctx.translate(*hp); ctx.rotate(tilt)

@@ -26,10 +26,13 @@ while s < T:
     sp = abs(V.spin(s))
     if sp > .05:
         r += sp * .01 * 4
-        if r >= 1: r -= 1; g = min(.2, .05 + .06 * sp); swish(s, .18 if sp < 1 else .12, g, 600, 4000, at(V.DX, s)); put(fx, ken('creak' + str(1 + int(s * 10) % 3), 1.4 + .2 * sp), s, .03, at(V.DX, s))
+        if r >= 2: r -= 2                                       # every half turn, slow spins only: one soft low air push
+        if r >= 1.99 and sp < .9: swish(s, .35, .05, 200, 1200, at(V.DX, s))
     s += .01
+for a, b_ in ((7.0, 8.4), (V.WHAM, V.THUD)):                    # fast spins: one smooth airy whirl, no rapid clicks
+    qq = tt(b_ - a); y = flt(rng.normal(0, 1, len(qq)), (250, 1500), 'band') * np.sin(np.pi * qq / (b_ - a)) ** 1.5 * (1 + .3 * np.sin(2 * np.pi * 3 * qq)); put(fx, y / np.abs(y).max(), a, .09, at(V.DX, a))
 # ---- opening
-for k in range(4): voice(.05 + .27 * k, [('i', 0, .2, 1.3 + .1 * k)], KID, .42, 1500, size=1.18)
+voice(.05, [('e', 0, .22, 1.15), ('e', .27, .22, 1.2), ('e', .54, .22, 1.25), ('a', .81, .3, 1.15)], KID, .34, 1500, size=1.12)
 voice(1.32, [('a', 0, .2, 1.2), ('a', .45, .4, 1.1)], DAD, .55, 1120, size=.88)
 put(fx, ken('handleSmallLeather', 1.0), .2, .08, at(1120, .2))
 voice(2.72, [('i', 0, .14, 1.0), ('i', .2, .3, .95)], DAD, .45, 1120, size=.88)
@@ -37,7 +40,7 @@ put(fx, ken('dropLeather', 1.2), 2.84, .25, at(1185, 2.84)); put(fx, ken('dropLe
 steps(2.9, 3.3, .14, 1120, 1346, .2, snow=True)
 # ---- beat 1: one lap
 steps(3.3, 5.5, .3, 1346, 1346, .12)
-for k in range(3): voice(3.8 + .6 * k, [('i', 0, .12, 1.4)], KID, .2, 1500, size=1.18)
+for k in range(3): voice(3.8 + .6 * k, [('e', 0, .14, 1.15)], KID, .14, 1500, size=1.12)
 steps(5.5, 5.9, .14, 1346, 1150, .2, snow=True)
 voice(5.62, [('a', 0, .2, .9), ('u', .3, .4, .8)], DAD, .4, 1150, size=.88)
 steps(6.4, 6.9, .13, 1150, 1346, .2, snow=True)
@@ -45,25 +48,25 @@ steps(6.4, 6.9, .13, 1150, 1346, .2, snow=True)
 voice(6.92, [('u', 0, .3, 1.6)], DAD, .6, 1346, size=.88); thud(6.95, 120, .3, at(1346, 6.95), .3)
 whoom(7.0, 1.4, 1500, 0, .12)
 voice(7.52, [('a', 0, .14, 1.4), ('e', .2, .14, 1.5), ('a', .4, .4, 1.6)], KID, .55, 1500, size=1.18)
-voice(7.3, [('a', 0, 1.0, 1.9)], DAD, .3, 1500, size=.88)
+voice(7.3, [('a', 0, 1.0, 1.5)], DAD, .2, 1500, size=.88)
 swish(8.4, .3, .25, 300, 2500, at(1200, 8.5)); thud(8.66, 55, .8, at(V.SB, 8.66), .8); put(fx, ken('dropLeather', .6), 8.66, .7, at(V.SB, 8.66)); swish(8.66, .5, .25, 1500, 6000, at(V.SB, 8.7))
-for k in range(4): bell(8.9 + .4 * k, 1568 + 200 * (k % 2), .05, at(V.SB, 9.0))
+for k in range(3): bell(8.9 + .6 * k, 1175 + 150 * (k % 2), .03, at(V.SB, 9.0))
 voice(9.22, [('a', 0, .16, 1.4), ('e', .2, .4, 1.6)], KID, .55, 1500, size=1.18)
 # ---- beat 3: THAT'S IT!! sprint, WHAM, slide, CRASH
 put(fx, ken('dropLeather', 1.4), 9.85, .2, at(V.SB, 9.85)); steps(9.95, 10.3, .14, V.SB, 800, .2, snow=True)
 voice(10.33, [('a', 0, .16, 1.5), ('a', .22, .14, 1.6), ('i', .42, .3, 1.8)], DAD, .65, 800, size=.88); whoom(10.35, .8, 800, 300, .12)
 steps(11.0, V.WHAM, .1, 800, 1346, .32, snow=True)
 thud(V.WHAM, 50, 1.0, at(1346, V.WHAM), 1.0); put(fx, ken('doorClose_4', .8), V.WHAM, .6, at(1346, V.WHAM)); whoom(V.WHAM, 1.1, 1400, 600, .22)
-voice(V.OUT3, [('a', 0, 1.2, 1.8)], DAD, .4, 2000, size=.88)
+voice(V.OUT3, [('a', 0, 1.2, 1.45)], DAD, .25, 2000, size=.88)
 qq = tt(1.4); y = flt(rng.normal(0, 1, len(qq)), (400, 3000), 'band') * np.minimum(1, qq / .05) * np.exp(-qq * 1.5); put(fx, y / np.abs(y).max(), V.OUT3, .3, 0)
-for k in range(5): squeak(V.OUT3 + .1 + .22 * k, .06, 1900 + 100 * k, 2200 + 300 * k)
+for k in range(3): squeak(V.OUT3 + .15 + .4 * k, .025, 1900 + 150 * k, 1400 + 200 * k)
 thud(V.CRASH, 70, .8, at(2760, V.CRASH), .7)
 for k in range(10): put(fx, ken(('cardShove1', 'cardShove2', 'cardShove3', 'cardPlace1', 'cardPlace3')[k % 5], .7 + .05 * k), V.CRASH + .05 + .09 * k + .03 * rng.random(), .45 - .03 * k, at(2700 + 30 * k, V.CRASH))
 for k in range(6): thud(V.CRASH + .4 + .12 * k, 160 + 30 * k, .22, at(2500 + 60 * k, V.CRASH + .5), .25)
 put(fx, ken('cardSlide4', .9), V.TIP - .05, .3, at(3290, V.TIP))
 swish(V.TIP, .5, .25, 800, 5000, at(3400, V.TIP)); thud(V.THUD, 60, .7, at(3500, V.THUD), .7); put(fx, ken('dropLeather', .8), V.THUD, .5, at(3500, V.THUD))
-for k in range(6): bell(V.THUD + .02 * k, 2093 * (1.12 ** k), .05, at(3500, V.THUD))
-for k in range(5): bell(13.5 + .4 * k, 1760 + 220 * (k % 2), .045, at(2760, 13.6))
+for k in range(4): bell(V.THUD + .05 * k, 1047 * (1.12 ** k), .035, at(3500, V.THUD))
+for k in range(3): bell(13.5 + .6 * k, 1175 + 150 * (k % 2), .03, at(2760, 13.6))
 # ---- quiet
 voice(15.12, [('i', 0, .14, .9), ('a', .18, .16, .95), ('a', .42, .35, .85)], CLK, .4, 3760, size=1.0)
 s = 14.85
@@ -83,11 +86,11 @@ BPM = 168; B = 60 / BPM; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 def pluck(m, d=.5):
     f = hz(m); p = int(SR / f); buf = rng.uniform(-1, 1, p); out = np.zeros(int(d * SR))
     for i in range(len(out)): out[i] = buf[i % p]; buf[i % p] = .5 * (buf[i % p] + buf[(i + 1) % p]) * .994
-    return flt(out, 1500, 'low') * np.minimum(1, (d - tt(d)) / .04)
-def reed(ms, d=.3):
-    q = tt(d); y = sum(sum(((2 * ((hz(m) * dt * q) % 1) - 1)) for dt in (1.0, 1.004)) for m in ms)
-    return flt(y, (300, 2600), 'band') * np.minimum(1, q / .02) * np.minimum(1, (d - q) / .05) * (1 + .15 * np.sin(2 * np.pi * 6 * q))
-def mbox(m, d=.7): q = tt(d); p = 2 * np.pi * hz(m) * q; return (np.sin(p) + .4 * np.sin(3.01 * p) * np.exp(-q * 9) + .2 * np.sin(5.3 * p) * np.exp(-q * 20)) * np.minimum(1, q / .002) * np.exp(-q * 5)
+    return flt(out, 900, 'low') * np.minimum(1, tt(d) / .012) * np.minimum(1, (d - tt(d)) / .04)
+def reed(ms, d=.3):                                        # soft felt pad (was a buzzy saw reed)
+    q = tt(d); y = sum(np.sin(2 * np.pi * hz(m) * q) + .25 * np.sin(4 * np.pi * hz(m) * q) + .5 * np.sin(2 * np.pi * hz(m) * 1.003 * q) for m in ms)
+    return y * np.minimum(1, q / .03) * np.minimum(1, (d - q) / .08)
+def mbox(m, d=.7): q = tt(d); p = 2 * np.pi * hz(m) * q; return (np.sin(p) + .4 * np.sin(3.01 * p) * np.exp(-q * 9) + .2 * np.sin(5.3 * p) * np.exp(-q * 20)) * np.minimum(1, q / .015) * np.exp(-q * 4)
 def glock(m, d=.4): q = tt(d); return np.sin(2 * np.pi * hz(m) * q) * np.exp(-q * 9) * np.minimum(1, q / .001)
 _pl = {}
 def PL(m, d):
@@ -109,15 +112,14 @@ while b * B < T - .05:
         elif g > .2: put(mu, reed(CH[bar], B * .8), q, .035 * g, .2)
         for h_ in (0, 1):
             m_ = MEL[bar][bt * 2 + h_]
-            if m_ and g > .2: put(mu, mbox(m_ + (12 if fast(q) else 0), .7), q + h_ * B / 2, .2 * g * wob, .25)
-        if g > .6 and bt == 0: put(mu, glock(86 + (bar % 2) * 2, .3), q, .05 * g, -.3)
+            if m_ and g > .2: put(mu, mbox(m_ - 12, .7), q + h_ * B / 2, .2 * g * wob, .25)
     b += 1
-for k in range(6): put(mu, mbox(74 + (0, 4, 7, 12, 16, 19)[k], .5), V.OUT3 + k * .1, .14, (k / 6 - .5) * .8)
-put(mu, mbox(86, 1.2), V.THUD + .4, .08, .3); put(mu, reed((62, 66, 69, 74), 1.4), T - 1.4, .04, 0); put(mu, PL(38, 1.2), T - 1.2, .5, 0)
+for k in range(6): put(mu, mbox(62 + (0, 4, 7, 12, 16, 19)[k], .5), V.OUT3 + k * .1, .12, (k / 6 - .5) * .8)
+put(mu, mbox(74, 1.2), V.THUD + .4, .08, .3); put(mu, reed((62, 66, 69, 74), 1.4), T - 1.4, .04, 0); put(mu, PL(38, 1.2), T - 1.2, .5, 0)
 # ---- mix
-ir = np.stack([flt(rng.normal(0, 1, int(1.0 * SR)), 3500, 'low') * np.exp(-tt(1.0) * 5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); dry = fx + vo; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:len(dry)] for c in range(2)], 1)
+ir = np.stack([flt(rng.normal(0, 1, int(1.0 * SR)), 3500, 'low') * np.exp(-tt(1.0) * 5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); dry = fx + .6 * vo; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:len(dry)] for c in range(2)], 1)
 e = np.abs(dry).max(1); e = sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), e); mu *= (1 / (1 + 5 * np.clip(e, 0, None)))[:, None]
-m = (dry + .12 * wet + 1.25 * mu)[:n]; m = np.stack([flt(m[:, c], 35, 'high') for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.6); m /= np.abs(m).max() / .89; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))[:, None]
+m = (dry + .12 * wet + 1.4 * mu)[:n]; m = np.stack([flt(flt(m[:, c], 35, 'high'), 7000, 'low', 1) for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.1); m /= np.abs(m).max() / .89; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))[:, None]
 with wave.open('out/ink_revolve_raw.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((m * 32767).astype(np.int16).tobytes())
 dump_lips('ink_revolve')
 for nm, bus in (('fx', fx), ('voice', vo), ('music', mu * .5)): print(nm, 'rms dB', round(20 * np.log10(np.sqrt((bus ** 2).mean())), 1), 'peak', round(np.abs(bus).max(), 2))

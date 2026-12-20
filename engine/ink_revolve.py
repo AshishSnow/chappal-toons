@@ -15,8 +15,9 @@ from ink_whisper import key, pick, spline
 from ink_cocoa import put, blob
 from ink_airport import lin, flipx
 from ink_rink import speak, blink
+import ink_motion as M
 from ink_tree import reach, head_at, hand_at, star, dizzy, snowcap, puff, rings
-NAME = 'ink_revolve'; FPS = 24; T = 24.6; N = int(T * FPS)
+NAME = 'ink_revolve'; FPS = 30; T = 24.6; N = int(T * FPS)
 GY = 1275; BK = GY - 100; CEIL = GY - 1000; DX, R = 1500, 280; DTOP = GY - 580; RR = .55
 KS, MS, DS, CS = .64, .66, .68, .66
 SB = 1030; BAGX = (1185, 1250); MOMX = 2250; PYR = 2950; TRX = 3290; TRL = 520; CTR0, CTR1 = 3480, 3830; CLX = 3760
@@ -416,8 +417,17 @@ SUBS = [(0, 1.2, '"WHEEE!!"', 124), (1.3, 2.5, '"OUT. NOW."', 106), (2.7, 3.3, '
         (7.5, 8.3, '"FASTER!!"', 140), (8.55, 9.1, 'FWUMP!', 120), (9.2, 9.9, '"AGAIN!!"', 124), (10.3, 11.05, '"THAT\'S IT!!"', 150), (WHAM, 12.0, 'WHAM!!', 150),
         (12.05, 13.2, 'WHOOOSH!!', 140), (CRASH, 14.0, 'CRASH!!', 156), (THUD, 15.0, 'THUD.', 100), (15.1, 16.0, '"...gift wrap?"', 80), (BOOP, 16.7, 'boop.', 64),
         (17.0, 17.9, '"...I\'m OK."', 66), (18.3, 19.2, '"We\'re LEAVING."', 100), (23.05, 24.5, '"...wheee."', 74)]
-def render(f):
-    t = f / FPS; ink.BOIL[0] = f // 12; s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
+def fast(t):
+    if 8.4 < t < 8.7 or OUT3 - .05 < t < CRASH or 11.0 < t < WHAM + .1: return 1.0
+    if CRASH < t < THUD: return .6
+    return clamp((abs(spin(t)) - .9) / .6)
+def SM(fn, c, t): M.smooth(sys.modules[__name__], fn, c, t)
+def draw_subs(c, t):
+    for a, b, st, sz in SUBS:
+        if a <= t < b: sub(c, st, 1450, sz, clamp((t - a) / .16) * .6 + .4)
+def render(f): return M.frame(lambda t, grain: render_t(t, grain, False), f / FPS, FPS, fast, draw_subs)
+def render_t(t, grain=True, subs=True):
+    ink.BOIL[0] = int(t * 2); s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     cx, z = spline(t, CAMX), spline(t, CAMZ); cy = 900 - 40 * (z - 1.1); hw = 540 / z + 60; vis = lambda a, b: b > cx - hw and a < cx + hw
     q = .9 * math.exp(-max(0, t - WHAM) * 4) * (t > WHAM) + 1.0 * math.exp(-max(0, t - CRASH) * 3) * (t > CRASH) + .5 * math.exp(-max(0, t - THUD) * 5) * (t > THUD) + .4 * math.exp(-max(0, t - 8.65) * 6) * (t > 8.65)
     sx, sy = 9 * q * math.sin(t * 47), 8 * q * math.sin(t * 39 + 1)
@@ -428,8 +438,8 @@ def render(f):
     ground_out(c, t); floor_in(c, t)
     if vis(-1200, DX): lamp(c, t); car(c)
     facade(c, t)
-    if vis(CTR0 - 200, 4300): clerk(c, t); counter(c, t)
-    if vis(1700, 2700): mom(c, t) if not (LEAVE <= t < 21.4) and t < 21.4 else None
+    if vis(CTR0 - 200, 4300): SM(clerk, c, t); counter(c, t)
+    if vis(1700, 2700) and not (LEAVE <= t < 21.4) and t < 21.4: SM(mom, c, t)
     drum_back(c, t); wings(c, t, False)
     # characters in the drum: back ones first
     dl = []
@@ -438,14 +448,14 @@ def render(f):
     if t < 16.8: dl.append((math.sin(thk(t)), son))
     if LEAVE <= t < 21.4: dl += [(math.sin(-2 * math.pi * (rev(t) - 9.25) - .25), mom), (math.sin(-2 * math.pi * (rev(t) - 9.25) + .2), son)]
     for d_, fn in sorted(dl, key=lambda q: q[0]):
-        if d_ < 0: fn(c, t)
+        if d_ < 0: SM(fn, c, t)
     for d_, fn in sorted(dl, key=lambda q: q[0]):
-        if d_ >= 0: fn(c, t)
+        if d_ >= 0: SM(fn, c, t)
     wings(c, t, True); drum_front(c, t)
     snowbank(c, t); bags_ground(c, t)
-    if th is None: dad(c, t)
-    if not (t < 16.8) and not (LEAVE <= t < 21.4): son(c, t)
-    if t >= 21.4: mom(c, t)
+    if th is None: SM(dad, c, t)
+    if not (t < 16.8) and not (LEAVE <= t < 21.4): SM(son, c, t)
+    if t >= 21.4: SM(mom, c, t)
     if vis(PYR - 800, PYR + 400): presents(c, t)
     if vis(2200, 3700): tree(c, t); gift(c, *big_box(t)[:2], 120, 120, 'yellow', 'brick', big_box(t)[2], bow=t < 13.9)
     if vis(2200, 3700): ornament(c, t)
@@ -463,9 +473,10 @@ def render(f):
                 for dx, r in ((-60, 34), (50, 40)): c.arc(px + dx, 1726, r, 3.3, 6.1); c.set_source_rgb(*C['paper']); c.fill()
             else:
                 brush(c, (px, 1930), (px, 1560), 30, 2102, 0, 'ink', .9); shape(c, [(px - 50, 1560), (px + 50, 1560), (px + 30, 1520), (px - 30, 1520)], 'ink', 0, 2103)
-    for a, b, st, sz in SUBS:
-        if a <= t < b: sub(c, st, 1450, sz, clamp((t - a) / .16) * .6 + .4)
-    grain(s, 0); return s
+    if subs: draw_subs(c, t)
+    if grain: ink.grain(s, 0)
+    return s
+M.lipsync(sys.modules[__name__])
 if __name__ == '__main__':
     if sys.argv[1] == 'test':
         for f in sys.argv[2:]: render(int(float(f) * FPS)).write_to_png(f'out/f{float(f):05.2f}.png')

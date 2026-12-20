@@ -5,6 +5,7 @@ while everyone is buried in presents, and comes back as a small, slightly wonky 
 import numpy as np
 src = open('ink_whisper_audio.py').read().replace('import ink_whisper as V', 'import ink_revolve as V').split('# ---- room:')[0]
 exec(src)                                                  # same tools: put, at, ken, voice, whoom, bell
+exec(open('ink_voice.py').read())                          # better mumble voice() + LIPS log for the lip-sync
 at = lambda x, t: max(-.9, min(.9, (x - V.spline(min(t, T), V.CAMX)) / 620))
 def thud(t0, f, g, pan=0, d=.6): y = tt(d); put(fx, np.sin(2 * np.pi * (f * y + 4 * (1 - np.exp(-14 * y)))) * np.exp(-y * 8), t0, g, pan)
 def swish(t0, d, g, lo=500, hi=3000, pan=0): q = tt(d); y = flt(rng.normal(0, 1, len(q)), (lo, hi), 'band') * np.sin(np.pi * q / d) ** 2; put(fx, y / np.abs(y).max(), t0, g, pan)
@@ -118,4 +119,5 @@ ir = np.stack([flt(rng.normal(0, 1, int(1.0 * SR)), 3500, 'low') * np.exp(-tt(1.
 e = np.abs(dry).max(1); e = sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), e); mu *= (1 / (1 + 5 * np.clip(e, 0, None)))[:, None]
 m = (dry + .12 * wet + 1.25 * mu)[:n]; m = np.stack([flt(m[:, c], 35, 'high') for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.6); m /= np.abs(m).max() / .89; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))[:, None]
 with wave.open('out/ink_revolve_raw.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((m * 32767).astype(np.int16).tobytes())
+dump_lips('ink_revolve')
 for nm, bus in (('fx', fx), ('voice', vo), ('music', mu * .5)): print(nm, 'rms dB', round(20 * np.log10(np.sqrt((bus ** 2).mean())), 1), 'peak', round(np.abs(bus).max(), 2))

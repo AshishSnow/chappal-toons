@@ -202,6 +202,8 @@ def body(ctx, c, x, y, s=1.0, hands=None, lean=0.0, side=False, hd=None, tilt=0.
     ctx.translate(0, -lg); ctx.rotate(lean); ctx.translate(0, lg)
     ty = -lg - t
     hands = hands or ((-.12, .85), (.12, .85))
+    if side and stride > 12 and hands[0][1] > .5 and hands[1][1] > .5:          # arms swing against the legs while walking
+        sw = .16 * math.sin(step) * min(1, stride / 24); hands = ((hands[0][0] - sw, hands[0][1] - abs(sw) * .3), (hands[1][0] + sw, hands[1][1] - abs(sw) * .3))
     def arm(e):
         a = (e * (sh * k - 12), ty + 26); h = hands[0 if e < 0 else 1]; q = (a[0] + h[0] * t, a[1] + h[1] * t); L = t * .92; dx, dy = q[0] - a[0], q[1] - a[1]; D = math.hypot(dx, dy) or 1
         b = math.sqrt(max(0, (L / 2) ** 2 - (D / 2) ** 2)) * .9; m = ((a[0] + q[0]) / 2 + e * abs(dy) / D * b, (a[1] + q[1]) / 2 + abs(dx) / D * b)

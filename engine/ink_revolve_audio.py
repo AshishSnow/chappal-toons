@@ -117,9 +117,11 @@ while b * B < T - .05:
 for k in range(6): put(mu, mbox(62 + (0, 4, 7, 12, 16, 19)[k], .5), V.OUT3 + k * .1, .12, (k / 6 - .5) * .8)
 put(mu, mbox(74, 1.2), V.THUD + .4, .08, .3); put(mu, reed((62, 66, 69, 74), 1.4), T - 1.4, .04, 0); put(mu, PL(38, 1.2), T - 1.2, .5, 0)
 # ---- mix
-ir = np.stack([flt(rng.normal(0, 1, int(1.0 * SR)), 3500, 'low') * np.exp(-tt(1.0) * 5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); dry = fx + .6 * vo; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:len(dry)] for c in range(2)], 1)
+ir = np.stack([flt(rng.normal(0, 1, int(1.0 * SR)), 3500, 'low') * np.exp(-tt(1.0) * 5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); FXONLY = True                                              # Ashish 21 Dec: object sounds only - no voices, no music
+if FXONLY: vo[:] = 0; mu[:] = 0
+dry = fx + .6 * vo; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:len(dry)] for c in range(2)], 1)
 e = np.abs(dry).max(1); e = sosfilt(butter(1, 4, 'low', fs=SR, output='sos'), e); mu *= (1 / (1 + 5 * np.clip(e, 0, None)))[:, None]
-m = (dry + .12 * wet + 1.4 * mu)[:n]; m = np.stack([flt(flt(m[:, c], 35, 'high'), 7000, 'low', 1) for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.1); m /= np.abs(m).max() / .89; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))[:, None]
+m = (dry + .12 * wet + 1.4 * mu)[:n] if not FXONLY else (dry + .12 * wet)[:n]; m = np.stack([flt(flt(m[:, c], 35, 'high'), 7000, 'low', 1) for c in range(2)], 1); m = np.tanh(m / np.abs(m).max() * 1.1); m /= np.abs(m).max() / .89; m[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))[:, None]
 with wave.open('out/ink_revolve_raw.wav', 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((m * 32767).astype(np.int16).tobytes())
 dump_lips('ink_revolve')
-for nm, bus in (('fx', fx), ('voice', vo), ('music', mu * .5)): print(nm, 'rms dB', round(20 * np.log10(np.sqrt((bus ** 2).mean())), 1), 'peak', round(np.abs(bus).max(), 2))
+for nm, bus in (('fx', fx), ('voice', vo), ('music', mu * .5)): print(nm, 'rms dB', round(20 * np.log10(np.sqrt((bus ** 2).mean()) + 1e-12), 1), 'peak', round(np.abs(bus).max(), 2))

@@ -83,6 +83,7 @@ def eye(ctx, x, y, r, kind, sd, w, look=(0, 0), seed=1):
     q = [(x + a * r, y + b * r) for a, b in P]; shape(ctx, q, 'paper' if kind else 'ink', w * .8, seed)
     pr = r * {'shock': .2, 'squint': .28, 'angry': .3}.get(kind, .42); ctx.save(); path(ctx, q); ctx.clip()
     oy = .18 if kind == 'angry' else 0
+    mx, my_ = {'shock': (.62, .8), 'squint': (.6, .06)}.get(kind, (.5, .22)); look = (max(-mx, min(mx, look[0])), max(-my_, min(my_, look[1])))   # keep the pupil off the outline (it used to vanish at look > .7)
     path(ctx, [(x + look[0] * r + pr * math.cos(a), y + (look[1] + oy) * r + pr * 1.15 * math.sin(a)) for a in [k * math.pi / 3 for k in range(6)]]); ctx.set_source_rgb(*C['ink']); ctx.fill(); ctx.restore()
 
 def mouth(ctx, x, y, R, kind, w, seed=40):

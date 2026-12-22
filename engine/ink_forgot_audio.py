@@ -1,18 +1,18 @@
 """Sound for ink_forgot. Score: sampled orchestra (FluidR3 GM soundfont, MIT licence), a NEW tune: a breathless 2/4 galop in
 D minor (pizz bass, clarinet + bassoon tune, string off-beats) for the midnight sprint, a cheeky oboe "nope" after every bad gift,
 sneaky pizzicato for the tiptoe, a tango stomp for the tug of war, then the same galop tune slowed into a warm F-major waltz
-(celesta, harp, strings) for "I forgot you too". Foley: Kenney CC0 samples + soft designed sounds (snow crunch, door, roller sizzle).
+(celesta, harp, strings) for "I forgot you too". Foley: Kenney CC0 samples + soft designed sounds (snow crunch, door); no noise beds.
 Lines are "spoken" by instruments (Mom clarinet, kid ocarina, Dad bassoon)."""
 import numpy as np, subprocess, wave, glob, math, random
 import mido
 from scipy.signal import butter, sosfilt, fftconvolve
 import ink_forgot as V
-SR = 48000; T = V.T; n = int(T * SR); rng = np.random.default_rng(11); SF = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
+SR = 48000; F = V.SLOWF; T = V.T; n = int(T * F * SR); rng = np.random.default_rng(11); SF = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
 flt = lambda x, f, k='low', o=2: sosfilt(butter(o, f, k, fs=SR, output='sos'), x, axis=0)
 lerp = V.lerp
 INS = {}; PRG = dict(pizz=45, cb=43, cel=8, harp=46, str=48, trem=44, vc=42, cl=71, bsn=70, fl=73, oc=79, hn=60, tba=58, timp=47, xyl=13, mar=12, ob=68, tango=21)
 PAN = dict(pizz=48, cb=72, cel=44, harp=38, str=58, trem=52, vc=80, cl=56, bsn=74, fl=54, oc=64, hn=46, tba=82, timp=64, xyl=86, mar=80, ob=60, tango=40)
-def N(i, t, m, d=.2, v=80, bend=None): INS.setdefault(i, []).append((max(0, t), m, d, int(min(118, v)), bend))
+def N(i, t, m, d=.2, v=80, bend=None): INS.setdefault(i, []).append((max(0, t * F), m, d * F, int(min(118, v * .85)), bend))
 def chord(i, t, ms, d=.3, v=80, roll=0): [N(i, t + roll * k, m, d, v) for k, m in enumerate(ms)]
 B = .39                                                                         # one beat of the galop (~154 bpm, 2/4)
 TUNE = [(0, 62, .5), (.5, 65, .5), (1, 69, 1), (2, 67, .5), (2.5, 65, .5), (3, 64, 1), (4, 62, .5), (4.5, 64, .5), (5, 65, .5), (5.5, 67, .5), (6, 69, 1.5), (7.5, 61, .5)]
@@ -75,7 +75,7 @@ chord('str', V.CHOMP + .9, [53, 60, 65, 69], .5, 48); N('cel', T - .7, 77, .5, 4
 VO = dict(MOM=('cl', 65), KID=('oc', 76), DAD=('bsn', 50)); r = random.Random(8)
 for who, t0, d, o in V.LINES:
     q = t0; i, m = VO[who]
-    for j, (a, b) in enumerate(zip(d, o)): last = j == len(d) - 1; N(i, q, m + round(5 * b) + r.choice((-2, 0, 2)), a * .92, 56 + 26 * min(1, b), (-1.2, 1.5 if b > .8 else -2.5 if last else .4)); q += a + .03
+    for j, (a, b) in enumerate(zip(d, o)): last = j == len(d) - 1; N(i, q, m + round(5 * b) + r.choice((-2, 0, 2)), a * .92, 44 + 20 * min(1, b), (-1.2, 1.5 if b > .8 else -2.5 if last else .4)); q += a + .03
 def render_score():
     out = {}
     for name, ns in INS.items():
@@ -93,13 +93,13 @@ S = render_score()
 GAIN = dict(pizz=.9, cb=2.0, cel=1.6, harp=1.0, str=.8, trem=.6, vc=2.4, cl=1.4, bsn=1.8, fl=.8, oc=.95, hn=.7, tba=1.1, timp=.9, xyl=.7, mar=1.3, ob=1.1, tango=.8)
 mu = sum(flt(S[k], 4800 if k in ('xyl', 'oc', 'fl', 'cel', 'ob') else 8000) * g for k, g in GAIN.items() if k in S)
 # ============================================================ foley
-fx = np.zeros((n + 2 * SR, 2)); _c = {}
+fx = np.zeros((n + 2 * SR, 2)); _c = {}   # no wind / hum / sizzle beds any more (Ashish 22 Dec: background noise annoying)
 def ken(name, rate=1.0, lp=6000):
     if name not in _c: p = glob.glob(f'sfx_lib/kenney/**/{name}.ogg', recursive=True)[0]; _c[name] = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32)
     x = _c[name]; x = np.interp(np.arange(0, len(x), rate), np.arange(len(x)), x); x = flt(x, lp); return x / (np.abs(x).max() + 1e-9)
 def put(x, t, g, wx=None, pan=0):
     if wx is not None: cam = V.camera(min(max(t, 0), T)); pan = max(-.8, min(.8, (wx - cam.cx) * cam.z / 640))
-    i = int(max(0, t) * SR); x = x[:len(fx) - i]; a = (pan * .85 + 1) * math.pi / 4; fx[i:i + len(x), 0] += x * g * math.cos(a) * 1.3; fx[i:i + len(x), 1] += x * g * math.sin(a) * 1.3
+    i = int(max(0, t) * F * SR); x = x[:len(fx) - i]; a = (pan * .85 + 1) * math.pi / 4; fx[i:i + len(x), 0] += x * g * math.cos(a) * 1.3; fx[i:i + len(x), 1] += x * g * math.sin(a) * 1.3
 tt = lambda d: np.arange(int(d * SR)) / SR
 def noise(d, lo, hi): return flt(rng.normal(0, 1, int(d * SR)), (lo, hi), 'band')
 def whoosh(t, d, g, x, lo=250, hi=1500): q = tt(d); y = noise(d, lo, hi) * np.sin(math.pi * q / d) ** 2; put(y / np.abs(y).max(), t, g, x)
@@ -116,15 +116,11 @@ for w, xf, who, g, rate, lp in ((V.WD, V.dad_x, 'DAD', .4, .78, 2600), (V.WK, V.
             x = xf(t)
             if x < V.IN0 - 40: crunch(t, g * 1.1, x); K(f'footstep0{(j * 3) % 10}', t, g * .5, x, rate * .8, 1600)
             else: K(f'footstep0{(j * 3) % 10}', t, g * rng.uniform(.8, 1.05) * w.w[i] * (.45 if 10.8 < t < 11.45 else 1), x, rate * rng.uniform(.94, 1.06), lp)
-# room tone: winter wind outside, then the store's soft fluorescent hum + fridge
-q = tt(T + 1); wind = noise(T + 1, 90, 500) * (.7 + .3 * np.sin(q * .6)); env = np.clip(1 - (q - 2.2) / .6, .12, 1); put(wind / np.abs(wind).max() * env, 0, .06)
-hum = (np.sin(2 * math.pi * 120 * q) * .5 + np.sin(2 * math.pi * 240 * q) * .2 + flt(rng.normal(0, 1, len(q)), (100, 400), 'band') * .3) * np.clip((q - 2.3) / .5, 0, 1); put(hum / np.abs(hum).max(), 0, .025)
 # door
 whoosh(2.15, .4, .25, V.DOORX, 300, 1200); bell(2.2, 932, .16, V.DOORX); bell(2.48, 740, .16, V.DOORX); whoosh(3.45, .4, .15, V.DOORX, 300, 1000); K('doorClose_2', 3.75, .12, V.DOORX, 1.2, 2400)
 # three bad gifts
 K('click3', 3.45, .3, 790, 1.1, 3000); K('beltHandle1', 3.55, .25, 790); whoosh(5.25, .45, .3, 700); K('chipsCollide3', 5.72, .45, 560, .8, 3500); K('chipsHandle2', 5.8, .25, 560, .9)
 K('dieGrab1', 6.22, .45, 1040); K('dieShuffle1', 6.5, .25, 930); whoosh(7.5, .45, .3, 900); K('diceThrow2', 7.95, .45, 780)
-s = noise(2.6, 1200, 4000) * .3 + noise(2.6, 300, 900); put(flt(s, 2400) / np.abs(s).max() * np.sin(np.pi * tt(2.6) / 2.6) ** .5, 8.0, .07, V.ROLL)                  # roller sizzle
 K('metalLatch', 8.5, .3, V.ROLL, 1.1, 3000); K('cardOpenPackage1', 9.28, .35, V.ROLL, 1.2); K('click5', 9.32, .25, V.ROLL)
 # the tug of war
 for j in range(4): t = 11.5 + .34 * j; K('handleSmallLeather' if j % 2 else 'handleSmallLeather2', t, .35, V.BUCK); K('cardShove' + str(1 + j % 4), t + .05, .3, V.BUCK, .9)
@@ -151,7 +147,7 @@ def verb(x, dur, decay, lp, pre):
     ir /= np.sqrt((ir ** 2).sum(0)); return np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
 f = fx[:n] + .18 * verb(fx, .6, 9, 3600, .004)[:n]; m = mu[:n] + .3 * verb(mu, 1.6, 3.2, 4200, .012)[:n]; m = flt(m, 45, 'high')
 f /= np.percentile(np.abs(f), 99.9); m /= np.percentile(np.abs(m), 99.9); env = flt(np.abs(f).max(1), 9); duck = 1 - .35 * np.clip(env / .22, 0, 1)
-x = .72 * f + .52 * m * duck[:, None]; x = flt(x, 7000, 'low', 1); x = x - .55 * flt(x, (2000, 5200), 'band', 1); x = np.tanh(x * 1.1); x /= np.abs(x).max() / .9; k = int(.05 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
+x = .5 * f + .42 * m * duck[:, None]; x = flt(x, 7000, 'low', 1); x = x - .55 * flt(x, (2000, 5200), 'band', 1); x = np.tanh(x * 1.1); x /= np.abs(x).max() / .9; k = int(.05 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
 # music level .52 (was .64) and loudness -17 LUFS: Ashish 22 Dec 'decrease the sound'
 with wave.open('out/forgot_raw.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
 P = np.abs(np.fft.rfft(x[:, 0])) ** 2; fr = np.fft.rfftfreq(n, 1 / SR); sh = lambda a, b: round(100 * P[(fr > a) & (fr < b)].sum() / P.sum(), 2); print('share % <200', sh(0, 200), '200-2k', sh(200, 2000), '2-5k', sh(2000, 5000), '5k+', sh(5000, 24000))

@@ -1,6 +1,6 @@
 # "I FORGOT MOM!!" (forgot_mom) - 3D prompt pack
 
-2D version: `videos/forgot_mom.mp4` (24.8 s, INK 3 one-shot, comic speech bubbles). DNA + style block: `prompts/CHARACTERS.md`.
+2D version: `videos/forgot_mom.mp4` (32 s: the 24.8 s take played 1.3x slower, INK 3 one-shot, comic speech bubbles; shot timings below are in story time, multiply by 1.3 for the video). DNA + style block: `prompts/CHARACTERS.md`.
 Episode props (always these words): **a bright yellow ice scraper**, **a pair of fuzzy yellow dice on a string**, **a hot dog in a bun with a small orange gift bow on top**, **a paper cone bouquet of orange and yellow flowers**, **a small yellow present with an orange ribbon**.
 Set (always these words): **a small all-night corner mini-mart on a snowy Christmas Eve night, seen from the snowy sidewalk with a glowing OPEN sign into a bright store with a teal-tiled floor, a pegboard of car accessories, a glowing drinks cooler with a sleeping orange cat on top, a hot dog roller, a pyramid of teal cans, a red counter with a bucket holding one last bouquet and a spinning greeting-card rack**.
 

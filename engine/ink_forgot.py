@@ -6,7 +6,8 @@ import sys, subprocess, os
 from ink3 import *
 from ink_hide3 import present, frame_
 from ink_stayup import bubble, sfx_word, tag
-FPS = 30; T = 24.8; N = int(T * FPS); SEAM = -80; TOP = -1760; X0, X1 = -820, 2480; SC = 1.25
+# SLOWF: Ashish 22 Dec 'scenes are fast, make them slow' -> the whole take plays 1.3x slower (32 s)
+FPS = 30; T = 24.8; SLOWF = 1.3; N = int(T * SLOWF * FPS); SEAM = -80; TOP = -1760; X0, X1 = -820, 2480; SC = 1.25
 DOORX, DOORW, DOORH = 440, 130, 600; IN0 = 520; ROOF = -1150; WALLR = 2420
 PEG = (600, 1080); FRIDGE = (1110, 1370); ROLL = 1475; PYR = 1720; CNT = 1890; BUCK = 1995; RACK = 2265; CLK = (1700, -960, 62)
 REACH, REL, LAND, CATCH, SEE, GIVE, CHOMP = 11.45, 12.85, 13.25, 14.0, 14.95, 20.85, 23.45
@@ -91,7 +92,7 @@ def star5_(c, x, y, r, cl, a=1): P = [(x + (r if k % 2 == 0 else r * .45) * math
 def paint_world():
     w, h = int((X1 - X0) * SC), int((560 - TOP + 60) * SC); s = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); c = cairo.Context(s); c.scale(SC, SC); c.translate(-X0, -(TOP - 60)); r = random.Random(4)
     # ---- night sky over everything
-    vgrad(c, X0, TOP - 60, X1 - X0, 1500, mix('ink', 'navy', .55), mix('navy', 'teal', .35))
+    vgrad(c, X0, TOP - 60, X1 - X0, 1800, mix('navy', 'teal', .3), mix(mix('teal', 'paper', .35), 'yellow', .12))   # lighter early-night sky
     for k in range(90): ell(c, X0 + r.random() * (X1 - X0), TOP + r.random() * 900, 2.2, 2.2); fill(c, 'paper', .5 + .4 * r.random())
     ell(c, -380, -1250, 58, 58); fill(c, mix('paper', 'yellow', .35)); ell(c, -356, -1262, 50, 50); fill(c, mix(mix('ink', 'navy', .55), 'navy', .5))
     # far hills + pines + little houses with lit windows (street side)
@@ -189,7 +190,7 @@ def paint_world():
     s.flush(); A = np.ndarray((h, s.get_stride() // 4, 4), np.uint8, s.get_data())[:, :w, :3].astype(np.float32)
     # ---- light: cold moonlit street + warm lamp, bright fluorescent store
     k = 8; gx, gy = np.meshgrid(np.arange(0, w, k) / SC + X0, np.arange(0, h, k) / SC + TOP - 60); L = np.zeros(gx.shape + (3,), np.float32)
-    inside = ((gx > IN0) & (gy > ROOF) & (gx < WALLR)).astype(np.float32); L[:] = (.72, .55, .5); L += inside[..., None] * np.array([.36, .45, .44], np.float32)
+    inside = ((gx > IN0) & (gy > ROOF) & (gx < WALLR)).astype(np.float32); L[:] = (.9, .82, .8); L += inside[..., None] * np.array([.36, .45, .44], np.float32)
     def pool(x, y, rx, ry, a, cl): d = np.hypot((gx - x) / rx, (gy - y) / ry); L[:] = L + (np.exp(-d * d * 1.6) * a)[..., None] * np.array(cl[::-1], np.float32)
     pool(35, -830, 300, 300, .35, (1, .85, .55)); pool(35, 40, 420, 200, .4, (1, .82, .5)); pool(260, -1000, 260, 200, .3, (1, .5, .3)); pool(-680, -250, 300, 380, .35, (1, .8, .45))
     pool(DOORX, -300, 200, 420, .3, (.9, 1, 1)); pool(1240, -500, 260, 600, .25, (.7, .95, 1)); pool(ROLL, -380, 260, 220, .3, (1, .75, .4))
@@ -518,10 +519,10 @@ VIG = None; GR = None
 def blur_amt(t): return 5 if t < 2.4 or REL < t < CATCH + .1 or 5.2 < t < 5.7 or 7.45 < t < 7.95 or 18.4 < t < 18.75 else 1
 def render(f, subs=True):
     global VIG, GR
-    t = f / FPS; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS)) for i in range(n)) / n
+    t = f / FPS / SLOWF; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS / SLOWF)) for i in range(n)) / n
     if VIG is None: X, Y = np.meshgrid(np.linspace(-1, 1, W), np.linspace(-1, 1, H)); VIG = (1 - .15 * np.clip(np.hypot(X * .85, Y * .95) - .5, 0, 1) ** 1.3)[..., None].astype(np.float32); GR = np.random.default_rng(5).normal(0, 2.4, (H + 60, W + 60, 1)).astype(np.float32)
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 160, 0, 95).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .45
-    x = A / 255; x = np.clip(x, 0, 1) ** .82; x = x * .9 + .1; x = x * (1 + .06 * (x - .4));     # lighter, softer grade (Ashish: 'more lighter colour')
+    x = A / 255; x = np.clip(x, 0, 1) ** .8; x = x * .9 + .08; mu_ = x.mean(2, keepdims=True); x = mu_ + (x - mu_) * 1.18; x = x * (1 + .06 * (x - .4));     # lighter, softer grade (Ashish: 'more lighter colour')
     x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     if subs: comic_words(c, t)

@@ -1,7 +1,7 @@
 """Cover for forgot_mom in the comic style: two tilted Anton banners + the tug-of-war bubble."""
 import ink_forgot as V
 from ink3 import *
-t = 12.3; a = V.render(int(t * V.FPS), subs=False)[..., :3]; z, x, y = 1.12, 540, 1060
+t = 12.3; a = V.render(int(t * V.FPS * V.SLOWF), subs=False)[..., :3]; z, x, y = 1.12, 540, 1060
 M = np.float32([[z, 0, 540 - x * z], [0, z, 1180 - y * z]]); a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32); g = np.linspace(1, 0, 760) ** 1.2 * .6; a[:760] *= (1 - g)[:, None, None]
 o = np.dstack([a.astype(np.uint8), np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(o, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
 def banner(txt, cx, cy, size, rot, bg, fg):

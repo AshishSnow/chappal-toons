@@ -13,6 +13,8 @@ from ink_airport import lin, flipx
 from ink_rink import speak, blink
 from ink_tree import reach, head_at, puff, rings
 import ink_motion as M
+import ink_plus as P_
+from ink_plus import put
 NAME = 'ink_museum'; FPS = 30; T = 26.4; N = int(T * FPS)
 GY = 1275; BK = GY - 100; WX = 1335; CEIL = GY - 1180; PL = GY - 78          # PL = top of the dino plinth
 KS, DS, US = .64, .68, .66
@@ -92,7 +94,7 @@ def dinohall(c, t):
     # painted mural: hills, volcano, ferns
     Y = BK - 130; flat(c, [(WX, Y - 330), (1600, Y - 420), (1900, Y - 300), (2200, Y - 390), (2700, Y - 280), (3100, Y - 380), (3400, Y - 300), (3400, Y), (WX, Y)], 'navy', .38)
     shape(c, [(2360, Y - 260), (2500, Y - 560), (2560, Y - 545), (2620, Y - 562), (2790, Y - 240)], 'navy', 0, 603); shape(c, [(2500, Y - 560), (2560, Y - 545), (2620, Y - 562), (2640, Y - 500), (2600, Y - 440), (2580, Y - 500), (2545, Y - 420), (2524, Y - 490), (2478, Y - 512)], 'orange', 0, 604)
-    for k in range(4): c.arc(2560 + 40 * k + 10 * math.sin(k), Y - 620 - 46 * k, 40 + 12 * k, 0, 7); c.set_source_rgba(*C['paper'], .5); c.fill()
+    for k in range(6): u = (k + t * .35) % 6; c.arc(2560 + 34 * u + 12 * math.sin(u * 2 + t), Y - 590 - 48 * u, 30 + 13 * u, 0, 7); c.set_source_rgba(*C['paper'], .5 * min(1, u * 1.5) * min(1, (6 - u) / 2)); c.fill()
     for x in range(WX + 70, 3400, 210):
         for j in range(7): a = -2.8 + j * .42; q = 120 + 20 * math.sin(j * 2 + x); brush(c, (x, Y + 10), (x + q * math.cos(a), Y + 10 + q * math.sin(a)), 24, 605 + j, .12, 'navy', .3)
     c.arc(1700, CEIL + 210, 74, 0, 7); c.set_source_rgba(*C['yellow'], .85); c.fill()
@@ -219,7 +221,7 @@ def sign(c, t):
 
 # ------------------------------------------------------------ cast
 UPH = ((-.42, -.62), (.42, -.62))
-def son_x(t): return lin(t, [(2.7, 470), (3.9, 905), (10.55, 905), (11.6, 1235), (18.0, 1235), (20.1, 2060), (24.0, 2060), (25.0, 1905)])
+def son_x(t): return lin(t, [(2.7, 470), (3.9, 858), (10.55, 858), (11.6, 1235), (18.0, 1235), (20.1, 2060), (24.0, 2060), (25.0, 1905)])
 def son(c, t):
     s = KS; x = son_x(t); y = GY + 34; v = (son_x(t + .04) - son_x(t - .04)) / .08; side = abs(v) > 60; flip = v < -60; st = 30 if side else 0; step = t * (15 if abs(v) < 390 else 17); lean = tilt = br = 0; hands = UPH; ey, mt, lk = 'open', 'flat', (.7, -.1); dy = 0; tilt = .025 * math.sin(t * 2.2)
     if t < .3: hands = (( -.12, .8), reach(SON, x, y, s, V1 - 88, GY - 175, False, False)); ey, mt, lk, br = 'open', 'smirk', (.9, -.3), .4
@@ -257,7 +259,7 @@ def dad(c, t):
     elif t < 3.3: side = True; st = 30; step = t * 14; ey, mt = 'open', 'smirk'; lean = .05
     elif t < 4.4: ey, mt, lk = 'open', 'smirk', (-.9, .3)
     elif t < 4.85: ey, mt, lk, br = 'shock', 'teeth', (-.9, .3), .5; hands = ((-.4, .0), (.4, .0))
-    elif t < 5.3: ey, mt, lk = 'shock', 'teeth', (-.9, .3); hx, hy = head_at(SON, 905, GY + 34, KS); hands = (reach(DAD, x, y, s, hx + 46, hy + 40, False, False, -1), (.4, .2)); lean = -.07
+    elif t < 5.3: ey, mt, lk = 'shock', 'teeth', (-.9, .3); hx, hy = head_at(SON, 858, GY + 34, KS); hands = (reach(DAD, x, y, s, hx + 24, hy + 12, False, False, -1), (.4, .2)); lean = -.07
     elif t < BUMP: ey, mt, lk = 'closed', 'smirk', (0, 0); hands = ((-.12, .82), (.05, -.2)); tilt = -.05
     elif t < TIP: ey, mt, lk, br = 'shock', 'flat' if t < 6.1 else 'teeth', (.95, -.2), .5; hands = ((-.12, .7), (.3, .2)) if t < 6.1 else ((-.4, -.1), (.55, -.1)); lean = .04
     elif t < GOT: side = True; st = 40; step = 1.2 + 4 * (t - TIP); lean = .42; ey, mt = 'shock', 'shout'; hands = ((.5, .05), (.7, .1)); y -= 40 * math.sin(math.pi * clamp((t - TIP) / (GOT - TIP)))
@@ -300,14 +302,31 @@ def guard(c, t):
     put(c, GUARD, x, y, s, tilt=tilt, lean=lean, hands=hands, hd=dict(eyes=blink(t, ey, 19), mth=mt, look=lk, brow=br))
 
 # ------------------------------------------------------------ camera + frame
+def lights(c, t, cx, z, A, D):
+    """shade away from the action, glow at the lamps and the volcano"""
+    P_.spot(c, cx, GY - 330, 330 / z, 1250 / z, .38)
+    if A:
+        for x in (420, 965): P_.glow(c, x + 6 * math.sin(t * 1.1 + x), CEIL + 224, 330, 'yellow', .42)
+    if D: P_.glow(c, 2565, BK - 660, 260, 'orange', .3 + .08 * math.sin(t * 3.1) + .04 * math.sin(t * 7.3))
+def beams(c, t, A, D):
+    """window light and dust in the air, in front of everybody"""
+    if A:
+        for x in (330, 860): P_.shaft(c, x, GY - 700, 210, x - 330, GY + 120, 330, .17)
+        P_.motes(c, t, -100, GY - 720, WX + 60, 760, 46, 70)
+    if D:
+        for x, a in ((1560, .13), (2080, .15), (2560, .11)): P_.shaft(c, x, CEIL + 40, 190, x - 420, GY + 140, 400, a)
+        P_.motes(c, t, WX, CEIL + 60, 1500, 1200, 60, 170)
 def dust(c, t):
+    for k in range(9):                                                         # Dad's heels
+        t0 = WAVE + .32 + .23 * k
+        if t0 < CLONK - .4: P_.cloud(c, t, t0, dad_x(t0) - 30, GY + 26, 3, .42, 17, 46, 300 + k)
+    P_.cloud(c, t, GOT, 1322, GY + 24, 6, .5, 26, 130, 330); P_.cloud(c, t, CLONK, DX, GY + 26, 7, .55, 30, 170, 340); P_.cloud(c, t, .02, 900, GY + 26, 4, .4, 18, 80, 350)
     for k in range(11):
-        x = 1560 + 76 * k; t0 = WAVE + WD * clamp((x - 1480) / 700) + .52; puff(c, t, t0, x, PL + 10, 7, .8, 'paper', 40 + k, 130)
-    puff(c, t, CLONK, DX, GY - 300, 12, .6, 'paper', 9, 200)
+        x = 1560 + 76 * k; t0 = WAVE + WD * clamp((x - 1480) / 700) + .52; P_.cloud(c, t, t0, x, PL + 14, 5, .85, 34, 105, 40 + 9 * k)
 def achoo(c, t):
     e = t - 4.95
     if 0 < e < .4:
-        for k in range(8): a = -2.6 + k * .74; r = 70 + 150 * e; brush(c, (930 + r * math.cos(a), GY - 160 + r * math.sin(a)), (930 + (r + 34) * math.cos(a), GY - 160 + (r + 34) * math.sin(a)), 9, 820 + k, 0, 'yellow', .5)
+        P_.burst(c, t, 4.95, 850, GY - 190, 105, 7, .34, 'yellow', math.pi * .72, math.pi * 1.62)
 def fg(c, cx, z):
     """dark silhouettes near the lens: rope posts, a potted fern"""
     for x, k in ((-40, 0), (330, 0), (1760, 0), (2110, 0), (2700, 1)):
@@ -323,41 +342,45 @@ CAMZ = [(0, 1.18), (2.5, 1.12), (4.6, 1.2), (6.0, 1.14), (8.5, 1.2), (10.3, 1.12
 SUBS = [(0, 1.15, '"DON\'T TOUCH!!"', 144), (1.4, 2.5, '"...ANYTHING."', 96), (4.02, 4.42, '"Ah..."', 78), (4.45, 4.93, '"AHH..."', 108), (4.95, 5.28, '*mmpf.*', 74), (5.35, BUMP, '"Phew."', 78), (BUMP, 6.45, '*bonk*', 92), (TIP + .02, GOT, '"NO NO NO!!"', 128), (GOT, 7.8, '"GOT IT!!"', 126), (8.0, 9.15, '"You TOUCHED it."', 92), (9.78, 10.6, '"...doesn\'t COUNT."', 88),
         (11.75, 12.65, '"WOAH..."', 104), (12.75, 13.75, '"See? EASY."', 98), (TINK, 14.75, '*tink.*', 64), (WAVE - .35, WAVE + .2, '*clack... clack...*', 84), (WAVE + .22, CLONK - .5, '"NO NO NO NO!!"', 138), (CLONK, 20.3, '*CLONK!*', 142), (20.5, 22.1, '"I didn\'t touch ANYTHING."', 92), (FLIP, FLIP + .5, '*flip*', 70), (22.98, 23.58, '"...NO DADS."', 88),
         (23.65, 24.15, '"DON\'T."', 96), (24.17, 24.65, '"TOUCH."', 104), (24.67, 25.35, '"ANYTHING."', 112), (LAST, LAST + .18, '*tink.*', 64), (LAST + .2, T, '"DAD!!"', 146)]
+HITS = [(0, .5), (BUMP, .35), (GOT, .8), (BACK, .25), (17.9, .5), (18.45, .6), (19.0, .7), (CLONK, 1.7), (FLIP + .43, .35)]
 def fast(t):
-    if TIP - .1 < t < GOT + .1 or WAVE + .2 < t < CLONK + .1: return 1.0
+    if TIP - .1 < t < GOT + .1 or WAVE + .2 < t < CLONK: return 1.0
     if 14.3 < t < 15.6 or 11.25 < t < 11.9 or 16.5 < t < 17.4 or FLIP < t < FLIP + .5: return .6
     return 0
-def SM(fn, c, t): M.smooth(sys.modules[__name__], fn, c, t)
+def SM(fn, c, t): P_.act(sys.modules[__name__], fn, c, t)
 def draw_subs(c, t):
-    for a, b, st, sz in SUBS:
-        if a <= t < b: sub(c, st, 1490, sz, clamp((t - a) / .16) * .6 + .4)
+    P_.subs(c, t, SUBS, 1490)
 def render(f): return M.frame(lambda t, grain: render_t(t, grain, False), f / FPS, FPS, fast, draw_subs)
 def render_t(t, grain=True, subs=True):
     ink.BOIL[0] = int(t * 2); s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     cx, z = spline(t, CAMX), spline(t, CAMZ); cy = 925 + 60 * (z - 1); hw = 540 / z + 60; vis = lambda a, b: b > cx - hw and a < cx + hw
-    q = sum(a * math.exp(-(t - t0) * 6) for t0, a in ((0, .5), (BUMP, .4), (GOT, .5), (18.2, .7), (18.8, .7), (CLONK, 1.2)) if t > t0)
-    c.save(); c.translate(540 + 9 * q * math.sin(t * 47), 960 + 9 * q * math.sin(t * 39 + 1)); c.scale(z, z); c.translate(-cx, -cy)
+    dx, dy, kz, ro = P_.camera(t, HITS); q = clamp((t - WAVE) / .5) * clamp((CLONK - t) / .3); dy += 5 * q * math.sin(t * 37); ro += .006 * q * math.sin(t * 9)
+    c.save(); c.translate(540 + dx, 1000 + dy); c.rotate(ro); c.scale(z * kz * 1.012, z * kz * 1.012); c.translate(-cx, -cy - 40 / z)
     A, D = vis(-500, WX), vis(WX, 3400)
     if A: gallery(c, t)
     if D: dinohall(c, t)
     column(c, WX, 104, 840); floors(c, t)
+    lights(c, t, cx, z, A, D)
     if A: bust(c, t); bigvase(c, t); pedestal(c, V2, 124, PT, 850)
-    if D: plinth(c, t); dino(c, t); dust(c, t)
+    if D: plinth(c, t); dino(c, t)
     if D and t < CLONK: pigeon(c, t)
     held = TIP <= t < BACK
     if A and not held: thinvase(c, *vase_state(t))
     if D: SM(guard, c, t); sign(c, t)
     if t < TINK: small_bone(c, t)
-    if 4.8 < t < 5.4: SM(son, c, t)
+    dust(c, t)
+    if WAVE + .4 < t < CLONK - .4: P_.speed(c, t, dad_x(t) - 40, GY - 20, 300)
+    if TIP < t < GOT: P_.speed(c, t, dad_x(t) - 40, GY - 60, 230, 1, 5, 130)
+    if 4.7 < t < 5.5: SM(son, c, t)
     SM(dad, c, t)
     if D and CLONK - .52 < t < CLONK: skull(c, t)
     if held: thinvase(c, *vase_state(t)); 
     if D and t >= CLONK: pigeon(c, t)
-    if not 4.8 < t < 5.4: SM(son, c, t)
+    if not 4.7 < t < 5.5: SM(son, c, t)
     achoo(c, t)
     if t >= TINK: small_bone(c, t)
-    last_bone(c, t); rings(c, t, BUMP, 1130, GY - 300, .4); rings(c, t, TOK, GX - 62, GY + 40, .4); rings(c, t, CLONK, DX, GY - 420, .5)
-    c.restore(); fg(c, cx, z)
+    last_bone(c, t); P_.burst(c, t, BUMP, 1140, GY - 330, 60, 6, .25); P_.burst(c, t, CLONK, DX, GY - 400, 190, 13, .34); rings(c, t, TOK, GX - 62, GY + 40, .4)
+    beams(c, t, A, D); c.restore(); P_.lens(c, lambda q: fg(q, cx, z)); P_.vignette(c)
     if subs: draw_subs(c, t)
     if grain: ink.grain(s, 0)
     return s

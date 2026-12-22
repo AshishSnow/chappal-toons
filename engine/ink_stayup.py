@@ -428,6 +428,52 @@ def render_t(t):
         out *= (1 + d * np.array([-.04, .08, .2], np.float32)); x, y, w_, h_ = WIN_L
         glow(out, cam, x + w_ / 2, y + h_ / 2, 520, (1, .8, .45), .45 * d); glow(out, cam, x + w_ / 2 + 120, 20, 600, (1, .8, .5), .28 * d)
     return np.clip(out, 0, 255)
+
+# ============================================================ on-screen words, comic style (Ashish 22 Dec: "put some text, but in a different style")
+# speech bubbles (Comic Relief Bold, ink on paper, tail to the speaker), sound words (Anton, orange, tilted), time tags (sticky note)
+BUBBLES = [('KID', .2, 1.35, "I'm NOT tired.", 0), ('KID', 3.5, 4.5, 'STILL not tired!', 0), ('KID', 7.1, 8.1, 'NOT. TIRED.', 1), ('MOM', 11.6, 12.5, 'just ONE second...', 0),
+           ('KID', 17.5, 18.2, 'phew.', 0), ('KID', 23.0, 24.0, "IT'S CHRISTMAS!!", 1), ('DAD', 24.05, T, 'five more minutes...', 0)]
+SFXW = [(4.25, 5.0, 'YAAAWN', 'DAD', -.12, 74), (SNORE, 15.9, 'SNNNRRK!', 'DAD', .1, 104), (PHAT, PHAT + .6, 'CLANG!', 'MOM', -.14, 92), (CATCH, CATCH + .55, 'GOT IT!', 'KID', .1, 70)]
+TAGS = [(2.65, 3.6, 'MIDNIGHT'), (5.65, 6.6, '3 AM'), (21.5, 22.6, '7 AM')]
+def _txt_path(c, s, font, size):
+    c.select_font_face(font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); e = c.text_extents(s); return e
+def bubble(c, hx, hy, s, e, life, shout):
+    size = 76 if not shout else 84; e_ = _txt_path(c, s, 'Comic Relief', size); w, h = min(e_.width + 90, 900), size * 1.7
+    bx = clamp(hx, 70 + w / 2 + 40, W - 130 - w / 2 - 40); by = clamp(hy - 120 - h / 2, 270 + h / 2, 1480); k = spring(e, .22, .5) * (1 - seg(e, life - .12, life))
+    if k < .02: return
+    c.save(); c.translate(bx, by); c.scale(k, k); c.rotate(.02 if hx > W / 2 else -.02)
+    tx, ty = clamp(hx - bx, -w / 2 + 40, w / 2 - 40), h / 2 - 4; tip = (clamp(hx - bx, -w / 2 - 30, w / 2 + 30), min(hy - by - 10, h / 2 + 90))
+    def shape():
+        c.new_path()
+        if shout:
+            n = 22
+            for i in range(n):
+                a = 2 * math.pi * i / n; r = 1 if i % 2 == 0 else .88; c.line_to(r * (w / 2 + 70) * math.cos(a), r * (h / 2 + 46) * math.sin(a))
+            c.close_path()
+        else: ell(c, 0, 0, w / 2 + 40, h / 2 + 18)
+        c.move_to(tx - 26, ty - 10); c.line_to(*tip); c.line_to(tx + 18, ty - 10); c.close_path()
+    c.save(); c.translate(6, 9); shape(); c.set_source_rgba(*C['ink'], .35); c.fill(); c.restore()
+    shape(); c.set_line_width(9); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgb(*C['ink']); c.stroke_preserve(); c.set_source_rgb(1, .98, .93); c.fill()
+    _txt_path(c, s, 'Comic Relief', size); c.move_to(-e_.width / 2 - e_.x_bearing, -e_.height / 2 - e_.y_bearing); c.set_source_rgb(*C['ink']); c.show_text(s); c.restore()
+def sfx_word(c, x, y, s, e, life, rot, size):
+    k = spring(e, .16, .4) * (1 - seg(e, life - .1, life))
+    if k < .02: return
+    c.save(); c.select_font_face('Anton'); c.set_font_size(size); ex = c.text_extents(s); c.translate(clamp(x, 80 + ex.width / 2, W - 150 - ex.width / 2), clamp(y, 300, 1450)); c.rotate(rot); c.scale(k, k); c.move_to(-ex.width / 2 - ex.x_bearing, ex.height / 2); c.text_path(s)
+    c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgb(*C['ink']); c.set_line_width(size * .2); c.stroke_preserve(); g = cairo.LinearGradient(0, -ex.height / 2, 0, ex.height / 2); g.add_color_stop_rgb(0, *C['yellow']); g.add_color_stop_rgb(1, *C['orange']); c.set_source(g); c.fill(); c.restore()
+def tag(c, s, e, life):
+    k = spring(e, .2, .5) * (1 - seg(e, life - .12, life))
+    if k < .02: return
+    c.save(); c.translate(220, 330); c.rotate(-.06); c.scale(k, k); c.select_font_face('Anton'); c.set_font_size(66); ex = c.text_extents(s); w = ex.width + 60
+    c.new_path(); c.rectangle(-w / 2 + 7, -52 + 9, w, 104); c.set_source_rgba(*C['ink'], .35); c.fill(); c.new_path(); c.rectangle(-w / 2, -52, w, 104); c.set_source_rgb(*C['ink']); c.set_line_width(8); c.stroke_preserve(); c.set_source_rgb(*C['yellow']); c.fill()
+    c.new_path(); c.rectangle(-30, -66, 60, 26); c.set_source_rgba(1, 1, 1, .55); c.fill(); c.move_to(-ex.width / 2 - ex.x_bearing, ex.height / 2 - 2); c.set_source_rgb(*C['ink']); c.show_text(s); c.restore()
+def comic_words(c, t):
+    cam = camera(t); hf = dict(KID=(khead, KID), MOM=(mhead, MOM), DAD=(dhead, DAD))
+    for a, b, s in TAGS:
+        if a <= t < b: tag(c, s, t - a, b - a)
+    for a, b, s, who, rot, size in SFXW:
+        if a <= t < b: h = hf[who][0](t); x, y = cam.px(h[0], h[1]); sfx_word(c, x + 150 * cam.z, y - 230 * cam.z, s, t - a, b - a, rot, size)
+    for who, a, b, s, shout in BUBBLES:
+        if a <= t < b: f, ch = hf[who]; h = f(t); x, y = cam.px(h[0], h[1] - ch['R'] * 1.25); bubble(c, x, y, s, t - a, b - a, shout)
 VIG = None; GR = None
 def blur_amt(t): return 5 if 8.6 < t < 10.6 or 11.25 < t < 13.6 or LAUNCH < t < CATCH or 18.2 < t < 19.8 or 20.15 < t < 20.75 or 2.6 < t < 3.4 or 5.6 < t < 6.4 else 1
 def render(f, subs=True):
@@ -437,6 +483,7 @@ def render(f, subs=True):
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 160, 0, 95).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .55
     x = A / 255; x = x * (1 + .13 * (x - .32)); x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
+    if subs: comic_words(c, t)
     if subs and WORDS:
         for a, b_, st, sz in SUBS:
             if a <= t < b_: subtitle(c, st, 1492, sz, t - a, b_ - a)

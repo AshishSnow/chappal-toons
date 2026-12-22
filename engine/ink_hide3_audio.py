@@ -66,7 +66,7 @@ vamp(25.06, T - .1, 0, 74); steps_tune(25.5, T - .12, 62, 6, 66)
 VO = dict(MOM=('cl', 65), KID=('oc', 74), DAD=('bsn', 52)); r = random.Random(8)
 for who, t0, d, o in V.LINES:
     q = t0; i, m = VO[who]
-    for j, (a, b) in enumerate(zip(d, o)): last = j == len(d) - 1; N(i, q, m + round(5 * b) + r.choice((-2, 0, 2)), a * .92, 44 + 26 * min(1, b), (-1.2, 1.5 if b > .8 else -2.5 if last else .4)); q += a + .03
+    for j, (a, b) in enumerate(zip(d, o)): last = j == len(d) - 1; N(i, q, m + round(5 * b) + r.choice((-2, 0, 2)), a * .92, 54 + 28 * min(1, b), (-1.2, 1.5 if b > .8 else -2.5 if last else .4)); q += a + .03
 def render_score():
     out = {}
     for name, ns in INS.items():
@@ -143,7 +143,7 @@ def verb(x, dur, decay, lp, pre):
     ir /= np.sqrt((ir ** 2).sum(0)); return np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
 f = fx[:n] + .2 * verb(fx, .7, 8, 3600, .004)[:n]; m = mu[:n] + .3 * verb(mu, 1.7, 3.2, 4200, .012)[:n]; m = flt(m, 45, 'high')
 f /= np.percentile(np.abs(f), 99.9); m /= np.percentile(np.abs(m), 99.9); env = flt(np.abs(f).max(1), 9); duck = 1 - .38 * np.clip(env / .22, 0, 1)
-x = .74 * f + .62 * m * duck[:, None]; x = flt(x, 10500, 'low', 1); x = x - .3 * flt(x, (2100, 5200), 'band', 1); x = np.tanh(x * 1.05); x /= np.abs(x).max() / .9; k = int(.05 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
+x = .74 * f + .62 * m * duck[:, None]; x = flt(x, 10500, 'low', 1); x = x - .42 * flt(x, (2100, 5200), 'band', 1); x = np.tanh(x * 1.05); x /= np.abs(x).max() / .9; k = int(.05 * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
 with wave.open('out/hide3_raw.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
 P = np.abs(np.fft.rfft(x[:, 0])) ** 2; fr = np.fft.rfftfreq(n, 1 / SR); sh = lambda a, b: round(100 * P[(fr > a) & (fr < b)].sum() / P.sum(), 2); print('share % <200', sh(0, 200), '200-2k', sh(200, 2000), '2-5k', sh(2000, 5000), '5k+', sh(5000, 24000))
 rm = lambda y: [round(20 * math.log10(np.sqrt((y[int(a * SR):int((a + 1.32) * SR)] ** 2).mean()) + 1e-9)) for a in np.arange(0, 26.4, 1.32)]; print('mix ', rm(x)); print('music', rm(.62 * m * duck[:, None])); print('foley', rm(.74 * f))

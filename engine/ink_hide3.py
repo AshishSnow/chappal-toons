@@ -229,7 +229,7 @@ def fridge(c, t):
         if PLOP <= t < 23.2: present(c, FR + 14, yb + 12 + 10 * (1 - d) - 10 * math.exp(-max(0, t - PLOP) * 8), -.12, .82)
         for k in range(7):
             X = x0 + 24 + 27 * k; Y = yb + 4 - 7 * (k % 2) - (22 * math.sin(math.pi * clamp((t - PLOP) / .3)) if t > PLOP else 0) - (16 * math.sin(math.pi * clamp((t - 23.2) / .3)) if t > 23.2 else 0); ln(c, [(X, Y), (X, Y + 34)], 15); ln(c, [(X, Y), (X, Y + 34)], 9, mix('teal', 'yellow', .45)); [(ell(c, X + a, Y + b, 15, 14), fill(c, 'ink')) for a, b in ((-11, 0), (11, 0), (0, -11))]; [(ell(c, X + a, Y + b, 11.5, 10.5), fill(c, mix('teal', 'yellow', .16 + .1 * (a < 0)))) for a, b in ((-11, 0), (11, 0), (0, -11), (0, 2))]
-        inked(c, [(x0 + 8 - q, yb + 26), (x1 - 8 + q, yb + 26), (x1 - 10 + q, -4 + 24 * d), (x0 + 10 - q, -4 + 24 * d)], 'paper', 7, hard=True); c.select_font_face('Lilita One'); c.set_font_size(33); e = c.text_extents('VEGGIES'); c.move_to(FR - e.x_advance / 2, yb + 74 + 8 * d); c.set_source_rgb(*mix('teal', 'ink', .3)); c.show_text('VEGGIES'); c.new_path(); ln(c, [(FR - 26, yb + 38), (FR + 26, yb + 38)], 8)
+        inked(c, [(x0 + 8 - q, yb + 26), (x1 - 8 + q, yb + 26), (x1 - 10 + q, -4 + 24 * d), (x0 + 10 - q, -4 + 24 * d)], 'paper', 7, hard=True); [(ln(c, [(FR + q, yb + 72 + 8 * d), (FR + q, yb + 92 + 8 * d)], 9, mix('teal', 'yellow', .4)), [(ell(c, FR + q + a, yb + 66 + b + 8 * d, 10, 9), fill(c, mix('teal', 'ink', .15))) for a, b in ((-9, 0), (9, 0), (0, -8), (0, 2))]) for q in (-48, 0, 48)]; ln(c, [(FR - 26, yb + 38), (FR + 26, yb + 38)], 8)
         a = clamp(o, 0, 1.1) * 1.9; X = x0 + 210 * math.cos(a); dd = 210 * math.sin(a) * .3; P = [(x0, FT), (X, FT - dd * .5), (X, y1 + dd), (x0, y1)]; inked(c, P, mix('teal', 'paper', .3 * (a > 1.57)), 9, hard=True)
         if a > 1.57:
             for k in range(3): v = .3 + .23 * k; A, B = (x0 - 6, lerp(FT, y1, v)), (X + 8, lerp(FT - dd * .5, y1 + dd, v)); ln(c, [A, B], 12); ln(c, [A, B], 6, 'yellow'); [(inked(c, [(lerp(A[0], B[0], u) - 7, lerp(A[1], B[1], u) - 44), (lerp(A[0], B[0], u) + 7, lerp(A[1], B[1], u) - 44), (lerp(A[0], B[0], u) + 8, lerp(A[1], B[1], u) - 5), (lerp(A[0], B[0], u) - 8, lerp(A[1], B[1], u) - 5)], ('orange', 'paper', 'brick')[(k + m) % 3], 4, k=.2)) for m, u in enumerate((.3, .7))]
@@ -371,7 +371,7 @@ CAMX = [(0, 88), (2.3, 110), (3.3, 330), (4.9, 330), (5.6, 330), (7.2, 900), (8.
 CAMZ = [(0, 1.18), (1.1, 1.2), (2.3, 1.14), (3.35, 1.1), (4.35, 1.17), (5.6, 1.1), (7.2, 1.06), (8.5, 1.14), (9.4, 1.18), (10.1, 1.08), (11.5, .98), (13.1, 1.09), (14.2, 1.0), (15.8, 1.02), (17.4, 1.2), (18.8, 1.16), (19.6, 1.3), (20.3, 1.28), (21.0, 1.5), (21.9, 1.24), (23.0, 1.1), (24.5, 1.16), (T, 1.04)]
 HITS = ((.02, .5), (4.27, .5), (9.37, .6), (13.64, .5), (SLIP, .6), (DROP + .2, 1.2), (BONK, 1), (SLAM, .7), (20.25, .7), (24.42, .8))
 def camera(t):
-    z = spline(t, CAMZ); q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .018 * q; y = -385 / z - 330 * seg(t, 11.4, 12.2) * (1 - seg(t, 14.7, 15.3)) * .25; return Cam(spline(t, CAMX) + 5 * math.sin(t * .7), y, z, 9 * q * math.sin(t * 53), 9 * q * math.sin(t * 44 + 1))
+    z = 1.08 * spline(t, CAMZ); q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .018 * q; y = -500 / z - 330 * seg(t, 11.4, 12.2) * (1 - seg(t, 14.7, 15.3)) * .25; return Cam(spline(t, CAMX) + 5 * math.sin(t * .7), y, z, 9 * q * math.sin(t * 53), 9 * q * math.sin(t * 44 + 1))
 _H = {}
 def fgs():
     """out-of-focus things right in front of the lens"""
@@ -508,6 +508,7 @@ def col_pos(t):
 def mp_tilt(t): return geom(MOM, mom_p(t)[0], 0, 0)['ha']
 VIG = None; GR = None
 def blur_amt(t): return 7 if SLIP < t < SLIP + .4 or 15.18 < t < 16.08 or DROP < t < DROP + .2 or 5.95 < t < 7.05 or 10.1 < t < 11.4 or 23.2 < t < 23.45 or 2.45 < t < 2.9 else 1
+WORDS = False                                                                 # Ashish, 22 Dec: no English words on screen, silent-comedy style
 def render(f, subs=True):
     global VIG, GR
     t = f / FPS; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS)) for i in range(n)) / n
@@ -515,7 +516,7 @@ def render(f, subs=True):
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 165, 0, 90).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .5           # bloom
     x = A / 255; x = x * (1 + .13 * (x - .32)) ; x[..., 0] *= .97; x[..., 2] = x[..., 2] * 1.03 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
-    if subs:
+    if subs and WORDS:
         for a, b_, st, sz in SUBS:
             if a <= t < b_: subtitle(c, st, 1492, sz, t - a, b_ - a)
     s.flush(); return out

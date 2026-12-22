@@ -6,7 +6,7 @@ import sys, subprocess, os
 from ink3 import *
 from ink_hide3 import present, frame_
 from ink_stayup import bubble, sfx_word, tag
-FPS = 30; T = 24.8; N = int(T * FPS); SEAM = -80; TOP = -1480; X0, X1 = -820, 2480; SC = 1.25
+FPS = 30; T = 24.8; N = int(T * FPS); SEAM = -80; TOP = -1760; X0, X1 = -820, 2480; SC = 1.25
 DOORX, DOORW, DOORH = 440, 130, 600; IN0 = 520; ROOF = -1150; WALLR = 2420
 PEG = (600, 1080); FRIDGE = (1110, 1370); ROLL = 1475; PYR = 1720; CNT = 1890; BUCK = 1995; RACK = 2265; CLK = (1700, -960, 62)
 REACH, REL, LAND, CATCH, SEE, GIVE, CHOMP = 11.45, 12.85, 13.25, 14.0, 14.95, 20.85, 23.45
@@ -14,10 +14,14 @@ LINES = [('DAD', -.3, [.2, .2, .22, .5], [1, 1, 1, 1.2]), ('DAD', 3.65, [.22, .4
          ('KID', 7.05, [.5], [1.1]), ('DAD', 9.45, [.16, .14, .42], [.8, .7, 1]), ('KID', 10.05, [.18, .36], [.4, .6]), ('DAD', 11.7, [.4], [1]), ('MOM', 12.2, [.5], [1.1]),
          ('DAD', 15.05, [.24, .4], [.4, .6]), ('MOM', 16.0, [.14, .22, .2, .4], [.4, .5, .6, .7]), ('KID', 20.75, [.2, .22, .16, .36], [.6, .7, .6, .8]), ('MOM', 22.3, [.5], [.4])]
 BUBBLES = [('DAD', -.35, 1.45, 'I FORGOT MOM!!', 1), ('DAD', 3.6, 4.45, 'PERFECT!', 0), ('KID', 4.5, 5.3, 'NO.', 0), ('DAD', 6.05, 6.95, 'ROMANTIC!', 0), ('KID', 7.0, 7.75, 'NO!!', 1),
-           ('DAD', 9.4, 10.0, 'With a BOW!', 0), ('KID', 10.0, 10.75, '...LOOK.', 0), ('DAD', 11.65, 12.3, 'MINE!', 1), ('MOM', 12.15, 12.85, 'MINE!!', 1),
+           ('DAD', 9.4, 10.0, 'With a BOW!', 0), ('KID', 10.0, 10.75, '...LOOK.', 0), ('DAD', 11.65, 12.3, 'MINE!', 1), ('MOM', 12.4, 13.0, 'MINE!!', 1),
            ('DAD', 15.0, 15.85, '...HONEY?!', 0), ('MOM', 15.95, 17.2, 'I forgot YOU too.', 0), ('KID', 20.7, 22.0, 'From EACH OTHER.', 0), ('MOM', 22.25, 23.0, 'aww.', 0)]
 SFXW = [(2.2, 2.95, 'DING-DONG!', 'door', -.1, 80), (REL + .2, REL + .95, 'CRASH!!', 'pyr', .12, 110), (CHOMP, CHOMP + .7, 'CHOMP!', 'DAD', -.1, 92)]
 TAGS = [(-.3, 1.9, '11:52 PM'), (10.55, 11.5, '11:58 PM'), (CHOMP - .1, T, 'MIDNIGHT')]
+SLOW = .5                                        # Ashish 22 Dec: 'fonts are fast, make it slow' -> words pop in/out at half speed and stay longer
+BUBBLES2 = [(w, a, max(b, min(a + 1.5, ([q[1] for q in BUBBLES if q[1] > a + .3] + [T])[0] + .15)), s_, sh) for w, a, b, s_, sh in BUBBLES]
+SFXW = [(a, b + .5, s_, w, r, z) for a, b, s_, w, r, z in SFXW]
+BUBBLES2 = [(w, a, {'MINE!': 12.4, 'With a BOW!': 10.4}.get(s_, b), s_, sh) for w, a, b, s_, sh in BUBBLES2]
 def talk(who, t):
     m = 0
     for w, t0, d, o in LINES:
@@ -349,10 +353,12 @@ def clock_h(t): return lin(t, [(0, 11 + 52 / 60), (11.0, 11 + 58 / 60), (17.0, 1
 # ============================================================ camera
 CAMX = [(0, -430), (1.2, -140), (2.3, 280), (3.3, 640), (5.5, 670), (6.2, 850), (7.8, 870), (8.5, 1360), (10.2, 1390), (10.65, 1640), (11.4, 1880), (12.8, 1985), (13.25, 1860), (14.3, 1880), (15.0, 1930), (17.3, 1935), (18.1, 1975), (20.3, 1980), (22.0, 1980), (T, 1975)]
 CAMZ = [(0, 1.12), (2.3, 1.12), (3.3, 1.2), (5.5, 1.18), (6.2, 1.22), (7.8, 1.2), (8.5, 1.2), (10.2, 1.24), (10.65, 1.08), (11.4, 1.16), (12.8, 1.24), (13.25, 1.0), (14.3, 1.02), (15.0, 1.08), (17.3, 1.08), (18.1, 1.24), (20.3, 1.2), (22.0, 1.26), (CHOMP, 1.32), (T, 1.34)]
-HITS = ((REL + .15, 1.0), (LAND, .5), (10.55, .25), (CHOMP, .3))
+HITS = ((REL + .15, .5), (LAND, .25), (10.55, .12), (CHOMP, .15))
+ZOOM = .84                                       # Ashish 22 Dec: 'too much zoom' -> the whole take sits ~16% wider
 def camera(t):
-    z = spline(t, CAMZ); q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .014 * q; y = -560 / z + (-60 * math.sin(math.pi * clamp((t - REL) / (CATCH - REL))) if REL < t < CATCH else 0)
-    return Cam(spline(t, CAMX) + 5 * math.sin(t * .7), y, z, 8 * q * math.sin(t * 53), 8 * q * math.sin(t * 44 + 1))
+    z = spline(t, CAMZ) * ZOOM; q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .014 * q; y = -560 / z + (-60 * math.sin(math.pi * clamp((t - REL) / (CATCH - REL))) if REL < t < CATCH else 0)
+    cx = clamp(spline(t, CAMX) + 5 * math.sin(t * .7), X0 + 545 / z, X1 - 545 / z)
+    return Cam(cx, y, z, 6 * q * math.sin(t * 53), 6 * q * math.sin(t * 44 + 1))
 FLAKES = [(random.Random(k).uniform(X0, IN0 + 20), random.Random(k + 99).uniform(0, 1), random.Random(k + 7).uniform(.5, 1.3)) for k in range(160)]
 def snow(c, t, cam):
     for x, v, z in FLAKES:
@@ -499,23 +505,24 @@ def render_t(t):
 def comic_words(c, t):
     cam = camera(t); hf = dict(KID=(khead, KID), MOM=(mhead, MOM), DAD=(dhead, DAD))
     for a, b, s in TAGS:
-        if a <= t < b: tag(c, s, t - a, b - a)
+        if a <= t < b: tag(c, s, (t - a) * SLOW, (b - a) * SLOW)
     for a, b, s, who, rot, size in SFXW:
         if a <= t < b:
             if who == 'door': x, y = cam.px(DOORX, SEAM - DOORH - 90)
             elif who == 'pyr': x, y = cam.px(PYR - 120, -560)
             else: h = hf[who][0](t); x, y = cam.px(h[0] - 220, h[1] - 120)
-            sfx_word(c, x, y, s, t - a, b - a, rot, size)
-    for who, a, b, s, shout in BUBBLES:
-        if a <= t < b: f, ch = hf[who]; h = f(t); x, y = cam.px(h[0], h[1] - ch['R'] * 1.25); bubble(c, x, y, s, t - a, b - a, shout)
+            sfx_word(c, x, y, s, (t - a) * SLOW, (b - a) * SLOW, rot, size)
+    for who, a, b, s, shout in BUBBLES2:
+        if a <= t < b: f, ch = hf[who]; h = f(t); x, y = cam.px(h[0], h[1] - ch['R'] * 1.25); bubble(c, x, y, s, (t - a) * SLOW, (b - a) * SLOW, shout)
 VIG = None; GR = None
 def blur_amt(t): return 5 if t < 2.4 or REL < t < CATCH + .1 or 5.2 < t < 5.7 or 7.45 < t < 7.95 or 18.4 < t < 18.75 else 1
 def render(f, subs=True):
     global VIG, GR
     t = f / FPS; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS)) for i in range(n)) / n
-    if VIG is None: X, Y = np.meshgrid(np.linspace(-1, 1, W), np.linspace(-1, 1, H)); VIG = (1 - .38 * np.clip(np.hypot(X * .85, Y * .95) - .5, 0, 1) ** 1.3)[..., None].astype(np.float32); GR = np.random.default_rng(5).normal(0, 2.4, (H + 60, W + 60, 1)).astype(np.float32)
+    if VIG is None: X, Y = np.meshgrid(np.linspace(-1, 1, W), np.linspace(-1, 1, H)); VIG = (1 - .15 * np.clip(np.hypot(X * .85, Y * .95) - .5, 0, 1) ** 1.3)[..., None].astype(np.float32); GR = np.random.default_rng(5).normal(0, 2.4, (H + 60, W + 60, 1)).astype(np.float32)
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 160, 0, 95).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .45
-    x = A / 255; x = x * (1 + .13 * (x - .32)); x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
+    x = A / 255; x = np.clip(x, 0, 1) ** .82; x = x * .9 + .1; x = x * (1 + .06 * (x - .4));     # lighter, softer grade (Ashish: 'more lighter colour')
+    x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     if subs: comic_words(c, t)
     s.flush(); return out

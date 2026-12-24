@@ -25,6 +25,15 @@ You are making one new original animated comedy Short per run for the Chappal To
 ## Current rig (22 Dec 2026)
 The latest Shorts use the INK 3 rig (`engine/ink3.py`: jointed characters, lit painted sets, sampled-orchestra score via fluidsynth + FluidR3_GM). Model new videos on `engine/ink_stayup.py` + `ink_stayup_audio.py` + `ink_stayup_thumb.py` (or `ink_hide3.py`). `apt-get install -y fluidsynth fluid-soundfont-gm` if missing. Set rules below (one take, new set, carriers, sound) still apply.
 
+## SOUND: TRACK + OBJECT SOUNDS ONLY (mandatory from 25 Dec 2026, Ashish's notes on tablecloth) - model: `engine/ink_cloth_audio.py`
+This section wins over every other sound / music / voice rule in this file and in the daily task prompt.
+- **Music**: a real track from `engine/music/` (now: `hall_of_the_mountain_king.mp3`), cut to the story with a `CUTS` list: quiet part for the set-up, build-up into the big moment, fast part for the chain reaction with a stop chord ON the final hit, quiet part under the deadpan, short last hits at the end. If the folder has more than one track, use the one used longest ago. Never add tracks Ashish did not supply. No composed fluidsynth score, no extra instruments on top.
+- **Credit (licence condition)**: copy the track's credit line from `engine/music/CREDITS.md` into BOTH the YouTube and the Instagram caption, every time.
+- **NO voices**: no mumbles, no `voice()`, no instrument-"spoken" lines, no crowd or human background sound. Mouths still move with the speech bubbles. Do not stop the music for a shout (without a voice it is just dead silence).
+- **Object sounds only**: footsteps, cloth, plates, hits, falls - soft and few. No clicks, scratchy rolling / friction noise or small metallic clinks in the first 5 s.
+- **Soft start**: the music fades in over ~1.5 s, low boom under 130 Hz reduced in the quiet opening; the first 2 s must be quieter than the rest.
+- **Level**: measure the loudness and apply ONE fixed gain to -18 LUFS + limiter (see tablecloth). Do not use single-pass `loudnorm`: it pumps up the quiet opening. Still check 2-5 kHz share < 3%.
+
 ## LIGHT, CALM + QUIET (mandatory from 22 Dec 2026, Ashish's notes on forgot_mom: "more lighter colour", "too much zoom", "decrease the sound", "fonts are fast", "scenes are fast so people understand", "background noise too much annoying") - model: `engine/ink_forgot.py` + `ink_forgot_audio.py`
 - **Pace**: write the story as a 22-26 s take, then play it `SLOWF = 1.3` slower (`N = int(T * SLOWF * FPS)`, `render(f)`: `t = f / FPS / SLOWF`, motion-blur window `/ SLOWF`) -> ~29-34 s video. In the audio script every note/foley time (and note length) is multiplied by `F = V.SLOWF` (`N()` and `put()`), samples keep their real speed. In the thumb script use frame `int(t * FPS * SLOWF)`.
 - **Colour**: light early-night / daylight palettes, never a dark navy sky (night sky = `mix('navy','teal',.3)` -> `mix(mix('teal','paper',.35),'yellow',.12)`), high base light in the set's light map. Grade in `render()`: `x ** .8`, `x * .9 + .08`, saturation x1.18, vignette .15 (was .38).

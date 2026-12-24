@@ -15,7 +15,7 @@ def chord(i, t, ms, d=.3, v=80, roll=0): [N(i, t + roll * k, m, d, v) for k, m i
 # ---- the score: "Hall of the Mountain King" by Kevin MacLeod (CC BY 4.0, see music/CREDITS.md), cut to the picture.
 # (source start, video start, video end, gain, fade in, fade out), all in real seconds
 Y, B, X = V.YANK * F, V.BONK * F, V.SPLAT * F
-CUTS = [(2.60, 0, 13.5, 2.3, .01, .7),                                  # tiptoe theme, melts into the build-up
+CUTS = [(2.60, 0, 13.5, 1.9, 1.6, .7),                                  # tiptoe theme, melts into the build-up
         (86.84 - (Y - 12.8), 12.8, Y + .02, .95, .9, .05),   # the build-up into the YANK, then held breath
         (7.14, Y + 1.2, B, 2.2, .02, .06),                             # tiptoe while everything still stands
         (130.17 - (X - B), B, X + .62, .62, .01, .25),                 # the chase; its stop chord lands on SPLAT
@@ -26,6 +26,7 @@ def track():
     src = np.frombuffer(r_, np.float32).reshape(-1, 2); y = np.zeros((n + SR, 2))
     for s0, a, b, g, fi, fo in CUTS:
         q = src[int(s0 * SR):int(s0 * SR) + int((b - a) * SR)] * g; u = np.arange(len(q)) / SR; e = np.minimum(1, u / fi) * np.minimum(1, (u[-1] - u) / fo); i = int(a * SR); y[i:i + len(q)] += q * e[:, None]
+    k = int(13 * SR); w = np.clip((13 - np.arange(k) / SR) / 2, 0, 1)[:, None]; y[:k] -= .6 * w * flt(y[:k], 130)      # no deep booms in the tiptoe opening
     return y
 r = random.Random(5)   # Ashish: ONLY the track + object sounds - no voices, no extra instruments
 def render_score():
@@ -62,11 +63,7 @@ def steps(W_, xf, t0, t1, g, rate=1.15, every=1):
     for j, i in enumerate(idx):
         t = i * W_.dt - .5
         if t0 < t < t1 and W_.w[i] > .3 and j % every == 0: K(f'footstep0{(j * 3) % 10}', t, g * W_.w[i], xf(t), rate, 2400)
-# the coin: drops, bounces, one soft rolling purr, stops at Dad's shoe and tips over
-c0 = V.coin_state(V.COINR)[0]
-K('chipLay1', V.COINR - .1, .22, c0, 1.2, 3000); K('chipLay2', V.COINR + .02, .12, c0, 1.3, 3000)
-q = tt((V.COINS - V.COINR) * F); y = noise((V.COINS - V.COINR) * F, 300, 1200) * (.5 + .5 * np.sin(2 * math.pi * 1.8 * q)) * np.exp(-q * .6); put(y / np.abs(y).max(), V.COINR, .05, (c0 + V.DADX) / 2)
-K('chipsCollide1', V.COINS, .18, V.DADX - 50, 1.1, 3000); K('chipLay3', V.COINS + .3, .14, V.DADX - 50, 1.2, 3000)
+# the coin is silent and the music eases in (Ashish: the start sounded irritating)
 steps(V.WK, V.kid_x, V.KW0, 5.5, .14, 1.2)
 # the napkin whip + the glass wobbling
 whoosh(V.WHIP, .25, .2, V.GLASS, 400, 1600); K('cloth1', V.WHIP, .2, V.GLASS); K('metalClick', V.WHIP + .05, .1, V.GLASS, 1.3, 3000); K('cloth2', V.WHIP + .9, .12, 110)

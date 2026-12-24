@@ -1,8 +1,5 @@
-"""Sound for ink_cloth (tablecloth). Score: sampled orchestra (FluidR3 GM soundfont, MIT licence). A NEW original tune runs under
-everything: a sly little 'magic show' polka in F (2/4, soft vibraphone + oboe lead, tuba oom on the beat, pizzicato pah off the beat,
-string pads). It tumbles down with the dropped coin, struts for Dad's "Amateur.", stops on a held chord for Mom's "DON'T. YOU. DARE.",
-turns into a tremolo-string drumroll for the big pull, holds its breath after FWOOSH, blares a horn TA-DA, slides down a harp with the
-turkey, floats up with the pie and lands in a low SPLAT chord; a thin pad through the deadpan, then the polka comes back softly.
+"""Sound for ink_cloth (tablecloth). Score: "Hall of the Mountain King" by Kevin MacLeod
+(CC BY 4.0 - credit REQUIRED in every description, see music/CREDITS.md), Ashish's pick, cut to the picture in CUTS.
 Lines are 'spoken' by instruments (Mom english horn, kid clarinet, Dad bassoon). Foley: Kenney CC0 + soft designed sounds; no beds."""
 import numpy as np, subprocess, wave, glob, math, random
 import mido
@@ -15,51 +12,25 @@ INS = {}; PRG = dict(vib=11, ob=68, tba=58, pizz=45, str=48, trem=44, harp=46, t
 PAN = dict(vib=54, ob=60, tba=70, pizz=46, str=62, trem=58, harp=40, timp=64, hn=52, bsn=74, cl=56, eh=48, mrm=70)
 def N(i, t, m, d=.2, v=80, bend=None): INS.setdefault(i, []).append((max(0, t * F), m, d * F, int(min(118, v * .85)), bend))
 def chord(i, t, ms, d=.3, v=80, roll=0): [N(i, t + roll * k, m, d, v) for k, m in enumerate(ms)]
-# ---- the original tune: a magic-show polka in F (2/4). positions in eighths, 8 bars
-MEL = [(0, 72, 1), (1, 69, 1), (2, 65, 1), (3, 69, 1), (4, 70, 1), (5, 72, 1), (6, 74, 2), (8, 72, 1), (9, 70, 1), (10, 69, 1), (11, 67, 1), (12, 65, 2), (14, 60, 1), (15, 64, 1),
-       (16, 72, 1), (17, 69, 1), (18, 65, 1), (19, 69, 1), (20, 74, 1), (21, 72, 1), (22, 70, 1), (23, 69, 1), (24, 67, 1), (25, 69, 1), (26, 70, 1), (27, 64, 1), (28, 65, 3), (31, 60, 1)]
-BARS = [(41, [57, 60]), (46, [58, 62]), (48, [58, 64]), (41, [57, 60]), (41, [57, 60]), (46, [58, 62]), (48, [58, 64]), (41, [57, 60])]
-def polka(t0, t1, v=56, B=.17, tune=True, pad=True, lead='vib', dbl=True):
-    k = 0
-    while t0 + k * B < t1 - .05:
-        t = t0 + k * B; r, up = BARS[(k // 4) % 8]
-        if k % 2 == 0: N('tba', t, r + (7 if k % 4 == 2 else 0), B * 1.5, v + 2)
-        else: chord('pizz', t, up, B * .8, v - 14)
-        if pad and k % 8 == 0: chord('str', t, [r + 12, up[0], up[1]], 8 * B * .95, v - 30)
-        k += 1
-    if tune:
-        L = 32 * B; q = 0
-        while t0 + q * L < t1 - .2:
-            for b, m, d in MEL:
-                t = t0 + q * L + b * B
-                if t < t1 - .1: N(lead, t, m, min(d * B, t1 - t) * .95, v); dbl and N('ob', t, m - 12, min(d * B, t1 - t) * .9, v - 20)
-            q += 1
-def freeze(t, ms=(53, 60, 65), d=1.4, v=40): chord('str', t, list(ms), d, v); N('pizz', t, 41, .15, 50)
-# the coin trick: TA-DA (harp up) then the coin falls (vib tumbling down), the polka is already running
-for j, m in enumerate((65, 69, 72)): N('harp', .05 + .06 * j, m, .14, 46)
-for j, m in enumerate((72, 69, 65, 62, 60)): N('vib', V.COIN0 + .08 * j, m, .12, 44)
-polka(V.COINR, V.GRIP + .9, 52, .17, True, True)
-N('harp', V.WHIP + .02, 77 - 12, .2, 46); N('harp', V.WHIP + .1, 72, .2, 46)
-# DON'T. YOU. DARE.: dead stop, low held chord
-freeze(V.DARE - .05, (41, 48, 53), 1.6, 42)
-polka(V.DARE + 1.6, V.ROLL, 40, .2, True, False, 'vib', False)
-# the drumroll: tremolo strings + a soft timp swell
-for k, m in enumerate((53, 57, 60)): N('trem', V.ROLL, m, V.YANK - V.ROLL - .05, 34 + 6 * k)
-N('timp', V.ROLL + .1, 41, V.YANK - V.ROLL - .2, 40)
-# FWOOSH: one bright chord, then held breath
-chord('hn', V.YANK + .02, [53, 57, 60], .5, 50); chord('str', V.YANK + .3, [65, 69, 72], 1.2, 26)
-# TA-DAAA!: horn fanfare
-for j, (m, d) in enumerate(((60, .14), (65, .14), (69, .5))): N('hn', V.TADA + .05 + .15 * j, m, d, 56)
-chord('str', V.TADA + .35, [53, 60, 65, 69], .8, 40); N('tba', V.TADA + .35, 41, .5, 58)
-# BONK: timp; the turkey slides: harp glissando down the table; the pie floats up: vib rising; SPLAT: low thud chord
-N('timp', V.BONK, 43, .3, 60)
-for j in range(10): N('harp', V.SLIDE + .02 + j * .085, 77 - j * 2 - (j % 2), .2, 42)
-for j, m in enumerate((60, 64, 67, 72, 74, 72, 69, 65)): N('vib', V.HIT + .1 + j * .17, m, .2, 42)
-N('timp', V.SPLAT, 38, .6, 66); chord('pizz', V.SPLAT, [29, 36, 41], .3, 60)
-# the deadpan: thin pad, a 3-note sad oboe for "...ta-da."
-chord('str', V.SPLAT + .9, [41, 48, 53, 57], 3.0, 26)
-for j, m in enumerate((65, 64, 60)): N('ob', V.KTADA + .1 + .3 * j, m, .28, 40)
-polka(V.MOMD - .4, T + .1, 46, .19, True, True, 'vib', False); chord('pizz', T - .25, [41, 53, 57, 60], .3, 52)
+# ---- the score: "Hall of the Mountain King" by Kevin MacLeod (CC BY 4.0, see music/CREDITS.md), cut to the picture.
+# (source start, video start, video end, gain, fade in, fade out), all in real seconds
+Y, B, X = V.YANK * F, V.BONK * F, V.SPLAT * F
+CUTS = [(2.60, 0, V.DARE * F - .05, 2.3, .01, .12),                    # tiptoe theme... Mom's shout stops it dead
+        (86.84 - (Y - 12.8), 12.8, Y + .02, .95, .9, .05),   # the build-up into the YANK, then held breath
+        (7.14, Y + 1.2, B, 2.2, .02, .06),                             # tiptoe while everything still stands
+        (130.17 - (X - B), B, X + .62, .62, .01, .25),                 # the chase; its stop chord lands on SPLAT
+        (2.60, V.KTADA * F, 32.72, 2.1, .02, .1),                      # tiptoe again under the deadpan
+        (140.84, 32.72, T * F, .5, .005, .2)]                          # three last hits = the button
+def track():
+    r_ = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', 'music/hall_of_the_mountain_king.mp3', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    src = np.frombuffer(r_, np.float32).reshape(-1, 2); y = np.zeros((n + SR, 2))
+    for s0, a, b, g, fi, fo in CUTS:
+        q = src[int(s0 * SR):int(s0 * SR) + int((b - a) * SR)] * g; u = np.arange(len(q)) / SR; e = np.minimum(1, u / fi) * np.minimum(1, (u[-1] - u) / fo); i = int(a * SR); y[i:i + len(q)] += q * e[:, None]
+    return y
+# small helpers from the orchestra: the drumroll, the horn TA-DA (B, to fit the track), two impacts
+for k in range(int((V.YANK - V.ROLL) * F / .08)): N('timp', V.ROLL + k * .08 / F, 47, .1, 14 + 18 * k * .08 / ((V.YANK - V.ROLL) * F))
+for j, (m, d) in enumerate(((54, .14), (59, .14), (63, .5))): N('hn', V.TADA + .05 + .15 * j, m, d, 54)
+N('timp', V.BONK, 47, .3, 46); N('timp', V.SPLAT, 47, .5, 50)
 VO = dict(MOM=('eh', 64), KID=('cl', 70), DAD=('bsn', 50)); r = random.Random(5)
 for who, t0, d, o in V.LINES:
     q = t0; i, m = VO[who]; dead = (who == 'MOM' and abs(t0 - V.DARE) < .3) or (who == 'KID' and abs(t0 - V.KTADA) < .3)
@@ -79,7 +50,7 @@ def render_score():
     return out
 S = render_score()
 GAIN = dict(vib=1.0, ob=.8, tba=1.4, pizz=1.2, str=.8, trem=.8, harp=1.0, timp=.9, hn=.6, bsn=1.8, cl=.9, eh=1.3, mrm=1.0)
-mu = sum(flt(S[k], 4200 if k in ('vib', 'ob', 'cl', 'eh', 'harp', 'pizz') else 7000) * g for k, g in GAIN.items() if k in S)
+mu = sum(flt(S[k], 4200 if k in ('vib', 'ob', 'cl', 'eh', 'harp', 'pizz') else 7000) * g for k, g in GAIN.items() if k in S) + track()
 # ============================================================ foley (no beds)
 fx = np.zeros((n + 2 * SR, 2)); _c = {}
 def ken(name, rate=1.0, lp=6000):

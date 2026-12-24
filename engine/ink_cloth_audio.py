@@ -1,6 +1,6 @@
 """Sound for ink_cloth (tablecloth). Score: "Hall of the Mountain King" by Kevin MacLeod
 (CC BY 4.0 - credit REQUIRED in every description, see music/CREDITS.md), Ashish's pick, cut to the picture in CUTS.
-Lines are 'spoken' by instruments (Mom english horn, kid clarinet, Dad bassoon). Foley: Kenney CC0 + soft designed sounds; no beds."""
+No voices (Ashish). Foley: Kenney CC0 + soft designed sounds; no beds."""
 import numpy as np, subprocess, wave, glob, math, random
 import mido
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -15,7 +15,7 @@ def chord(i, t, ms, d=.3, v=80, roll=0): [N(i, t + roll * k, m, d, v) for k, m i
 # ---- the score: "Hall of the Mountain King" by Kevin MacLeod (CC BY 4.0, see music/CREDITS.md), cut to the picture.
 # (source start, video start, video end, gain, fade in, fade out), all in real seconds
 Y, B, X = V.YANK * F, V.BONK * F, V.SPLAT * F
-CUTS = [(2.60, 0, V.DARE * F - .05, 2.3, .01, .12),                    # tiptoe theme... Mom's shout stops it dead
+CUTS = [(2.60, 0, 13.5, 2.3, .01, .7),                                  # tiptoe theme, melts into the build-up
         (86.84 - (Y - 12.8), 12.8, Y + .02, .95, .9, .05),   # the build-up into the YANK, then held breath
         (7.14, Y + 1.2, B, 2.2, .02, .06),                             # tiptoe while everything still stands
         (130.17 - (X - B), B, X + .62, .62, .01, .25),                 # the chase; its stop chord lands on SPLAT
@@ -27,14 +27,7 @@ def track():
     for s0, a, b, g, fi, fo in CUTS:
         q = src[int(s0 * SR):int(s0 * SR) + int((b - a) * SR)] * g; u = np.arange(len(q)) / SR; e = np.minimum(1, u / fi) * np.minimum(1, (u[-1] - u) / fo); i = int(a * SR); y[i:i + len(q)] += q * e[:, None]
     return y
-# small helpers from the orchestra: the drumroll, the horn TA-DA (B, to fit the track), two impacts
-for k in range(int((V.YANK - V.ROLL) * F / .08)): N('timp', V.ROLL + k * .08 / F, 47, .1, 14 + 18 * k * .08 / ((V.YANK - V.ROLL) * F))
-for j, (m, d) in enumerate(((54, .14), (59, .14), (63, .5))): N('hn', V.TADA + .05 + .15 * j, m, d, 54)
-N('timp', V.BONK, 47, .3, 46); N('timp', V.SPLAT, 47, .5, 50)
-VO = dict(MOM=('eh', 64), KID=('cl', 70), DAD=('bsn', 50)); r = random.Random(5)
-for who, t0, d, o in V.LINES:
-    q = t0; i, m = VO[who]; dead = (who == 'MOM' and abs(t0 - V.DARE) < .3) or (who == 'KID' and abs(t0 - V.KTADA) < .3)
-    for j, (a, b) in enumerate(zip(d, o)): last = j == len(d) - 1; N(i, q, m + round(5 * b) + r.choice((-2, 0, 2)) - 4 * dead, a * .92, (40 if dead else 48) + 18 * min(1, b), (-1.2, 1.5 if b > 1 else -2.5 if last else .4)); q += a
+r = random.Random(5)   # Ashish: ONLY the track + object sounds - no voices, no extra instruments
 def render_score():
     out = {}
     for name, ns in INS.items():

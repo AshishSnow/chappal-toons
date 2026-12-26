@@ -1,0 +1,89 @@
+# "Folds in 2 seconds." (popup_tent) - 3D prompt pack
+
+2D version: `videos/popup_tent.mp4` (32.5 s: the 25.0 s take played 1.3x slower, INK 3 one-shot, comic speech bubbles; shot timings below are in story time, multiply by 1.3 for the video). DNA + style block: `prompts/CHARACTERS.md` (no new cast this episode).
+Episode props (always these words): **a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top**, **the orange pop-up play tent folded into a flat round disc**, **a yellow floor lamp**.
+Set (always these words): **a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor**.
+
+## Shot list (timings from the 2D one-shot; the 3D version may cut)
+| # | Seconds | Beat | Framing | One action | Emotion | Camera |
+|---|---|---|---|---|---|---|
+| 1 | 0-2.8 | "Folds in 2 seconds." -> BOING! | medium wide | The mom kneels at a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the rug and twists it flat with both hands, and it springs open with a jolt and knocks her onto her bottom while the boy giggles behind her | confident, then shocked mom, giggling boy | Static camera |
+| 2 | 2.8-7.9 | "Again." -> she sits on it -> BOOOING!! | medium wide | The mom gets up with a determined frown, jumps and sits on top of a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top, squashing it flat with a smug smile, then it springs open and launches her high into the air and she lands on her bottom on the rug | determined, smug, then flying panic | Slow push in, then a slight tilt up |
+| 3 | 7.9-11.1 | "STAY. DOWN!!" -> the fight cloud | medium | The mom pounces on a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top and they roll across the rug in a big white puffy dust cloud with an arm, a shoe and a piece of orange tent poking out, while the boy jumps back | chaotic slapstick | Slow tracking shot to the left following the dust cloud |
+| 4 | 11.1-15.1 | "TWO. Seconds." -> BOING!! -> the lamp -> Dad | wide | The mom proudly holds the orange pop-up play tent folded into a flat round disc over her head, it twitches in her hands, springs open and flies across the room, knocks the shade off the yellow floor lamp onto the sleeping dad's head and lands over the dad on the teal sofa | pride, then chain-reaction chaos | Slow tracking shot to the right following the flying tent |
+| 5 | 15.1-21.6 | "...Cozy." -> the kid -> FWIP! -> "Like THIS." | medium | The dad sits calmly under a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the teal sofa, then the boy runs over, lifts it off, twists it once and it folds into a perfect flat round disc; the dad, with a yellow lamp shade on his head, blinks | deadpan dad, smug boy | Static camera, then slow push in on the boy |
+| 6 | 21.6-25.0 | "...I loosened it." -> BOING! | medium | The mom with her hands on her hips says she loosened it, the boy hands her the orange pop-up play tent folded into a flat round disc, it springs open in her hands and swallows her down to the waist while the dad on the sofa with a lamp shade on his head smiles | deadpan, then last laugh | Static camera |
+
+## 1. Character sheets (Nano Banana Pro, image)
+```
+Character design sheet of one original character on a plain light grey background: a small chubby 7-year-old boy with a big round head, round brown eyes, rosy cheeks, messy black hair with one curl on top, green knit sweater, blue trousers. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+```
+Character design sheet of one original character on a plain light grey background: a short round-faced mom with warm brown skin, big brown eyes, dark brown hair in a low bun, small gold earrings, purple sweater, navy jeans, mustard-yellow shoes. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+```
+Character design sheet of one original character on a plain light grey background: a stocky round-faced dad with warm brown skin, short black hair, a thick black mustache, orange sweater, dark grey trousers, brown shoes. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+
+## 2. Keyframe stills + motion prompts
+Attach the approved character sheets to every keyframe edit ("Using the attached characters exactly as they are...").
+
+### Shot 1 - "Folds in 2 seconds." -> BOING!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom kneels at a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the rug and twists it flat with both hands, and it springs open with a jolt and knocks her onto her bottom while the boy giggles behind her, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Medium wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom kneels at a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the rug and twists it flat with both hands, and it springs open with a jolt and knocks her onto her bottom while the boy giggles behind her. Static camera. Confident, then shocked mom, giggling boy mood. Sound effects: a soft fabric twist, a springy boing, a soft thump. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 2 - "Again." -> she sits on it -> BOOOING!!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom gets up with a determined frown, jumps and sits on top of a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top, squashing it flat with a smug smile, then it springs open and launches her high into the air and she lands on her bottom on the rug, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Medium wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom gets up with a determined frown, jumps and sits on top of a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top, squashing it flat with a smug smile, then it springs open and launches her high into the air and she lands on her bottom on the rug. Slow push in, then a slight tilt up. Determined, smug, then flying panic mood. Sound effects: a fabric squash, a huge springy boing, a whoosh, a soft landing thump. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 3 - "STAY. DOWN!!" -> the fight cloud
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom pounces on a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top and they roll across the rug in a big white puffy dust cloud with an arm, a shoe and a piece of orange tent poking out, while the boy jumps back, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom pounces on a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top and they roll across the rug in a big white puffy dust cloud with an arm, a shoe and a piece of orange tent poking out, while the boy jumps back. Slow tracking shot to the left following the dust cloud. Chaotic slapstick mood. Sound effects: muffled thumps, fabric flapping, scuffles. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 4 - "TWO. Seconds." -> BOING!! -> the lamp -> Dad
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom proudly holds the orange pop-up play tent folded into a flat round disc over her head, it twitches in her hands, springs open and flies across the room, knocks the shade off the yellow floor lamp onto the sleeping dad's head and lands over the dad on the teal sofa, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom proudly holds the orange pop-up play tent folded into a flat round disc over her head, it twitches in her hands, springs open and flies across the room, knocks the shade off the yellow floor lamp onto the sleeping dad's head and lands over the dad on the teal sofa. Slow tracking shot to the right following the flying tent. Pride, then chain-reaction chaos mood. Sound effects: a springy boing, a whoosh, a soft lamp clonk, a soft fabric flump. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 5 - "...Cozy." -> the kid -> FWIP! -> "Like THIS."
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the dad sits calmly under a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the teal sofa, then the boy runs over, lifts it off, twists it once and it folds into a perfect flat round disc; the dad, with a yellow lamp shade on his head, blinks, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The dad sits calmly under a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top on the teal sofa, then the boy runs over, lifts it off, twists it once and it folds into a perfect flat round disc; the dad, with a yellow lamp shade on his head, blinks. Static camera, then slow push in on the boy. Deadpan dad, smug boy mood. Sound effects: quick footsteps, one soft fabric swish. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 6 - "...I loosened it." -> BOING!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom with her hands on her hips says she loosened it, the boy hands her the orange pop-up play tent folded into a flat round disc, it springs open in her hands and swallows her down to the waist while the dad on the sofa with a lamp shade on his head smiles, in a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom with her hands on her hips says she loosened it, the boy hands her the orange pop-up play tent folded into a flat round disc, it springs open in her hands and swallows her down to the waist while the dad on the sofa with a lamp shade on his head smiles. Static camera. Deadpan, then last laugh mood. Sound effects: a soft fabric rustle, a springy boing, a muffled oof. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```

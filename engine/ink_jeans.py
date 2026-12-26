@@ -220,8 +220,9 @@ def dad_face(t):
 
 # ============================================================ cookie, flying button, Dad's own jeans, live props
 def cookie(c, x, y, r=27, bite=0, a=0.):
-    c.save(); c.translate(x, y); c.rotate(a); ell(c, 0, 0, r + 4, r + 4); fill(c, 'ink'); ell(c, 0, 0, r, r); fill(c, mix('orange', 'yellow', .45)); [ell(c, r * u, r * v, 4.5, 4.5) or fill(c, mix('brick', 'ink', .5)) for u, v in ((-.4, -.3), (.3, -.45), (.1, .25), (-.35, .45), (.55, .2))]
-    if bite: ell(c, r * .95, -r * .7, r * .36, r * .36); fill(c, 'ink'); ell(c, r * 1.05, -r * .78, r * .36, r * .36); fill(c, mix('teal', 'paper', .6))
+    c.save(); c.translate(x, y); c.rotate(a)
+    if bite: c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.new_path(); c.rectangle(-60, -60, 120, 120); c.new_sub_path(); c.arc(r * .8, -r * .65, r * .52, 0, 7); c.clip(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    ell(c, 0, 0, r + 4, r + 4); fill(c, 'ink'); ell(c, 0, 0, r, r); fill(c, mix('orange', 'yellow', .45)); [ell(c, r * u, r * v, 4.5, 4.5) or fill(c, mix('brick', 'ink', .5)) for u, v in ((-.4, -.3), (.3, -.45), (.1, .25), (-.35, .45), (.55, .2))]
     c.restore()
 def cookie_at(t):
     kh = lambda q: (lambda h: (h[1][0] + 14, h[1][1] - 14))(hands_world(KID, kid_p(q)[0], kid_x(q), kid_y(q)))

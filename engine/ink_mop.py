@@ -43,6 +43,8 @@ def arc(t, t0, t1, a, b, hgt):
 def blend(a, b, w): return (lerp(a[0], b[0], w), lerp(a[1], b[1], w))
 WHITE = mix('paper', (1, 1, 1), .55); MUD = mix('brick', 'ink', .5); WOOD = mix('orange', 'brick', .45); WATER = mix(mix('teal', 'paper', .45), 'navy', .12)
 CUSHC = ['orange', 'teal', 'yellow']
+LIVE = False                                                                          # v4: pans + cups are physics bodies instead of paint
+EXTRA = []                                                                            # v4: [(draw(c, t), x0, y0, x1, y1)] behind the cast
 
 # ============================================================ props
 def cushion(c, x, y, rot=0., k=0):
@@ -96,7 +98,7 @@ def counter(c):
     box(c, x0 - 20, top - 26, x1 - x0 + 40, 30, WHITE, 7)
     box(c, -380, top - 20, 300, 14, mix('navy', 'paper', .55), 5)                                                    # the sink
     ln(c, [(-230, top - 20), (-230, top - 120), (-180, top - 130), (-160, top - 100)], 16); ln(c, [(-230, top - 20), (-230, top - 120), (-180, top - 130), (-160, top - 100)], 8, mix('paper', 'navy', .2))
-    for k, cl in enumerate(('yellow', 'teal', 'brick', 'orange')): inked(c, [(40 + 40 * k, top - 26), (36 + 40 * k, top - 110 - 20 * (k % 2)), (64 + 40 * k, top - 110 - 20 * (k % 2)), (60 + 40 * k, top - 26)], mix(cl, 'paper', .2), 5, hard=True)   # a dish rack
+    for k, cl in enumerate(() if LIVE else ('yellow', 'teal', 'brick', 'orange')): inked(c, [(40 + 40 * k, top - 26), (36 + 40 * k, top - 110 - 20 * (k % 2)), (64 + 40 * k, top - 110 - 20 * (k % 2)), (60 + 40 * k, top - 26)], mix(cl, 'paper', .2), 5, hard=True)   # a dish rack
     box(c, 260, top - 100, 120, 74, mix('brick', 'paper', .25), 6); ell(c, 320, top - 104, 54, 12); fill(c, mix('paper', 'brick', .2), keep=True); stroke(c, 5)   # bread box
 def window(c):
     x, y, ww, wh = WIN; box(c, x - 30, y - 30, ww + 60, wh + 60, WHITE, 8)
@@ -155,7 +157,7 @@ def paint_world():
     box(c, -920, -880, 300, 20, WOOD, 6)
     for k, cl in enumerate(('orange', 'yellow', 'brick', 'teal')): box(c, -900 + 70 * k, -980 + 10 * (k % 2), 54, 100 - 10 * (k % 2), mix(cl, 'paper', .35), 5); rect(c, -896 + 70 * k, -990 + 10 * (k % 2), 46, 14, mix(cl, 'ink', .2))
     window(c); counter(c)
-    for k in range(4): x_ = 100 + 70 * k; ln(c, [(x_, -1300), (x_, -1220 + 20 * (k % 2))], 4); ell(c, x_, -1180 + 20 * (k % 2), 30, 34); fill(c, ('orange', 'teal', 'yellow', 'brick')[k], keep=True); stroke(c, 6)   # hanging pans
+    for k in range(0 if LIVE else 4): x_ = 100 + 70 * k; ln(c, [(x_, -1300), (x_, -1220 + 20 * (k % 2))], 4); ell(c, x_, -1180 + 20 * (k % 2), 30, 34); fill(c, ('orange', 'teal', 'yellow', 'brick')[k], keep=True); stroke(c, 6)   # hanging pans
     ln(c, [(70, -1300), (350, -1300)], 10)
     fridge_back(c); cat_on_fridge(c)
     # ---- right: calendar, plant, kitchen phone
@@ -495,6 +497,7 @@ def render_t(t, tc=None):
     lay(lambda c: back_door(c, t), DOOR[0] - 60, DOOR[1] - 120, DOOR[0] + DOOR[2] + 60, SEAM + 40, **prop)
     if door_open(t) > .05: glow(out, cam, 1010, -400, 300, 'yellow', .14 * min(1, door_open(t)))
     lay(lambda c: fridge_door(c, t), FR0 - 40, FRT - 20, FR1 + 120, SEAM + 40, **prop)
+    for fn_, xa_, ya_, xb_, yb_ in EXTRA: lay(lambda c, fn_=fn_: fn_(c, t), xa_, ya_, xb_, yb_, **prop)
     # ---- the bucket (on the floor), cushions on the bench / floor, the mop when it lies on the floor
     b = bucket_at(t)
     if b and not (b[3] is False and CRASH < t < HAT):

@@ -11,10 +11,10 @@ import sys, subprocess, os
 from ink3 import *
 from ink_stayup import bubble, sfx_word, tag
 from ink_forgot import box, rect, ln, vgrad, star5_
-FPS = 30; T = 25.0; SLOWF = 1.3; N = int(T * SLOWF * FPS); SEAM = -80; TOP = -1700; X0, X1 = -1500, 1500; SC = 1.25
+FPS = 30; T = 24.1; SLOWF = 1.12; N = int(T * SLOWF * FPS); SEAM = -80; TOP = -1700; X0, X1 = -1500, 1500; SC = 1.25
 WIN = (-880, -1180, 540, 600); LAMPX = 205; SOFA = 560; DADX = 575; DADY = -80; TENT0 = -120
 F1, B1, UP1, SIT, B2, LAND2, W3, DONE, SLIP, B3, LAMP, COVER, COZY, RUN, GRAB, FLICK, LIKE, LOOS, HAND, B4 = \
-    1.6, 2.8, 4.0, 5.0, 6.5, 7.3, 8.6, 11.1, 13.3, 13.8, 14.35, 15.1, 16.0, 17.4, 18.8, 19.3, 19.8, 21.6, 23.2, 23.9
+    .7, 1.9, 3.1, 4.1, 5.6, 6.4, 7.7, 10.2, 12.4, 12.9, 13.45, 14.2, 15.1, 16.5, 17.9, 18.4, 18.9, 20.7, 22.3, 23.0
 SHADE = COVER - .3                                                                    # the lamp shade lands on Dad's head
 BUBBLES = [('MOM', -.3, 1.5, 'Folds in 2 seconds.', 0), ('MOM', UP1 + .3, UP1 + 1.85, 'Again.', 0), ('MOM', W3 + .45, W3 + 2.0, 'STAY. DOWN!!', 1),
            ('MOM', DONE + .3, DONE + 1.9, 'TWO. Seconds.', 0), ('DAD', COZY, COZY + 1.6, '...Cozy.', 0), ('KID', LIKE, LIKE + 1.6, 'Like THIS.', 0),
@@ -167,10 +167,10 @@ def world():
     return np.load(f, mmap_mode='r')
 
 # ============================================================ where everybody is
-def kid_x(t): return glide(t, [(0, -700), (W3 + .4, -700), (W3 + .65, -830), (10.9, -830), (11.4, -700), (RUN, -700), (RUN + 1.3, 335), (HAND - .45, 335), (HAND - .05, 270), (T, 270)])
+def kid_x(t): return glide(t, [(0, -700), (W3 + .4, -700), (W3 + .65, -830), (W3 + 2.3, -830), (W3 + 2.8, -700), (RUN, -700), (RUN + 1.3, 335), (HAND - .45, 335), (HAND - .05, 270), (T, 270)])
 def mom_walk(t): return glide(t, [(0, 0), (SLIP, 0), (B3, 120), (RUN + .5, 120), (RUN + 2.1, 300), (HAND - .6, 300), (HAND - .2, 330), (T, 330)])
 WK, WM = Walker(kid_x, T, 118), Walker(mom_walk, T, MOM['cyc'])
-def cloud_x(t): return glide(t, [(W3 + .1, -260), (9.5, -450), (10.2, -300), (10.8, -90), (DONE, -200)])
+def cloud_x(t): return glide(t, [(W3 + .1, -260), (W3 + .9, -450), (W3 + 1.6, -300), (W3 + 2.2, -90), (DONE, -200)])
 def mom_hidden(t): return W3 + .15 < t < DONE - .02
 def mom_xy(t):
     """feet position"""
@@ -216,7 +216,7 @@ MK = Track({**BASE, **R_, 'crouch': .3, 'lean': .3, 'open': .9, 'ms': .7, 'mw': 
 KK = Track({**BASE, **R_, 'py': .2, 'open': 1, 'ms': .8, 'mw': .4, 'brow': .2, 'bh': .3, 'lx': -60, 'ly': 70, 'rx': 70, 'ry': 60, 'lg': .55, 'rg': .7}, [
     (B1 + .15, dict(open=.6, ms=1, mw=.45, mo=.35, lean=.08, lx=-40, ly=20, rx=40, ry=20), .25), (B1 + 1.3, dict(mo=0, open=1, ms=.7, lean=0, lx=-60, ly=70, rx=70, ry=60), .3),
     (B2 + .1, dict(open=1.35, brow=.9, bh=1, py=-.6, ms=-.2), .15), (LAND2 + .2, dict(open=.6, ms=1, mw=.45, mo=.35, lean=.08, lx=-40, ly=20, rx=40, ry=20, py=.1), .25),
-    (W3 + .4, dict(mo=.2, open=1.35, brow=.9, bh=1, lx=-60, ly=-110, rx=60, ry=-110, lean=-.06), .15), (10.9, dict(mo=0, open=1.1, lx=-60, ly=70, rx=70, ry=60, lean=0, ms=.4), .3),
+    (W3 + .4, dict(mo=.2, open=1.35, brow=.9, bh=1, lx=-60, ly=-110, rx=60, ry=-110, lean=-.06), .15), (W3 + 2.3, dict(mo=0, open=1.1, lx=-60, ly=70, rx=70, ry=60, lean=0, ms=.4), .3),
     (DONE + .2, dict(lx=20, ly=-20, rx=50, ry=-20, ms=1, open=.75, brow=.4), .2), (DONE + 1.6, dict(lx=-60, ly=70, rx=70, ry=60, ms=.6), .3),
     (B3 + .05, dict(open=1.4, brow=1, bh=1, py=-.4, ms=-.4, mo=.2), .15), (B3 + 1.4, dict(mo=0, open=1.1, py=0, brow=.6), .3),
     (RUN - .3, dict(open=.8, brow=-.5, bh=0, ms=.5, mw=.38), .2), (RUN, dict(lean=.12), .2), (RUN + 1.3, dict(lean=0), .25),
@@ -340,12 +340,12 @@ def draw_cloud(c, t):
         c.restore()
 
 # ============================================================ camera
-CAMX = [(0, -390), (B1, -380), (SIT, -300), (B2, -300), (LAND2, -330), (W3, -330), (9.5, -400), (10.4, -300), (DONE, -260), (SLIP, -230), (B3, -160), (LAMP, 120), (COVER, 260), (COVER + 1.0, 280),
-        (COZY + 1.1, 290), (RUN, 60), (RUN + 1.3, 330), (FLICK, 360), (LIKE + 1.6, 330), (LOOS, 260), (HAND, 230), (B4 + .3, 200), (T, 200)]
+CAMX = [(0, -390), (B1, -380), (SIT, -300), (B2, -300), (LAND2, -330), (W3, -330), (W3 + .9, -400), (W3 + 1.8, -300), (DONE, -260), (SLIP, -230), (B3, -170), (LAMP, 70), (COVER, 200), (COVER + 1.0, 225),
+        (COZY + 1.1, 240), (RUN, 60), (RUN + 1.3, 330), (FLICK, 360), (LIKE + 1.6, 330), (LOOS, 260), (HAND, 230), (B4 + .3, 200), (T, 200)]
 CAMZ = [(0, 1.12), (B1, 1.12), (SIT, 1.08), (B2, .98), (LAND2, 1.0), (W3, 1.06), (DONE, 1.12), (SLIP, 1.1), (B3, 1.02), (LAMP, .93), (COVER, .92), (COVER + 1.0, .96), (COZY + 1.1, .98),
         (RUN, .92), (RUN + 1.3, 1.0), (FLICK, 1.08), (LIKE + 1.6, 1.06), (LOOS, 1.02), (HAND, 1.02), (B4 + .3, .98), (T, 1.02)]
 HITS = ((B1, .06), (B2, .12), (LAMP, .1), (COVER, .12), (B4, .1))
-ZOOM = .84
+ZOOM = .96
 def camera(t):
     z = spline(t, CAMZ) * ZOOM; q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .014 * q; y = -540 / z
     cx = clamp(spline(t, CAMX) + 5 * math.sin(t * .7), X0 + 545 / z, X1 - 545 / z)
@@ -443,7 +443,7 @@ def render(f, subs=True):
     t = f / FPS / SLOWF; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS / SLOWF)) for i in range(n)) / n
     if VIG is None: X, Y = np.meshgrid(np.linspace(-1, 1, W), np.linspace(-1, 1, H)); VIG = (1 - .15 * np.clip(np.hypot(X * .85, Y * .95) - .5, 0, 1) ** 1.3)[..., None].astype(np.float32); GR = np.random.default_rng(5).normal(0, 2.4, (H + 60, W + 60, 1)).astype(np.float32)
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 170, 0, 85).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .35
-    x = A / 255; x = np.clip(x, 0, 1) ** .8; x = x * .9 + .08; mu_ = x.mean(2, keepdims=True); x = mu_ + (x - mu_) * 1.18; x = x * (1 + .06 * (x - .4))
+    x = A / 255; x = np.clip(x, 0, 1) ** .86; x = x * .95 + .035; mu_ = x.mean(2, keepdims=True); x = mu_ + (x - mu_) * 1.3; x = x * (1 + .06 * (x - .4))
     x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
     if subs: comic_words(c, t)

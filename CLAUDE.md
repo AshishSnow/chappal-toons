@@ -25,6 +25,21 @@ You are making one new original animated comedy Short per run for the Chappal To
 ## Current rig (22 Dec 2026)
 The latest Shorts use the INK 3 rig (`engine/ink3.py`: jointed characters, lit painted sets, sampled-orchestra score via fluidsynth + FluidR3_GM). Model new videos on `engine/ink_stayup.py` + `ink_stayup_audio.py` + `ink_stayup_thumb.py` (or `ink_hide3.py`). `apt-get install -y fluidsynth fluid-soundfont-gm` if missing. Set rules below (one take, new set, carriers, sound) still apply.
 
+## RESEARCH-BASED UPGRADES (mandatory from 26 Dec 2026, Ashish: "do research on sound, script, video length, animation and improve colors") - model: `engine/ink_tent.py` v2
+This section wins over the older pace / camera / grade numbers in "LIGHT, CALM + QUIET".
+Channel data (184 YouTube Shorts + 179 Reels, 9 Nov - 26 Dec, good slots only):
+- YouTube views follow AVERAGE VIEW DURATION, not topic: avg watch 6-9 s -> median 1,079 views, 9-12 s -> 1,319, 12-15 s -> 1,534, 15-21 s -> 2,729-3,669. Most of our Shorts are watched only 8-10 s of 24-34 s (~30-35%), far below the ~65-70% that outside guides name as the bar for more reach.
+- The 1.3x slower cut (33 s, from 22 Dec) did NOT raise YouTube watch time (median 7 s, small sample). Instagram average watch rose 12.8 s (Nov) -> 17.4 s (Dec 22+), but the skip rate stayed flat at ~28-30% in every era -> the first 2 s still lose a third of viewers.
+- Outside guides (Opus, vidIQ, Socialync, Shortimize; unsourced, use as direction only): comedy Shorts do best at ~18-28 s; most drop-off happens in the first 2-3 s; a new beat every 2-4 s; rewatches help; burned-in text helps.
+Rules:
+- **Length**: 24-25 s story x `SLOWF = 1.12` -> 26-28 s video (no more 1.3x). Cut dead air, not beats.
+- **Hook**: the first gag lands by ~2 s of VIDEO (first BOING / fall / reveal), with the speech bubble already on frame 1. No set-up longer than 1 s before something moves big.
+- **Beats**: a visible new event every 2-4 s; rest on a gag 1.2-1.5 s, not longer.
+- **Camera**: `ZOOM = .96` (characters ~25-30% of frame height) - check nobody is cut at the frame edge during wide moves.
+- **Colour**: keep light walls, but no milky lift: grade `x ** .86`, `x * .95 + .035`, saturation x1.3 (Ashish: vibrant, not dull/faded).
+- **Sound**: same track + object sounds rules; mix foley x.6, music x.38 so every gag has its own clear hit; -18 LUFS.
+- **Check after 48 h**: compare avg view duration (YouTube) and skip rate (Instagram) of every v2 Short against this baseline and note it in TOPICS.md.
+
 ## SOUND: TRACK + OBJECT SOUNDS ONLY (mandatory from 25 Dec 2026, Ashish's notes on tablecloth) - model: `engine/ink_cloth_audio.py`
 This section wins over every other sound / music / voice rule in this file and in the daily task prompt.
 - **Music**: a real track from `engine/music/` (now: `hall_of_the_mountain_king.mp3`), cut to the story with a `CUTS` list: quiet part for the set-up, build-up into the big moment, fast part for the chain reaction with a stop chord ON the final hit, quiet part under the deadpan, short last hits at the end. If the folder has more than one track, use the one used longest ago. Never add tracks Ashish did not supply. No composed fluidsynth score, no extra instruments on top.

@@ -1,6 +1,6 @@
 # "Folds in 2 seconds." (popup_tent) - 3D prompt pack
 
-2D version: `videos/popup_tent.mp4` (32.5 s: the 25.0 s take played 1.3x slower, INK 3 one-shot, comic speech bubbles; shot timings below are in story time, multiply by 1.3 for the video). DNA + style block: `prompts/CHARACTERS.md` (no new cast this episode).
+2D version: `videos/popup_tent.mp4` (27 s: the 24.1 s take played 1.12x slower; the 2D beats run ~0.9 s earlier than the table from shot 1 on, INK 3 one-shot, comic speech bubbles; shot timings below are in story time, multiply by 1.3 for the video). DNA + style block: `prompts/CHARACTERS.md` (no new cast this episode).
 Episode props (always these words): **a big orange pop-up play tent with yellow seams, a dark round door and a small yellow flag on top**, **the orange pop-up play tent folded into a flat round disc**, **a yellow floor lamp**.
 Set (always these words): **a bright family den on a snowy winter afternoon: pale butter walls with thin teal stripes, a string of paper snowflakes, a white wainscot with a teal rail, a staircase with a white banister and a garland on the newel post on the left, a big window with a bird feeder and snowy pine trees, a round rose rug with a teal border, a yellow floor lamp, a long teal sofa with a yellow cushion and family pictures above it, a big plant and a yellow toy chest on the right, a pale honey wooden floor**.
 

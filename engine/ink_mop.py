@@ -255,8 +255,8 @@ KK = Track({**BASE, **R_, 'frx': 40, 'fry': -50, 'lx': -120, 'ly': -60, 'rx': 12
     (DUCK, dict(crouch=.62, lean=.3, lx=-150, ly=60, rx=150, ry=40), .1), (DUCK + .3, dict(crouch=.35, lean=.05, lx=-170, ly=-30, rx=170, ry=-40), .15),
     (STOP, dict(crouch=.15, lean=-.08, mo=0, ms=.8), .2), (11.05, dict(**F_, crouch=0, lean=0, lx=-60, ly=70, rx=60, ry=70, lg=.55, rg=.55, open=1), .25),
     (OPEN, dict(rx=130, ry=-70, rg=.5), .15), (OPEN + .3, dict(rx=80, ry=10), .2), (JUICE - .1, dict(rx=120, ry=-110, rg=.2), .15), (JUICE + .15, dict(rx=60, ry=-40, rg=.7), .2),
-    (SHUT + .15, dict(**L_, rx=24, ry=-150, open=.55, ms=.5, mw=.36, brow=.2, bh=.2, py=.3), .25), (NOFP, dict(rx=70, ry=-40, open=.6, py=.2), .25),
-    (13.95, dict(rx=24, ry=-150), .25), (14.3, dict(rx=70, ry=-40), .25), (16.4, dict(py=0, open=1), .3),
+    (SHUT + .15, dict(**L_, rx=6, ry=6, open=.55, ms=.5, mw=.36, brow=.2, bh=.2, py=.3), .25), (NOFP, dict(rx=70, ry=-40, open=.6, py=.2), .25),
+    (13.95, dict(rx=6, ry=6), .25), (14.3, dict(rx=70, ry=-40), .25), (16.4, dict(py=0, open=1), .3),
     (TAKE - .05, dict(open=1.35, brow=.9, bh=1, ms=-.2, mo=.25), .15), (TAKE + .7, dict(rx=60, ry=70, rg=.55, mo=0, open=1.1, brow=.5), .3),
     (POINT, dict(rx=-150, ry=50, rg=.1, open=.55, brow=-.5, bh=0, ms=-.2, mw=.3, py=.6), .25)])
 MK = Track({**BASE, **L_, 'open': .85, 'brow': -.5, 'bh': 0, 'ms': -.15, 'mw': .34, 'lean': -.05}, [
@@ -272,7 +272,7 @@ MK = Track({**BASE, **L_, 'open': .85, 'brow': -.5, 'bh': 0, 'ms': -.15, 'mw': .
     (POINT, dict(lx=-60, ly=90, rx=190, ry=70, rg=.1, open=.45, brow=-.7, ms=-.35, py=.6), .25)])
 DK = Track({**BASE, **R_, 'open': 1, 'ms': .9, 'mw': .46, 'brow': .35, 'bh': .4, 'lean': .04}, [
     (ARR, dict(lean=0), .3), (TAKE - .1, dict(rx=150, ry=-30, rg=.3), .12), (TAKE + .15, dict(rx=70, ry=-40, rg=.7), .2),
-    (19.95, dict(rx=26, ry=-185, open=.4, ms=.6), .2), (20.7, dict(rx=70, ry=-40, open=1), .25),
+    (19.95, dict(rx=82, ry=-18, open=.55, ms=.6), .2), (20.7, dict(rx=70, ry=-40, open=1), .25),
     (20.95, dict(**L_, ms=.4), .3), (MOPTAKE - .25, dict(lx=-150, ly=-50, lg=.3), .2),
     (21.75, dict(py=.7, px=-1, open=.9, ms=-.2, brow=-.4, bh=0), .3), (MESS - .05, dict(rx=-200, ry=50, rg=.1, brow=-.7, ms=-.4, mw=.36), .2),
     (23.65, dict(py=1, px=0, open=1.35, brow=.8, bh=1, ms=-.3, rx=60, ry=60, rg=.55), .25)])

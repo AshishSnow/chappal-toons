@@ -451,9 +451,11 @@ CAMZ = [(0, 1.08), (STEP, 1.1), (WIPE + .3, 1.06), (ONE + 1.0, 1.08), (TOSS0 + .
         (BACK2 + .3, 1.0), (RUN, 1.02), (SURF, .96), (LUNGE, .94), (CRASH, .94), (STOP + .2, .94), (NOFP, 1.06), (NOFP + 1.4, 1.06), (MOPD - .2, 1.08), (MOPD + 1.5, 1.0),
         (DIN - .05, 1.0), (DIN + .35, 1.0), (LUNCH, .98), (LUNCH + 1.4, .96), (ARR, .96), (TAKE + 1.0, 1.02), (MOPTAKE, .98), (MESS, .94), (T, .96)]
 HITS = ((STEP, .04), (CRASH, .12), (SIT, .08), (HAT, .08), (DIN + .45, .05), (DIN + 1.25, .05))
+PUNCH = ((STEP, .05), (CRASH, .11), (DIN + .45, .04), (DIN + 1.25, .04), (POINT, .06))       # v3: quick camera punch-in on every hit
+IMPACT = (CRASH,)                                                                     # v3: 2-frame two-tone impact frame
 ZOOM = .96
 def camera(t):
-    z = spline(t, CAMZ) * ZOOM; q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .014 * q; y = -540 / z
+    z = spline(t, CAMZ) * ZOOM; q = sum(a * math.exp(-(t - t0) * 7) for t0, a in HITS if t >= t0); z *= 1 + .014 * q + sum(a * spring(t - t0, .08, .5) * math.exp(-(t - t0) * 3.2) for t0, a in PUNCH if t >= t0); y = -540 / z
     cx = clamp(spline(t, CAMX) + 5 * math.sin(t * .7), X0 + 545 / z, X1 - 545 / z)
     return Cam(cx, y, z, 3 * q * math.sin(t * 53), 3 * q * math.sin(t * 44 + 1))
 
@@ -479,10 +481,10 @@ def fx(c, t):
 
 # ============================================================ frame
 BG = None
-def render_t(t):
+def render_t(t, tc=None):
     global BG
     if BG is None: BG = world()
-    cam = camera(t); z = cam.z; x0, y0 = cam.cx - (W / 2 + cam.sx) / z, cam.cy - (H / 2 + cam.sy) / z; k = SC / z; M_ = np.float32([[k, 0, (x0 - X0) * SC], [0, k, (y0 - TOP + 60) * SC]]); out = cv2.warpAffine(BG, M_, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); vis = lambda a, b: b > cam.cx - 620 / z and a < cam.cx + 620 / z
+    cam = camera(t); t = t if tc is None else tc; z = cam.z; x0, y0 = cam.cx - (W / 2 + cam.sx) / z, cam.cy - (H / 2 + cam.sy) / z; k = SC / z; M_ = np.float32([[k, 0, (x0 - X0) * SC], [0, k, (y0 - TOP + 60) * SC]]); out = cv2.warpAffine(BG, M_, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); vis = lambda a, b: b > cam.cx - 620 / z and a < cam.cx + 620 / z
     def lay(fn, a, b, c_, d, **kw):
         if vis(a, c_): L = Layer(cam, a, b, c_, d); fn(L.c); L.paint(out, **kw)
     prop = dict(rim=.24, shade=.2, lit=1.0)
@@ -550,12 +552,20 @@ def blur_amt(t):
     return 1
 def render(f, subs=True):
     global VIG, GR
-    t = f / FPS / SLOWF; n = blur_amt(t); A = render_t(t) if n == 1 else sum(render_t(max(0, t + (i / (n - 1) - .5) * .5 / FPS / SLOWF)) for i in range(n)) / n
+    t = f / FPS / SLOWF; tc = (f // 2) * 2 / FPS / SLOWF; n = blur_amt(t)
+    A = render_t(t, tc) if n == 1 else sum(render_t(t, max(0, tc + (i / (n - 1) - .5) * 1.0 / FPS / SLOWF)) for i in range(n)) / n
     if VIG is None: X, Y = np.meshgrid(np.linspace(-1, 1, W), np.linspace(-1, 1, H)); VIG = (1 - .15 * np.clip(np.hypot(X * .85, Y * .95) - .5, 0, 1) ** 1.3)[..., None].astype(np.float32); GR = np.random.default_rng(5).normal(0, 2.4, (H + 60, W + 60, 1)).astype(np.float32)
     b = cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(np.clip(b - 170, 0, 85).astype(np.float32), (0, 0), 9); A = A + cv2.resize(b, (W, H)) * .35
     x = A / 255; x = np.clip(x, 0, 1) ** .86; x = x * .95 + .035; mu_ = x.mean(2, keepdims=True); x = mu_ + (x - mu_) * 1.3; x = x * (1 + .06 * (x - .4))
     x[..., 0] *= .98; x[..., 2] = x[..., 2] * 1.02 + .004; r = random.Random(f // 2); q, p = r.randrange(60), r.randrange(60); A = np.clip(x * 255 * VIG + GR[q:q + H, p:p + W], 0, 255).astype(np.uint8)
+    for t0 in IMPACT:                                                                  # v3 impact frame: ink + paper silhouettes, yellow burst
+        if 0 <= f - int(round(t0 * FPS * SLOWF)) < 2:
+            g = cv2.GaussianBlur(A.mean(2), (0, 0), 1.5); k = g < np.percentile(g, 13); A = np.where(k[..., None], np.array(C['ink'][::-1]) * 255, np.array(mix('yellow', 'paper', .35)[::-1]) * 255).astype(np.uint8)
     out = np.dstack([A, np.full((H, W, 1), 255, np.uint8)]).copy(); s = cairo.ImageSurface.create_for_data(out, cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
+    for t0 in IMPACT:
+        if 0 <= f - int(round(t0 * FPS * SLOWF)) < 2:
+            cam = camera(t); px, py = cam.px(BUCK, -200); c.set_source_rgb(*C['ink'])
+            for k_ in range(28): a = k_ / 28 * 2 * math.pi + .1 * (k_ % 3); c.move_to(px + 430 * math.cos(a), py + 430 * math.sin(a)); c.line_to(px + 1400 * math.cos(a + .018), py + 1400 * math.sin(a + .018)); c.line_to(px + 1400 * math.cos(a - .018), py + 1400 * math.sin(a - .018)); c.close_path(); c.fill()
     if subs: comic_words(c, t)
     s.flush(); return out
 if __name__ == '__main__':

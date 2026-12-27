@@ -1,0 +1,100 @@
+# "MY cookie." (the LAST cookie) - HOLIDAY CHAOS #1 - 3D prompt pack
+
+2D version: `videos/cookie.mp4` (28.0 s: the 25.0 s take played 1.12x slower, INK 4 one-shot, comic speech bubbles, English cast voices; shot timings below are in story time, multiply by 1.12 for the video). DNA + style block: `prompts/CHARACTERS.md` (cast: KID, MOM, DAD; no new cast this episode).
+Episode props (always these words): **a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point**, **a white plate**, **a wooden chair with a teal backrest**, **a yellow mug**, **a teal teapot**.
+Set (always these words): **a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor**.
+
+## Shot list (timings from the 2D one-shot; the 3D version may cut)
+| # | Seconds | Beat | Framing | One action | Emotion | Camera |
+|---|---|---|---|---|---|---|
+| 1 | 0-1.9 | "MY cookie." -> FWIP! -> CLACK! | medium | The boy and the dad glare at each other across a small wooden table, both gripping the same a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on a white plate, then both yank and the cookie shoots out of their hands, spins through the air and lands on top of a tall teal china hutch | stubborn glaring boy and dad, then shock | Static camera, tilt up with the cookie |
+| 2 | 1.9-5.3 | "I'm TALLER." -> the stretch -> the jump | medium | The dad strolls to the tall teal china hutch, stretches up on tiptoes and then jumps, his fingertips just short of a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on top, while the boy giggles behind him | smug then frustrated dad, giggling boy | Slow push in |
+| 3 | 5.3-10.9 | the chair -> "Teamwork?" -> "...Deal." | medium wide | The boy pushes a wooden chair with a teal backrest to the hutch, climbs on it and stretches even shorter of the cookie, then turns to the dad with a big hopeful grin and the dad shrugs and agrees | determined boy, smirking dad | Slow pan right |
+| 4 | 10.9-14.7 | onto the shoulders -> "GOT IT!" -> the wobble | medium | The boy hops onto the dad's shoulders, grabs a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point from the top of the hutch, then holds it high out of the dad's reach while the dad wobbles and grabs upward; the boy's flailing hand knocks a yellow mug and a teal teapot off the hutch | triumphant boy, outraged wobbling dad | Handheld follow, slight upward angle |
+| 5 | 14.7-17.8 | the plate -> WHUMP! -> CLONK!! | wide | The dad steps on a white plate lying on the floor, his feet shoot out and he falls flat on his back, the boy flies off his shoulders and lands sitting, and a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point drops straight onto the dad's face with a hard clonk; he lies dazed with little stars circling his head | stunned dad, dazed boy | Static wide camera with a strong shake on the hit |
+| 6 | 17.8-20.0 | both dive -> both bite -> CLINK! | medium close-up | The dad and the boy dive at the same moment for a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on the floor and both bite into it from opposite sides at once; it is rock hard and their teeth ring | greedy then frozen wide-eyed boy and dad | Fast push in |
+| 7 | 20.0-25.0 | "That's an ORNAMENT." -> "MY ornament." | medium wide | The mom plucks a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point away by its ribbon, holds it up, walks to the Christmas tree and hangs it back among identical gingerbread stars, then leaves; the boy and the dad run over and both grab the same ornament on the tree, glaring at each other again | deadpan mom, stubborn boy and dad | Slow pan left, end close on the two hands on the ornament |
+
+## 1. Character sheets (Nano Banana Pro, image)
+```
+Character design sheet of one original character on a plain light grey background: a small chubby 7-year-old boy with a big round head, round brown eyes, rosy cheeks, messy black hair with one curl on top, green knit sweater, blue trousers. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+```
+Character design sheet of one original character on a plain light grey background: a short round-faced mom with warm brown skin, big brown eyes, dark brown hair in a low bun, small gold earrings, purple sweater, navy jeans, mustard-yellow shoes. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+```
+Character design sheet of one original character on a plain light grey background: a stocky round-faced dad with warm brown skin, short black hair, a thick black mustache, orange sweater, dark grey trousers, brown shoes. Show full body front view, 3/4 view, side view and back view in a row, plus six facial expressions (happy, sad, angry, surprised, scared, smug). premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+
+## 2. Keyframe stills + motion prompts
+Attach the approved character sheets to every keyframe edit ("Using the attached characters exactly as they are...").
+
+### Shot 1 - "MY cookie." -> FWIP! -> CLACK!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the boy and the dad glare at each other across a small wooden table, both gripping the same a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on a white plate, then both yank and the cookie shoots out of their hands, spins through the air and lands on top of a tall teal china hutch, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The boy and the dad glare at each other across a small wooden table, both gripping the same a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on a white plate, then both yank and the cookie shoots out of their hands, spins through the air and lands on top of a tall teal china hutch. Static camera, tilt up with the cookie. Stubborn glaring boy and dad, then shock mood. Sound effects: a cloth tug, a whoosh, a hard wooden clack. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 2 - "I'm TALLER." -> the stretch -> the jump
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the dad strolls to the tall teal china hutch, stretches up on tiptoes and then jumps, his fingertips just short of a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on top, while the boy giggles behind him, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The dad strolls to the tall teal china hutch, stretches up on tiptoes and then jumps, his fingertips just short of a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on top, while the boy giggles behind him. Slow push in. Smug then frustrated dad, giggling boy mood. Sound effects: soft footsteps, a jump whoosh, a heavy landing thump. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 3 - the chair -> "Teamwork?" -> "...Deal."
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the boy pushes a wooden chair with a teal backrest to the hutch, climbs on it and stretches even shorter of the cookie, then turns to the dad with a big hopeful grin and the dad shrugs and agrees, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The boy pushes a wooden chair with a teal backrest to the hutch, climbs on it and stretches even shorter of the cookie, then turns to the dad with a big hopeful grin and the dad shrugs and agrees. Slow pan right. Determined boy, smirking dad mood. Sound effects: a chair creak, a small hop, cloth rustle. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 4 - onto the shoulders -> "GOT IT!" -> the wobble
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the boy hops onto the dad's shoulders, grabs a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point from the top of the hutch, then holds it high out of the dad's reach while the dad wobbles and grabs upward; the boy's flailing hand knocks a yellow mug and a teal teapot off the hutch, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The boy hops onto the dad's shoulders, grabs a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point from the top of the hutch, then holds it high out of the dad's reach while the dad wobbles and grabs upward; the boy's flailing hand knocks a yellow mug and a teal teapot off the hutch. Handheld follow, slight upward angle. Triumphant boy, outraged wobbling dad mood. Sound effects: a shoulder thump, cloth, a wobble creak, ceramic tumbling. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 5 - the plate -> WHUMP! -> CLONK!!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the dad steps on a white plate lying on the floor, his feet shoot out and he falls flat on his back, the boy flies off his shoulders and lands sitting, and a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point drops straight onto the dad's face with a hard clonk; he lies dazed with little stars circling his head, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The dad steps on a white plate lying on the floor, his feet shoot out and he falls flat on his back, the boy flies off his shoulders and lands sitting, and a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point drops straight onto the dad's face with a hard clonk; he lies dazed with little stars circling his head. Static wide camera with a strong shake on the hit. Stunned dad, dazed boy mood. Sound effects: a slip whoosh, a body thud, a hard wooden clonk. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 6 - both dive -> both bite -> CLINK!
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the dad and the boy dive at the same moment for a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on the floor and both bite into it from opposite sides at once; it is rock hard and their teeth ring, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium close-up shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The dad and the boy dive at the same moment for a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point on the floor and both bite into it from opposite sides at once; it is rock hard and their teeth ring. Fast push in. Greedy then frozen wide-eyed boy and dad mood. Sound effects: a dive whoosh, a hard tooth clink, a tiny vibration ring. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```
+
+### Shot 7 - "That's an ORNAMENT." -> "MY ornament."
+Keyframe (Nano Banana Pro):
+```
+Using the attached characters exactly as they are: the mom plucks a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point away by its ribbon, holds it up, walks to the Christmas tree and hangs it back among identical gingerbread stars, then leaves; the boy and the dad run over and both grab the same ornament on the tree, glaring at each other again, in a cosy dining room on a snowy afternoon: pale peach walls with tiny white dots above pale aqua wainscot panels, a tall window with snowy rooftops and teal curtains, an orange pendant lamp over a small wooden table on a round teal rug, a tall teal china hutch with rows of plates on the right, a Christmas tree hung with gingerbread star ornaments on the left, a warm hallway door on the far left, honey wood floor. Medium wide shot. premium stylized 3D animated feature look, appealing rounded forms, large expressive eyes with bright catchlights, subsurface scattering on the skin, soft global illumination, warm key light from the left, soft rim light, tactile fabric and hand-painted texture detail, restrained squash and stretch, shallow depth of field, vibrant saturated colour, exceptionally readable faces, vertical 9:16, no text, no logos
+```
+Motion (Flow Omni Flash 1.2 / Kling):
+```
+The mom plucks a big gingerbread star cookie with white icing and a little yellow ribbon loop on its top point away by its ribbon, holds it up, walks to the Christmas tree and hangs it back among identical gingerbread stars, then leaves; the boy and the dad run over and both grab the same ornament on the tree, glaring at each other again. Slow pan left, end close on the two hands on the ornament. Deadpan mom, stubborn boy and dad mood. Sound effects: footsteps, a soft ornament tap, a quick whoosh. Keep characters, lighting and stylized 3D animated look unchanged, no flicker. Vertical 9:16, no text, no logos. No music.
+```

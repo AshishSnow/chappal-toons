@@ -21,7 +21,7 @@ def world():
     if not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(__file__) and not os.environ.get('CHUNK'):
         A = V.paint_world().astype(np.float32); h, w = A.shape[:2]; yy = np.arange(h) / V.SC + V.TOP - 60
         n = X.fbm(w, h, 90, 5, 3) - .5; fine = X.fbm(w, h, 7, 2, 8) - .5; wall = (yy < V.SEAM)[:, None]
-        A *= (1 + (.07 * n + .035 * fine) * wall + (.05 * n) * (~wall))[..., None]; np.save(f, np.clip(A, 0, 255).astype(np.uint8))
+        A *= (1 + (.045 * n + .03 * fine) * wall + (.05 * n) * (~wall))[..., None]; np.save(f, np.clip(A, 0, 255).astype(np.uint8))
     return np.load(f, mmap_mode='r')
 _world4 = V.world; V.world = world
 X.install(SKY, amount=.55)

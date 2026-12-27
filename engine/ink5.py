@@ -156,7 +156,7 @@ def motion_blur(render_t, t, dt, samples=5, shutter=.5):
 
 # ============================================================ colour grade
 _V = {}
-def grade5(A, f, warm=0., sat=1.12, bloom=.22, split=.5, vig=.14):
+def grade5(A, f, warm=0., sat=1.12, bloom=.22, split=.3, vig=.14):
     """A: BGR float 0..255 -> uint8. Light + vivid (Ashish), true blacks, filmic highlights, cool shadows / warm highlights"""
     x = np.clip(A / 255, 0, 1); lum = x.mean(2, keepdims=True)
     b = cv2.GaussianBlur(np.clip(x - .78, 0, 1), (0, 0), 18) + cv2.GaussianBlur(np.clip(x - .85, 0, 1), (0, 0), 6); x = x + b * bloom * 2.2

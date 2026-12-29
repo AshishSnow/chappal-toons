@@ -39,19 +39,19 @@ def mix(S,D,CUES):
     e=np.sqrt(sg.sosfiltfilt(sg.butter(1,5,'low',fs=SR,output='sos'),v**2).clip(0)); du=1-.50*np.clip(e/.06,0,1); o=v[:,None]*1.0+fx*du[:,None]*.9+bed[:,None]*(1-.35*np.clip(e/.06,0,1))[:,None]; sf.write(f'{D}/mix.wav',np.tanh(o*.95),SR)
 def segs(S,keys):
     o=[]
-    for k in keys.split(): a,b,_=S.L[k]; nx=[q[1] for q in S.T if q[1]>b+1e-6]; o.append([a,min(b+.42,(nx[0] if nx else b+1))])
+    for k in keys.split(): a,b,_=S.L[k]; nx=[q[1] for q in S.T if q[1]>b+1e-6]; o.append([a,min(b+.42,(nx[0]-.07 if nx else b+1))]); lim=nx[0]-.07 if nx else b+1
     m=[o[0]]
     for a,b in o[1:]: 
-        if abs(a-m[-1][1])<.02: m[-1][1]=b
+        if 0<=a-m[-1][1]<.36 and abs(a-min(q[1] for q in S.T if q[1]>=m[-1][1]-1e-6))<1e-6: m[-1][1]=b
         else: m.append([a,b])
-    m[-1][1]+=.45; return m
+    m[-1][1]=min(m[-1][1]+.45,lim); return m
 def run(S,D,name,R_,part,n):
     md='h' if name=='long' else 'v'; Q=[[0,S.end]] if name=='long' else segs(S,R_[name]); fr=[i/FPS for a,b in Q for i in range(int(round(a*FPS)),int(round(b*FPS)))]; G.W,G.H=(1920,1080) if md=='h' else (1080,1920)
     if part==0:
         x,_=sf.read(f'{D}/mix.wav'); out=[]
         for a,b in Q: y=x[int(round(a*FPS)/FPS*SR):int(round(b*FPS)/FPS*SR)].copy(); f=np.minimum(1,np.minimum(np.arange(len(y)),np.arange(len(y))[::-1])/(SR*.012))[:,None]; out.append(y*f)
         sf.write(f'{D}/{name}_raw.wav',np.concatenate(out),SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{D}/{name}_raw.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000',f'{D}/{name}.wav'],check=True)
-    m=len(fr); fr=fr[m*part//n:m*(part+1)//n]; p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{G.W}x{G.H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','fast','-crf','18' if md=='v' else '19','-pix_fmt','yuv420p','-colorspace','bt709','-g','48',f'{D}/{name}_{part}.mp4'],stdin=subprocess.PIPE)
+    m=len(fr); fr=fr[m*part//n:m*(part+1)//n]; p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{G.W}x{G.H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','fast','-crf','22' if md=='v' else '22','-pix_fmt','yuv420p','-colorspace','bt709','-g','48',f'{D}/{name}_{part}.mp4'],stdin=subprocess.PIPE)
     [p.stdin.write(S.frame(t).tobytes()) for t in fr]; p.stdin.close(); p.wait()
 def main(S,REELS,CUES,mod):
     a=sys.argv; D=S.D

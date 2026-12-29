@@ -22,6 +22,8 @@ class Show:
         if word is None: return s.L[k][0]+off
         nz=lambda q:re.sub(r'[^a-z0-9]','',q.lower())
         for w,t in s.K[k]:
+            if nz(w)==nz(word): return t+off
+        for w,t in s.K[k]:
             if nz(w).startswith(nz(word)): return t+off
         raise KeyError((k,word))
     def caps(s):

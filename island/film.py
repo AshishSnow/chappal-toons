@@ -23,7 +23,7 @@ def fake(x,y,k,t,wake=0.,seed=3,r=0):
 @shot(None)
 def s0(t,d,T):
     S.bg('top',**drift(t,d,24,14)); L=IS(); [itop(x,y,k,i+3) if i!=1 else fake(x,y,k*.95,T) for i,(x,y,k) in enumerate(L)]; u=t/d; plane_top(X(lerp(-250,2150,u),lerp(-150,1200,u)),X(lerp(760,320,u),lerp(1230,560,u)),X(.62,.66),X(80,64),t=T); b=at_('a1','one',-.1)-S.T0
-    S.title('1942',t,at_('a1',"1942",-.1)-S.T0,b,YEL,r=-3); S.title('FIND THE WARSHIP',t,-.3,at_('a1','1942',-.12)-S.T0,WH,r=-2)
+    S.title('FIND THE WARSHIP',t,-.3,99,YEL,r=-2)
 @shot('a1','find',-.25)
 def s1(t,d,T):
     S.bg('cock',x=30*math.sin(T*.7),y=14*math.sin(T)); lk=math.sin(t*3.2); cu('pilot',960,540,60,-120,s=X(1,.80),yaw=.45*lk,look=(.8*lk,.7),mth='flat',eyes=1.05,brow=-.5,nod=.5,hl=(-120,120),hr=(120,120),pl='fist',pr='fist'); cockpit()
@@ -69,7 +69,7 @@ def s6(t,d,T):
     say('Oh, come on.',X(960,620),X(400,560),t,b+1.9,z=X(80,80),tail=X((130,30),(60,60)))
 @shot('b3',None,grade=None)
 def s7(t,d,T):
-    S.bg('open',**drift(t,d,60)); y=X(800,1180); swell(y-26,(40,170,206),2,6,T); ship(X(760,470)-20*t,y,X(1.0,.78),T,crew=True,smoke=.7); u=t/d; bx,by=X(lerp(300,1650,u),lerp(80,900,u)),X(985,1390); sea_front(y+80,n=1); bike(bx,by,X(.70,.76),T); sea_front(by+18,((26,140,192),),seed=19,n=1); say('Beep beep.',bx,by-X(790,860),t,.9,z=X(76,74),tail=(0,40)); S.title('TOP SPEED: BICYCLE',t,.25,99,YEL,z=X(110,96),y=X(130,420))
+    S.bg('open',**drift(t,d,60)); y=X(800,1180); swell(y-26,(40,170,206),2,6,T); ship(X(760,470)-20*t,y,X(1.0,.78),T,crew=True,smoke=.7); u=t/d; bx,by=X(lerp(300,1650,u),lerp(80,900,u)),X(985,1390); sea_front(y+80,n=1); bike(bx,by,X(.70,.76),T); sea_front(by+18,((26,140,192),),seed=19,n=1); say('Beep beep.',bx,by-X(690,860),t,.9,z=X(76,74),tail=(0,40)); S.title('TOP SPEED: BICYCLE',t,.25,99,YEL,z=X(110,96),y=X(130,420))
 def bike(x,y,k,T):
     a=T*7; f=lambda q:(20+62*math.cos(a+q),-92+62*math.sin(a+q))
     with at(x,y,k):
@@ -291,7 +291,7 @@ def s46(t,d,T):
         man('captain',px-70*q,py+250*q,q,T,yaw=.35,mth='grin',legs=False,lean=-10,hl=(-190,-215),al=-100,hr=(300,40),pr='thumb',ar=0,eyes=.55,brow=.2)
         with at(px,py,q): tube([(-10,-20),(150,-60),(300,-20)],70,(38,52,92),9); tube([(-10,-10),(120,-20),(270,20)],70,(50,68,116),9); [shp(sm([(a-26,b_+30),(a-20,b_-50),(a+20,b_-56),(a+34,b_+30)]),(58,42,50),7,.2) for a,b_ in((330,-20),(300,24))]
         monkey(px+300*k,py+60*k,.95*k*e,T,(-.6,0),'grin','wave',seed=1); bush(px-60*k,py+130*k,1.25*k,(70,150,74),5,7); bush(px+170*k,py+140*k,1.2*k,(96,170,80),8,7)
-    sea_front(y+80); S.title('VACATION.',t,b+.45,99,YEL,z=X(130,130),x=X(330,540),y=X(250,400))
+    sea_front(y+80); S.title('VACATION.',t,b+.45,99,YEL,z=X(130,130),x=X(450,540),y=X(250,400))
 @shot('m1',None)
 def s47(t,d,T):
     S.bg('deck',z=1.08); ff('captain',400,250,.74,.86,1000,1540,yaw=.45,look=(.8,.1),mth='flat',eyes=.8,hat=False,hl=(-70,120),hr=(90,110),up=.2); L=((960,560),(1450,850))

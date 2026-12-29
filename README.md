@@ -31,6 +31,9 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - First frame already shows the hook picture and the title (start time -.3).
 - Metaphor gags work best: a bicycle beating the ship, an island on tiptoe.
 
+- Text near the side edge: check the whole word is inside, also while it springs in.
+- Final files over 100 MB: `ffmpeg -i long.mp4 -c:v libx264 -preset fast -b:v 3700k -maxrate 8M -bufsize 16M ...`.
+
 ## Voice
 - `usa_narr` = narrator, `usa_boss` = deep older man, `usa_young` = young man. Give characters their own lines in the script; it is what makes it alive.
 - Aim for 150-190 wpm, pauses .2-.6 s after a joke or reveal, nothing longer than .9 s.

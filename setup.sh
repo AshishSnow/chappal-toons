@@ -1,7 +1,6 @@
 #!/bin/bash
-# puts the engine in /home/claude/doc and installs what it needs
-mkdir -p /home/claude/doc && cp -r "$(dirname "$0")"/* /home/claude/doc/ && cd /home/claude/doc
-pip install --break-system-packages -q skia-python opencv-python-headless numpy scipy soundfile faster-whisper kokoro-onnx OpenEXR
-U=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -sL -o $f $U/$f; done
-ls /usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf /usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf
+# puts the engine in /home/claude/ink, installs packages, downloads the free voice model (about 1.2 GB, 1-2 minutes)
+D=/home/claude/ink; mkdir -p $D/cache $D/models/cbturbo && cp -r "$(dirname "$0")"/* $D/ && cd $D/models/cbturbo
+pip install --break-system-packages -q skia-python opencv-python-headless numpy scipy soundfile faster-whisper onnxruntime tokenizers
+HF=https://huggingface.co/ResembleAI/chatterbox-turbo-ONNX/resolve/main
+for f in tokenizer.json onnx/embed_tokens.onnx onnx/embed_tokens.onnx_data onnx/language_model_q4.onnx onnx/language_model_q4.onnx_data onnx/conditional_decoder.onnx onnx/conditional_decoder.onnx_data; do b=$(basename $f); [ -s $b ] || curl -sfL --retry 4 -o $b $HF/$f || echo "MISSING $b"; done; ls -la

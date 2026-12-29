@@ -1,42 +1,57 @@
-# Animated true-story engine (2D puppet cartoon, code-drawn, free voice)
-
-One story = one long 16:9 video + three 9:16 reels, all from the same staging.
+# Chappal Toons story engine: ink + watercolour cartoon (style from 29 Dec 2026)
+The owner rejected the old stiff puppet style ("voice, script and animation need to improve"). `old_puppet/` is only an archive. Never use it.
+He pointed to two references: his own OopsMyBusiness ink + watercolour films, and @GeoGlobeTales (characters who speak short funny lines above their heads, a real satellite map, real places). Learn from them, never copy their characters.
+**Never use ElevenLabs** (owner, 29 Dec 2026). Use the free voices here.
 
 ## Run it
-1. `bash setup.sh` (engine goes to /home/claude/doc)
-2. New folder `/home/claude/doc/<story>/look`, write `script.py` and `film.py` (copy the shape of `race/`, the newest and cleanest).
-3. `python3 vo.py <story>` records the free Kokoro voice (am_michael) and prints what it heard. Compare with the script.
-4. `python3 <story>/film.py sheet` draws one still per scene (look/h*.jpg wide, look/v*.jpg tall). LOOK at every sheet and fix.
-5. `python3 <story>/film.py mix`, then `bash make.sh <story>` renders long.mp4, r1-r3.mp4 and covers (about 25-30 min on 2 cores; run in background and wait).
-6. Check: loudness about -14 LUFS, frames from each finished file, transcript matches the script.
+1. `bash setup.sh` then work in `/home/claude/ink`.
+2. New folder `<story>/` with `script.py` and `film.py`. Read `island/` first and copy its shape, not its shots.
+3. `python3 say.py <story>` records everybody and prints what it heard plus words per minute. Wrong words: reword the line, then `python3 say.py <story> key1 key2`. About 7 minutes for a 3-minute film.
+4. `python3 <story>/film.py sheet h 0 16` (and `v`) draws two stills per shot to /tmp/sh_h0.jpg. LOOK at every sheet in both shapes and fix before rendering. Do not run more than 2 at once (memory).
+5. `python3 <story>/film.py len`, then `mix`, then `cover`.
+6. `setsid nohup bash make.sh <story> r1 r2 r3 long > /tmp/mk.log 2>&1 &` then wait in the foreground with sleep loops under 10 minutes. About 4 minutes per reel, 10-12 for the long one.
+7. Check the finished files: loudness near -14 LUFS, a frame sheet from the mp4, a transcript.
 
-## Stage rules
-- Coords: centre x=540. Tall view sees x 0..1080. Wide view sees x -420..1500, y 540..1620. Keep faces and signs in x 60..1020; use x<0 and x>1080 for extras.
-- Feet near y 1500. Full figure scale 1.2-1.3; close-up: y about 1990, scale 2.1. With a sign on top keep the head below y 760.
-- Signs via `tag(c,text,x,y,t,t0,colour,size=)`; y under 800 is lifted 85 px automatically. Captions sit at the bottom, so no signs at y 1330-1500 in the lower middle.
-- `at(line,word)` = when a word is spoken. Pop signs, sounds and mood changes ON the word.
-- New scene for every line, change set/shot size each time. A new look for each story: new sets, new props, new main character.
-- `man()` hats: none, helmet, beret, flat, slouch, bowler, fedora, police, cap. Other puppets: bear, emu, dog, rabbit, roo.
-- GitHub refuses files over 100 MB. If long.mp4 is bigger, re-encode at a higher crf for upload.
+## The tools
+- `cast.py`: `man(kind,x,y,scale,t, yaw, lean, tilt, nod, hl, hr, pl, pr, al, ar, walk, run, eyes, look, brow, up, mth, talk, sweat, legs, hold_r, held...)`. y = feet, 1000 units tall. yaw turns head and body (.5-.7 = three-quarter view). hl/hr = where the hands go, measured from the chest centre; arm reach is about 370 to the side. For pointing use hr=(330,-70), for a finger up hr=(235,-215), ar=-80. `monkey()` shows how to build an animal with moods.
+- Add NEW people to `CAST` for every story (skin, face shape, nose, hair, hat, clothes). New hats, coats and animals go in the code. Do not reuse the captain and the sailors.
+- `world.py`: painted plates (`PL`), clouds, islands, palms, bushes, ship, planes. Every story needs its own new plates and props, drawn the same way: `shp()` = colour + shade + ink line, `tube()` = limbs and poles, `sm()` = smooth shape.
+- `geo.py`: satellite map of any place with crisp coastlines, countries that light up (`light(M.path('France'))`), serif labels and a moving route. Use it at least once per story.
+- `show.py`: `@S.shot(key, word, offset, grade)` starts a shot on a spoken word. `S.title()` = one big word on top. `say()` in island/film.py = a character's line above the head, with a little tail. `X(wide, tall)` gives each shape its own position. Grades: night, dusk, sad, lamp.
+- `cut.py`: sound follows the picture (places get their own background sound, big words get a pop) plus CUES on words.
+- `m1 m2 m3` lines at the end of script.py are hooks only the reels use. Every reel needs its own spoken hook.
 
-## Script rules (what the owner wants)
-- Real, documented story. Check every number against two sources. If a part is disputed, say "the story goes".
-- Line 1 is a jaw-drop. By line 4 the viewer knows what this is about. Last line lands the joke or the twist, then stop.
-- American YouTuber talking to a friend. Present tense. Short lines. Simple words. Link with but/so, never "and then" lists. No research talk, no caveats, no "in this video", no emoji.
-- 650-900 words. Build 3 mini-stories inside it that each work alone as a reel of 40-70 s with their own hook line and own payoff.
-- Never repeat a kind of topic two times in a row. No tragedy played for laughs. No current politics, no living private people.
-- No music. Clean voice. Small captions. Bright colours. Nothing cut off.
+## Staging rules (from mistakes already fixed)
+- A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
+- Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.
+- 8 or more short funny lines above heads per film ("My hat.", "We added a bush!"). When the voice speaks that same line, use cap=False.
+- Text never covers a face, a hat or the thing being talked about. Wide close-ups: put the line beside the head (x about 440 or 1480). Tall: above the hat, y 400-560.
+- Tall safe zone: top 250, bottom 420, right 120 (keep only backgrounds there). Captions sit at y 1452. Close-ups in tall show legs (cu does this).
+- One serious beat stays quiet and respectful: no jokes, grade='sad'.
+- First frame already shows the hook picture and the title (start time -.3).
+- Metaphor gags work best: a bicycle beating the ship, an island on tiptoe.
+
+## Voice
+- `usa_narr` = narrator, `usa_boss` = deep older man, `usa_young` = young man. Give characters their own lines in the script; it is what makes it alive.
+- Aim for 150-190 wpm, pauses .2-.6 s after a joke or reveal, nothing longer than .9 s.
+- Write for the ear: short sentences, contractions, "Like," "Honestly?" "I mean,". Spell hard names by sound in SAY.
+
+## Script rules
+- Real, documented story. Every number checked in two sources. Disputed parts: leave out or say "the story goes".
+- Put the viewer inside it in line 1 ("You're a pilot, and you've got one job"). By line 4 they know the odd thing. One question stays open to the end. One running gag. Last line = the joke or twist, then stop.
+- Present tense, simple American English, but/so links, no "in this video", no research talk, no emoji, no music.
+- 450-650 words for the long film (3-4.5 min). A tight film beats a long one. Three reels of 45-80 s cut from it with REELS.
+- Never the same kind of topic twice in a row. No tragedy for laughs. No current politics, no living private people.
+- Emu War, Candy Bomber, Las Vegas, Lake Peigneur, Chicago raising, hotel lift are used on his other channels: skip.
 
 ## Copy rules
-- American wording. Title under 60 characters, curiosity + "(True Story)" style when natural. Short description, a question at the end, 5 hashtags max.
-- YouTube Short title differs from Instagram text only by the title field. Different cover for the long video and each reel. Set the custom thumbnail on Instagram reels and on the long YouTube video. Not on Shorts.
+- American wording. Title under 60 characters. Short description, one question, 5 hashtags max. Every video its own cover with two short lines.
+- Custom cover on Instagram reels and on the long YouTube video. Not on Shorts.
 
 ## Posting (Metricool brand 8048380, Asia/Calcutta)
-- Host files on branch `docs-media` of this repo under docs/, use the raw.githubusercontent.com links.
+- Host files on branch `docs-media` under docs/ with new names, use raw.githubusercontent.com links. Files under 100 MB.
+- Clone with `--depth 1 --branch <name> --single-branch`. A plain pull downloads every old video and hangs.
 - Instagram REEL with isAiGenerated true. YouTube short / video, category EDUCATION, not made for kids.
-- YouTube uploads through Metricool share a daily limit that resets about 1:30 PM India time. Earlier posts failed with "Quota exceeded" in the morning, so schedule YouTube posts between 2 PM and 11:30 PM India time.
-- Before posting read TOPICS.md and the last days of Metricool posts so nothing repeats.
-
-## Lessons
-- A render left running after the reply ends gets killed. Keep a foreground command waiting (sleep loops under 10 minutes) until every render is done.
-- long.mp4 at crf 19 lands at 60-85 MB for 4 minutes.
+- YouTube uploads share a daily limit that resets about 1:30 PM India time. Schedule YouTube between 2 PM and 11:45 PM.
+- "Could not upload video thumbnail" on YouTube is a warning; the video is live. The owner has to verify the channel at youtube.com/verify.
+- A render left running after the reply ends gets killed. Keep a foreground wait until every render is done.

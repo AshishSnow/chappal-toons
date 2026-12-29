@@ -55,6 +55,6 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Host files on branch `docs-media` under docs/ with new names, use raw.githubusercontent.com links. Files under 100 MB.
 - Clone with `--depth 1 --branch <name> --single-branch`. A plain pull downloads every old video and hangs.
 - Instagram REEL with isAiGenerated true. YouTube short / video, category EDUCATION, not made for kids.
-- YouTube uploads share a daily limit that resets about 1:30 PM India time. Schedule YouTube between 2 PM and 11:45 PM.
+- YouTube uploads share a daily limit that resets about 1:30 PM India time. On 29 Dec 2026 it stopped after about 10 uploads (long films and Shorts together) with "The user has exceeded the number of videos they may upload". Before scheduling, count every YouTube post from 1:30 PM today to 1:30 PM tomorrow, old ones included. If there are already 10, put the long film first, then the best reel; post the other reels on Instagram at their normal time and give their YouTube Short the next day that has room. Schedule YouTube between 2 PM and 11:45 PM.
 - "Could not upload video thumbnail" on YouTube is a warning; the video is live. The owner has to verify the channel at youtube.com/verify.
 - A render left running after the reply ends gets killed. Keep a foreground wait until every render is done.

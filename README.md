@@ -6,8 +6,8 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 ## Run it
 1. `bash setup.sh` then work in `/home/claude/ink`.
 2. New folder `<story>/` with `script.py` and `film.py`. Read `island/` first and copy its shape, not its shots.
-3. `python3 say.py <story>` records everybody and prints what it heard plus words per minute. Wrong words: reword the line, then `python3 say.py <story> key1 key2`. About 7 minutes for a 3-minute film.
-4. `python3 <story>/film.py sheet h 0 16` (and `v`) draws two stills per shot to /tmp/sh_h0.jpg. LOOK at every sheet in both shapes and fix before rendering. Do not run more than 2 at once (memory).
+3. `python3 say.py <story>` records everybody and prints what it heard plus words per minute. Wrong words: reword the line, then `python3 say.py <story> key1 key2`. 7 to 9 minutes for a 3-minute film, so run it with `setsid nohup ... &` and wait with sleep loops. If it is cut off, run it again: finished lines are kept.
+4. `python3 <story>/film.py sheet h 0 16` (and `v`; needs step 3 first) draws two stills per shot to /tmp/sh_h0.jpg. LOOK at every sheet in both shapes and fix before rendering. Do not run more than 2 at once (memory).
 5. `python3 <story>/film.py len`, then `mix`, then `cover`.
 6. `setsid nohup bash make.sh <story> r1 r2 r3 long > /tmp/mk.log 2>&1 &` then wait in the foreground with sleep loops under 10 minutes. About 4 minutes per reel, 10-12 for the long one.
 7. Check the finished files: loudness near -14 LUFS, a frame sheet from the mp4, a transcript.

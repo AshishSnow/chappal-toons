@@ -36,3 +36,7 @@ One story = one long 16:9 video + three 9:16 reels, all from the same staging.
 - Instagram REEL with isAiGenerated true. YouTube short / video, category EDUCATION, not made for kids.
 - YouTube uploads through Metricool share a daily limit that resets about 1:30 PM India time. Earlier posts failed with "Quota exceeded" in the morning, so schedule YouTube posts between 2 PM and 11:30 PM India time.
 - Before posting read TOPICS.md and the last days of Metricool posts so nothing repeats.
+
+## Lessons
+- A render left running after the reply ends gets killed. Keep a foreground command waiting (sleep loops under 10 minutes) until every render is done.
+- long.mp4 at crf 19 lands at 60-85 MB for 4 minutes.

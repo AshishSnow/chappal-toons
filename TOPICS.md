@@ -15,7 +15,7 @@
 - people: the man who mailed himself; the woman who raced around the world in 72 days; Emperor Norton of San Francisco; D.B. Cooper
 - food: how ketchup was sold as medicine; the great cheese in the White House; carrots and night vision
 
-## What fast-growing channels do (public lists read 29 Dec 2026, about 140 channels)
+## What fast-growing channels do (public lists read 29 Dec 2026, about 130 channels)
 - Growing now: illustrated explainers and documentary channels built on ONE odd true event or question, not broad history.
 - Titles that repeat among winners: "The entire story of X", "Your life as X", "When did humans start X", "The rise and fall of X", "Every X explained".
 - Length runs 11-35 minutes for the bigger history channels; 11-13 minute ones also average 300k+ views.

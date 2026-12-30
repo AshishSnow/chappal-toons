@@ -54,7 +54,7 @@ def man(kind,x,y,s,t,yaw=0.,lean=0.,tilt=0.,nod=0.,hl=None,hr=None,pl='open',pr=
         if walk is None: fx,fy=q*62*wd*(1-.35*abs(yaw))+18*yaw,0; fr=0
         else: p=2*math.pi*walk+(0 if q>0 else math.pi); L=150 if run else 104; fx=d*L*math.cos(p)*(.35+.65*abs(yaw)); lift=max(0,-math.sin(p)); fy=-(100 if run else 52)*lift; fr=d*(-34*lift*math.cos(p)+ (18 if math.cos(p)>.6 else 0)*-1)
         kx,ky=ik(*a0,fx,fy-34,144,144,-d if d>0 else 1); col=K['leg'] if not far else dk(K['leg'],.84); tube([a0,(kx,ky),(fx,fy-34)],62*min(1.15,wd),col,lw*.9)
-        with at(fx,fy,1,fr): shp(sm([(-34,0),(-38,-38),(-8,-56),(24,-42),(d*0+62 if d>0 else 34,-22),(66 if d>0 else 38,0)] if d>0 else [(34,0),(38,-38),(8,-56),(-24,-42),(-62,-22),(-66,0)]),(58,42,50),lw*.85,.18)
+        with at(fx,fy,1,fr): shp(sm([(-34,0),(-38,-38),(-8,-56),(24,-42),(d*0+62 if d>0 else 34,-22),(66 if d>0 else 38,0)] if d>0 else [(34,0),(38,-38),(8,-56),(-24,-42),(-62,-22),(-66,0)]),K.get('shoe',(58,42,50)),lw*.85,.18)
     if legs: leg(-d,True); leg(d,False)
     c.translate(hip[0],hip[1]); c.rotate(lean); c.translate(-hip[0],-hip[1]); sy=hip[1]-292+br*4; tw=128*wd*(1-.14*abs(yaw)); cx0=14*yaw
     HL=(hl[0],hip[1]-242+hl[1]); HR=(hr[0],hip[1]-242+hr[1])
@@ -67,6 +67,7 @@ def man(kind,x,y,s,t,yaw=0.,lean=0.,tilt=0.,nod=0.,hl=None,hr=None,pl='open',pr=
     if K.get('collar'): shp(sm([(mx-74*wd,sy+2),(mx-70*wd,sy+56),(mx,sy+104),(mx+70*wd,sy+56),(mx+74*wd,sy+2),(mx,sy+18)]),(52,108,190),6.5,.1); line([(mx-60*wd,sy+48),(mx,sy+90),(mx+60*wd,sy+48)],4,(250,250,246)); shp(poly((mx-16,sy+92),(mx+16,sy+92),(mx+22,sy+146),(mx,sy+130),(mx-22,sy+146)),(36,44,70),5,0)
     if K.get('apron'): shp(sm([(mx-tw*.62,sy+110),(mx+tw*.62,sy+110),(mx+tw*.86,hip[1]+30),(mx-tw*.86,hip[1]+30)]),(255,255,250),6,.1); shp(sm([(mx-60,sy+4),(mx,sy+44),(mx+60,sy+4),(mx+14,sy+60),(mx-14,sy+60)]),(226,64,60),6,.1)
     if K.get('scarf'): shp(sm([(mx-84,sy-4),(mx,sy+34),(mx+84,sy-4),(mx+88,sy+34),(mx,sy+74),(mx-88,sy+34)]),K['scarf'],7,.16)
+    K.get('dress') and K['dress'](mx,sy,tw,hip[1],wd,yaw,t)
     front and front()
     # ---- head
     hx,hy=cx0*1.7+16*yaw,sy-6; c.save(); c.translate(hx,hy); c.rotate(tilt+1.3*math.sin(ph*.7)*breath); c.translate(0,br*2); fw,fh=K['face']; rx,ry=150*fw,158*fh; cy=-ry*.94; fx=yaw*rx*.50; hc=K['hair']; ny=nod*26
@@ -96,6 +97,7 @@ def man(kind,x,y,s,t,yaw=0.,lean=0.,tilt=0.,nod=0.,hl=None,hr=None,pl='open',pr=
     elif n=='big': shp(sm([(nx-16*ns,nyy-42),(nx+20*ns,nyy-24),(nx+46*ns,nyy+10),(nx+20*ns,nyy+30),(nx-26*ns,nyy+22),(nx-24*ns,nyy-6)]),nc,6.5,.2,True)
     else: shp(sm([(nx-12*ns,nyy-44),(nx+14*ns,nyy-20),(nx+66*ns,nyy+6),(nx+60*ns,nyy+22),(nx+10*ns,nyy+24),(nx-20*ns,nyy+10)]),nc,6.5,.2,True)
     if beard in('tache','full'): mc=hc if beard=='full' else dk(hc,1.); shp(sm([(fx*1.2,nyy+24),(fx*1.2+44,nyy+16),(fx*1.2+88,nyy+44),(fx*1.2+44,nyy+50),(fx*1.2,nyy+38),(fx*1.2-44,nyy+50),(fx*1.2-88,nyy+44),(fx*1.2-44,nyy+16)]),mc,6.5,.12)
+    K.get('facefn') and K['facefn'](fx,cy-16+ny,ex0,rx,ry,yaw,t)
     # hats
     h=K['hat'] if hat else 'none'; hyy=cy-ry*.70
     if h=='none' or not hat: shp(sm([(-rx*1.03,cy-20),(-rx*1.02,cy-ry*.66),(-rx*.60,cy-ry*1.10),(-rx*.1,cy-ry*1.02),(rx*.2,cy-ry*1.18),(rx*.70,cy-ry*1.02),(rx*1.03,cy-ry*.60),(rx*1.03,cy-20),(rx*.86,cy-ry*.42),(fx+rx*.42,cy-ry*.60),(fx+rx*.1,cy-ry*.46),(fx-rx*.3,cy-ry*.62),(-rx*.84,cy-ry*.40)]),hc,7.5,.12)
@@ -104,6 +106,7 @@ def man(kind,x,y,s,t,yaw=0.,lean=0.,tilt=0.,nod=0.,hl=None,hr=None,pl='open',pr=
     if h=='chef': shp(sm([(-rx*.86,hyy+6),(-rx*1.14,hyy-90),(-rx*.62,hyy-150),(-rx*.1,hyy-132),(rx*.40,hyy-168),(rx*1.08,hyy-110),(rx*.86,hyy+6)]),(255,254,248),7.5,.16); shp(sm([(-rx*.92,hyy+20),(-rx*.90,hyy-26),(0,hyy-14),(rx*.90,hyy-26),(rx*.92,hyy+20),(0,hyy+34)]),(255,254,248),7,.12)
     if h=='pilot': shp(sm([(-rx*1.08,cy+34),(-rx*1.10,cy-ry*.60),(-rx*.52,cy-ry*1.12),(rx*.52,cy-ry*1.12),(rx*1.10,cy-ry*.60),(rx*1.08,cy+34),(rx*.86,cy+10),(fx+rx*.62,cy-ry*.50),(fx-rx*.62,cy-ry*.50),(-rx*.86,cy+10)]),(134,84,50),7.5,.14); line([(-rx*1.02,hyy-10),(rx*1.02,hyy-10)],26,(74,48,40)); [shp(ell(fx*.7+q*56,hyy-18,48,34),(170,226,240),9,.2,True) for q in(-1,1)]
     if h=='slouch': shp(sm([(-rx*.86,hyy),(-rx*.80,hyy-96),(-rx*.2,hyy-126),(rx*.3,hyy-112),(rx*.80,hyy-104),(rx*.86,hyy)]),(196,150,92),7.5,.14); shp(sm([(-rx*1.60,hyy-24),(-rx*.9,hyy-6),(0,hyy-14),(rx*.9,hyy-6),(rx*1.62,hyy-30),(rx*1.2,hyy+26),(0,hyy+34),(-rx*1.2,hyy+26)]),(206,160,100),7.5,.14)
+    if callable(h): h(rx,ry,cy,hyy,fx,yaw,hc,t)
     if sweat:
         for i,(px,py) in enumerate(((-rx*1.24,-60),(rx*1.26,-90),(-rx*1.34,10))): u=(t*.9+i*.37)%1; yy=cy+py+56*u; q=sm([(px,yy-24),(px+16,yy+6),(px,yy+22),(px-16,yy+6)]); c.drawPath(q,P((150,216,246),255*(1-u))); c.drawPath(q,LN(5,a=255*(1-u)))
     c.restore()

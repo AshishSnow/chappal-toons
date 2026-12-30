@@ -21,6 +21,16 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - `cut.py`: sound follows the picture (places get their own background sound, big words get a pop) plus CUES on words.
 - `m1 m2 m3` lines at the end of script.py are hooks only the reels use. Every reel needs its own spoken hook.
 
+## Added 30 Dec 2026 (Moon Hoax, `moon/` is the second worked example)
+- Keep a story's new people, animals, places and props in `<story>/props.py`. `cast.py` no longer needs edits: in a CAST entry `hat` may be a function (hats, hair), `dress` a function drawn on the body (coat, vest, dress), `facefn` one drawn on the face (glasses), `shoe` a colour. See `moon/props.py`.
+- `PITCH=dict(b=1.26)` in script.py raises or lowers a character's voice (a small animal, an old man) without changing its speed. Good for giving the four free voices more characters.
+- `python3 pick.py <story> v out.jpg shot1 shot2` draws only the shots you name. Use it after fixes; it saves a lot of time.
+- Helpers in `moon/film.py` worth copying: `iris()` (looking through a telescope), `writer()` (somebody at a desk), `rd()` (somebody reading a newspaper), `paper()` (front page with any headline and picture), `xout()` (red cross).
+- `@S.shot(key, word)` uses the FIRST match of that word in the line. "The" or "You" often hits an earlier word and the shot lasts 0.1 s. Pick a rare word and a minus offset, and check the seconds printed on the sheet.
+- Hands at (110,-60) end up over the mouth. For a shrug use hl=(-210,0), hr=(210,0), al=-110, ar=-70. Papers held in front: centre y about -396, or they hide the mouth.
+- If the transcript repeats the end of a line but its length is normal, the voice is fine; the listener is guessing.
+- Check the ORDER of facts too, not only the facts (the flowers were day two, not day one).
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

@@ -5,11 +5,12 @@
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)
 - 2026-12-29 The 1904 Olympic marathon (long + 3 reels)
 - 2026-12-29 HNLMS Abraham Crijnssen, the warship dressed as an island (long + 3 reels, first film in the new ink style)
+- 2026-12-30 The Great Moon Hoax of 1835, a newspaper and a beaver on the moon (long + 3 reels)
 
 ## Ideas (check the facts first, mix the types)
 - animal: Sergeant Stubby; Balto and Togo; Mike the headless chicken; the cat that co-wrote a physics paper; pigeon-guided bombs
 - invention: the accidental microwave; Post-it; the first vending machines; bubble wrap as wallpaper
-- con / heist: the Mona Lisa theft of 1911; the fake Prince of Poyais; the man who sold fake islands; the Great Moon Hoax of 1835
+- con / heist: the Mona Lisa theft of 1911; the fake Prince of Poyais; the man who sold fake islands
 - war oddity: the Ghost Army with inflatable tanks; the wooden bomb story (disputed); the pig war of 1859
 - money: tulip mania; the pet rock; New Coke; the most expensive typo
 - place: the town that moved one foot; Chicago raised by jacks (done on another channel, skip); the island two countries swap every six months; reversing the Chicago River

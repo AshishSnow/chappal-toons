@@ -29,7 +29,7 @@ def mix(S,D,CUES):
         x=FXS[n]() if n=='monk' else C.setdefault(n,FXS[n]()); i=max(0,int(t*SR)); x=x[:N-i]*g; fx[i:i+len(x),0]+=x*(1-max(0,pan)); fx[i:i+len(x),1]+=x*(1+min(0,pan))
     for i,(k,w,o,n,g) in enumerate(CUES): put(S.at(k,w,o),n,g*.62,(.25,-.25,0)[i%3])
     [put(t,n,.20) for t,n in J['ev']]; [put(q[0]-.10,'whoosh',.10) for q in S.S[1:]]
-    L=N/SR+1; B=dict(sea=lambda:Y.sea(L),wind=lambda:Y.wind(L),engine=lambda:Y.engine(L),fire=lambda:Y.fire(L),night=lambda:Y.norm(Y.sea(L)*.8+Y.crickets(L)[:int(L*SR)][:len(Y.sea(L))]*.25) ,jungle=lambda:Y.norm(Y.wind(L)*.5+sum(np.r_[np.zeros(int(q*SR)),Y.bird(),np.zeros(max(0,int(L*SR)-int(q*SR)-len(Y.bird())))][:int(L*SR)] for q in np.arange(.3,L-1,.83))[:len(Y.wind(L))]*.5)); BB={}
+    L=N/SR+1; B=dict(sea=lambda:Y.sea(L),rain=lambda:Y.rain(L),wind=lambda:Y.wind(L),engine=lambda:Y.engine(L),fire=lambda:Y.fire(L),night=lambda:Y.norm(Y.sea(L)*.8+Y.crickets(L)[:int(L*SR)][:len(Y.sea(L))]*.25) ,jungle=lambda:Y.norm(Y.wind(L)*.5+sum(np.r_[np.zeros(int(q*SR)),Y.bird(),np.zeros(max(0,int(L*SR)-int(q*SR)-len(Y.bird())))][:int(L*SR)] for q in np.arange(.3,L-1,.83))[:len(Y.wind(L))]*.5)); BB={}
     P_=[tuple(p) for p in J['pl']]; tm=np.array([p[0] for p in P_]); 
     for n in set(p[1] for p in P_):
         b,g=BED.get(n,('sea',.04))
@@ -45,11 +45,12 @@ def segs(S,keys):
         if 0<=a-m[-1][1]<.36 and abs(a-min(q[1] for q in S.T if q[1]>=m[-1][1]-1e-6))<1e-6: m[-1][1]=b
         else: m.append([a,b])
     m[-1][1]=min(m[-1][1]+.45,lim); return m
+F0=lambda a:int(np.ceil(a*FPS-1e-6))   # first frame AT or after the line start: rounding down flashed the previous shot
 def run(S,D,name,R_,part,n):
-    md='h' if name=='long' else 'v'; Q=[[0,S.end]] if name=='long' else segs(S,R_[name]); fr=[i/FPS for a,b in Q for i in range(int(round(a*FPS)),int(round(b*FPS)))]; G.W,G.H=(1920,1080) if md=='h' else (1080,1920)
+    md='h' if name=='long' else 'v'; Q=[[0,S.end]] if name=='long' else segs(S,R_[name]); fr=[i/FPS for a,b in Q for i in range(F0(a),int(round(b*FPS)))]; G.W,G.H=(1920,1080) if md=='h' else (1080,1920)
     if part==0:
         x,_=sf.read(f'{D}/mix.wav'); out=[]
-        for a,b in Q: y=x[int(round(a*FPS)/FPS*SR):int(round(b*FPS)/FPS*SR)].copy(); f=np.minimum(1,np.minimum(np.arange(len(y)),np.arange(len(y))[::-1])/(SR*.012))[:,None]; out.append(y*f)
+        for a,b in Q: y=x[int(F0(a)/FPS*SR):int(round(b*FPS)/FPS*SR)].copy(); f=np.minimum(1,np.minimum(np.arange(len(y)),np.arange(len(y))[::-1])/(SR*.012))[:,None]; out.append(y*f)
         sf.write(f'{D}/{name}_raw.wav',np.concatenate(out),SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{D}/{name}_raw.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000',f'{D}/{name}.wav'],check=True)
     m=len(fr); fr=fr[m*part//n:m*(part+1)//n]; p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{G.W}x{G.H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','fast','-crf','22' if md=='v' else '22','-pix_fmt','yuv420p','-colorspace','bt709','-g','48',f'{D}/{name}_{part}.mp4'],stdin=subprocess.PIPE)
     [p.stdin.write(S.frame(t).tobytes()) for t in fr]; p.stdin.close(); p.wait()

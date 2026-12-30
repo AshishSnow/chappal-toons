@@ -31,6 +31,18 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - If the transcript repeats the end of a line but its length is normal, the voice is fine; the listener is guessing.
 - Check the ORDER of facts too, not only the facts (the flowers were day two, not day one).
 
+## Added 30 Dec 2026, run 2 (Nellie Bly, `bly/` is the third worked example)
+- Women's voices exist now: `usa_nellie`, `usa_liz`. Also `verne` (older British man) and `sailor`. `voices/make_voice_example.py` makes more; give a new hero a new voice.
+- Women's clothes and hair: `bun()`, `fringe()`, `gown(col)`, `lash` in `bly/props.py`. Also useful there: steamer (any funnel colour), train with somebody in the window, globe, bag, trunk, clock, calendar, storm waves, snow, rain, confetti.
+- `props.py` can borrow hats and tools from another story: see the `MP=` lines at the top of `bly/props.py`.
+- Wide shots: full-size people reach the top of the frame and the title lands on the hat. `ff()` in bly shrinks people to 84% in wide. For a close-up with a title, put the person at x 1300-1400 and the title at x 500-570, y 460-560. `S.title(..., mw=)` sets the largest width.
+- Tall: signs on a back wall must sit above y 420, or the title covers them. Cards and props that matter end above y 1400 (captions are at 1452).
+- FIXED in cut.py: every reel segment could start one frame early and flash the previous shot (the first frame of a reel was the last shot of the film). Still look at frame 0 of each finished reel.
+- `BED` can use 'rain' too.
+- Signs, posters and calendars are facts as well: no invented dates or ship times on them.
+- The long file over 100 MB: 2750k video is right for 4 min 12 s.
+- Order of work that saved time: record voices in the background while drawing props and places; look at the props sheet first; then write all shots.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

@@ -55,9 +55,9 @@ class Show:
         """painted place. x,y pan in px, z zoom"""
         im=plate(n); W,H=G.W,G.H; c=s.bgc; w,h=W*z,H*z; mx,my=(w-W)/2,(h-H)/2; x=cl(x,-mx,mx); y=cl(y,-my,my); p=skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur,blur)) if blur else None; c.drawImageRect(im,R(0,0,im.width(),im.height()),R((W-w)/2-x,(H-h)/2-y,w,h),skia.SamplingOptions(skia.CubicResampler.Mitchell()),p)
     def cam(s,z=1.,x=None,y=None): c=G.c; x=G.W/2 if x is None else x; y=G.H/2 if y is None else y; c.translate(G.W/2,G.H/2); c.scale(z,z); c.translate(-x,-y)
-    def title(s,tx,t,a=0.,b=99,col=(255,255,255),y=None,z=None,r=-2,x=None):
+    def title(s,tx,t,a=0.,b=99,col=(255,255,255),y=None,z=None,r=-2,x=None,mw=None):
         """big word on top, springs in"""
-        if a<=t<b: k=back((t-a)/.22)*(1 if t<b-.12 else max(0,(b-t)/.12)); s.over.append(lambda:big(tx,x or G.W/2,y or X(190,470),z or X(150,132),col,None,r,k,X(1500,920)))
+        if a<=t<b: k=back((t-a)/.22)*(1 if t<b-.12 else max(0,(b-t)/.12)); s.over.append(lambda:big(tx,x or G.W/2,y or X(190,470),z or X(150,132),col,None,r,k,mw or X(1500,920)))
     def caption(s,T):
         for a,b,x in s.C:
             if a<=T<b:

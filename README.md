@@ -43,6 +43,17 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - The long file over 100 MB: 2750k video is right for 4 min 12 s.
 - Order of work that saved time: record voices in the background while drawing props and places; look at the props sheet first; then write all shots.
 
+## Added 30 Dec 2026, run 3 (Emperor Norton, `norton/` is the fourth worked example)
+- A running gag works best as ONE reusable shot: `gag()` in `norton/film.py` (a paper with an order, a red IGNORED stamp, screen shake, a pigeon that reacts). It comes back 5 times and flips to a green DONE at the end. Plan such a gag before writing the script.
+- A silent animal sidekick (`pigeon()` in `norton/props.py`: moods, hat, salute, walk) gives every shot somebody who reacts, without inventing facts about real people.
+- People with tall hats: use `ecu()` for close-ups (`cu()` cuts the hat off). Pointing in tall: put the person at x 430 or the hand leaves the picture.
+- Shoulder pieces and anything that must sit on top of the arms: the `epau` flag and the `man()` wrapper in `norton/props.py`.
+- Maps across the Pacific: `Pac` in `norton/film.py` (plain `geo.Map` loses the American coast). A small area such as a bay is better as a painted plate (`p_mapb`).
+- Voice: a line with several tiny sentences ("Name? X. Job? Y.") or a number near the start can come out with extra or missing words. Split it into two keys. `say.py` listens with the small model; check any odd line again with whisper `small.en` before trusting or rejecting it.
+- Buildings are facts too: in 1859-60 the Capitol had no dome yet (`capitol(built=False)`).
+- Delete `cache/<plate>_*.npy` and `cache/*geo*` after changing a plate or a map, or the old picture stays.
+- Rendered files can be larger than expected (the 4-minute film was 171 MB). Re-encode at 2850k when it is over 97 MB.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

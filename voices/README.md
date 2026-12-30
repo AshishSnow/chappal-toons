@@ -17,3 +17,4 @@ Rebuild: `python3 -c "import sys; sys.path.insert(0,'$STUDIO/lib'); import cb_tu
   in vo_lines.py (make_vo swaps the speaker conditioning on ONE model — three models got the run OOM-killed). usa_narr reads fast
   (~184 wpm): the pen episode was slowed 5.5% with atempo (align times scaled) to ~174 wpm, UTMOS unchanged (4.449).
 - `usa_nellie` (bright young woman), `usa_liz` (softer woman), `verne` (warm older British man), `sailor` (rough man), 30 Dec 2026: Kokoro blends (af_heart+af_bella, af_sarah+af_aoede, bm_george+bm_fable, am_fenrir+am_echo) reading 3 lively lines, then Chatterbox conditioning. Synthetic only. Recipe: `make_voice_example.py`. The first female voices of the engine.
+- `emperor` (grand older British man) and `editor` (dry American man), 30 Dec 2026: Kokoro blends bm_lewis .55 + bm_george .45 (speed .92) and am_eric .6 + am_liam .4, then Chatterbox conditioning. Synthetic only.

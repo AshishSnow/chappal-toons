@@ -82,6 +82,18 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - This container rendered quickly: voices about 5 min for 54 lines, 4 min a reel, 11 min for the long film.
 - Left out because fewer than two pages confirmed it: "keep your potatoes out of my pig", the daily British flag at English Camp.
 
+## Added 31 Dec 2026, run 3 (Reginald Bray, `bray/` is the seventh worked example)
+- Running gag as a rubber stamp: `gag()` + `rub()` in `bray/film.py` (thing on the counter, the postman, DELIVERED). It turns red once, at the end (INSUFFICIENTLY ADDRESSED). Give `ry=` a free spot: above the thing or on the counter, never on a face.
+- A made-up helper (the postman) can react to every true fact, so nobody has to invent words for the real people. Say in the description that he is ours.
+- New voices: `reg` (eager young British man), `post` (tired British man). Recipe as in `make_voice_example.py`, 2 minutes. Delete `speech_encoder*` afterwards (1 GB).
+- Wide close-up with something in the hands: `ecu(..., dy=X(-190,0))` lifts the person, or the thing is below the picture. Put the title beside the head then.
+- REELS is a list of keys. When you split a line into two keys, add the new key to REELS too, or the reel loses the punch line. Read the reel's TRANSCRIPT against the script, not only the pictures.
+- The last frame of the long film showed the caption of `m1` (captions start .04 s early). Fixed here with `S.end` = end of the last line + 1.5; keep it below that line's pause (1.6). Always look at the last 7 frames.
+- In ffmpeg filters write 0.3, never .3. A failed command leaves the OLD file: delete the output first and use `set -e`.
+- An animal drawn with `flip=True` mirrors its writing: scale the text back (`dog()` in `bray/props.py`).
+- Two shots on the same word: the filter near the end of `bray/film.py` drops shots shorter than .12 s.
+- Left out because only one page had it: the price of the guide, the dog's six-minute trip, how often he wrote to one dictator, the exact stamps.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

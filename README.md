@@ -54,6 +54,19 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Delete `cache/<plate>_*.npy` and `cache/*geo*` after changing a plate or a map, or the old picture stays.
 - Rendered files can be larger than expected (the 4-minute film was 171 MB). Re-encode at 2850k when it is over 97 MB.
 
+## Added 31 Dec 2026, run 1 (Mona Lisa theft, `mona/` is the fifth worked example)
+- An OBJECT can be a character. `mona()` in `mona/props.py` is the painting with moving eyes, moods and a few spoken lines. Say in the description that its lines are ours.
+- One line that comes back three times and turns true at the end ("She's with the photographers") holds the film together better than a new joke in every scene. Keep the set-up line in every reel that uses the payoff.
+- Do not wait for the voices to test pictures: write a made-up vo.json / words.json / vo.wav from the word counts (0.33 s a word), look at all sheets, then let `say.py` overwrite them.
+- ARM RULE: a hand target of y = -40 sits exactly on the elbow flip, so the arm jumps in front of the face from frame to frame. Use -10 or lower, or -70 or higher. A hand near (120,-190) can cover an eye: look at it large.
+- Things held in the hand (`hold_l`, `hold_r`) are drawn BEHIND the arm. If the thing matters, draw it with `held=` instead.
+- A close-up in tall that is larger than about 2x: put the spoken words on the body, not at y 400, or they cover the mouth.
+- Crowds in tall need legs (`legs=G.H>G.W`), or the coats end in the air.
+- A cut-open box or trunk: put the face in the middle of the opening, and in wide keep it above y 950, or the captions cover it.
+- `say.py`: "a letter. It says, I have..." lost its second half (283 wpm on the print). A wpm far above 230 means words are missing: split the line into two keys.
+- Facts that only one page had were left out (a hotel clerk who stopped them, the exact distance to the Louvre). Sources disagree on: hid overnight or walked in, alone or with helpers, 26 or 28 hours, 7 or 8 months in jail. Say it in a way that is true for all of them.
+- Two-core machine: about 5 minutes per reel, 20 minutes for the long film.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

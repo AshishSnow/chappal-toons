@@ -67,6 +67,21 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Facts that only one page had were left out (a hotel clerk who stopped them, the exact distance to the Louvre). Sources disagree on: hid overnight or walked in, alone or with helpers, 26 or 28 hours, 7 or 8 months in jail. Say it in a way that is true for all of them.
 - Two-core machine: about 5 minutes per reel, 20 minutes for the long film.
 
+## Added 31 Dec 2026, run 2 (The Pig War, `pig/` is the sixth worked example)
+- The silent hero: `pig()` in `pig/props.py` never speaks, he only looks at you. Three versions from one drawing: alive, `ghost=True` (halo, wings), `bronze=True` (statue). An animal that dies in the story comes back as a grumpy ghost and reacts in every scene, so the death stays light.
+- Running gag as a scoreboard: `tally()` (CASUALTIES: HUMANS 0, PIGS 1). Same shot three times, different background and mood. The last joke is the thing the hero wanted in line 1 (the potato).
+- `held=lambda a,b:` draws in body coordinates: the chest centre is y = -560, the eyes about y = -775. A paper in front of the chest is `rr(-110,-560,...)`. Better: use a and b, the hands. Constant y near 0 ends up at the feet.
+- `elb=-1` turns the elbow down. Use it whenever a hand is held forward (mug, money, gun, flowers), or the arm covers the mouth.
+- Flags in a hand: pole up to q-610 so the flag flies above the hat. On a boat draw the flag before the people.
+- Never write `c.save() or ...` in one line: save() returns a number, so the rest is skipped and the canvas stays saved.
+- Fireworks, sparks and rain that must stay bright under a grade go in `S.over`, not on the figure layer. For a night scene make a darkened copy of the plate (`p_hilln`).
+- Tall: an animal's face sits low. Keep its feet at y 1400-1490 so the caption is on the legs, not on the snout.
+- Reels: read the reel's lines alone, in order. If "the island" appears before anybody named it, add the line that names it.
+- Freeze the blink on the first frame (`blink=False if t<1 else None`), or the video opens with closed eyes. To fix it after rendering: render 0-2 s with `show.render` and join it with the ffmpeg concat filter while re-encoding.
+- If faster-whisper cannot open a file ("metadata_errors"), read it with soundfile and pass the array.
+- This container rendered quickly: voices about 5 min for 54 lines, 4 min a reel, 11 min for the long film.
+- Left out because fewer than two pages confirmed it: "keep your potatoes out of my pig", the daily British flag at English Camp.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

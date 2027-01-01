@@ -132,6 +132,22 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Two shots on the same word: the later one wins and the first disappears. Write one shot only.
 - After a render, make sure the checker reads the NEW story's folder.
 
+## Added 1 Jan 2027, run 3 (the Captain of Koepenick, `coat/` is the eleventh worked example)
+- Running gag as a machine: `qcount()` (a brass QUESTIONS ASKED counter, the card flips) + `dax()` (a suspicious dachshund) in `gag()`. Zero, zero, one, back to zero, one. The same counter answers the open question of the film. The last line repeats an earlier line of the hero ("Wait here. Half an hour.") spoken by his statue.
+- The coat is a character: `hang()` (the coat on a hanger) and `coatman()` (a uniform that walks with nobody inside, and people salute it). One picture explains the whole idea.
+- The same man in five outfits (`voi`, `half`, `hpt`, `dandy`, `con`, and `brz` for the statue) keeps one face, one moustache. Copy the dict and change top, hat and dress.
+- New voices: `voigt` (sly older man), `mayor` (flustered), `grenad` (eager young soldier), `chief` (sleepy, heavy). Blends: am_onyx .55 + am_michael .45 (.96); am_puck .6 + bm_fable .4 (1.04); am_eric .6 + am_adam .4 (1.04); am_santa .6 + am_onyx .4 (.93).
+- TEST EVERY FOREIGN NAME with whisper small.en before recording. One spelling of "Voigt" came out like a swear word. "Foaked" is right. Say the hero's name once and use "he" after that.
+- `ecu()` here stands 100 px higher in wide than in `town/`, so the caption is on the chest and not on the chin.
+- grade='sad' also turns white cards purple. For a quiet beat use a gray plate (`krod`) and no grade.
+- Somebody in a bathtub: clip the body at the rim, or the towel hangs out below the tub (`d10b`).
+- Hands up in fear: hl=(-215,-190), hr=(215,-190). (-120,-235) covers the eyes.
+- Tall gag card with an animal below it: card base at y 930, animal feet at y 1580. Title beside the animal, not on the card.
+- Plate names need a story prefix (`kber`, `kmay`). The cache file only uses the plate name, so two stories with a plate called `street` get each other's picture.
+- The video encoder here makes bigger files. 3200k gives 98 MB for 3 min 47 s; go lower for anything longer.
+- YouTube limit today: the long film moved from 21:40 to 21:45 so that yesterday's 21:40 upload had dropped out of the 24 hours. The two Shorts went to the next day (2 Jan 21:00 and 22:45). Count them.
+- Left out because only one page had it: the mayor's wife in the carriage, first class and third class on the train, the size of the reward, the ban on the wax museum show. The amount is disputed (3,557 or 4,002 marks), so the script says "more like four thousand".
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

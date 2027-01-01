@@ -3,6 +3,8 @@ The owner rejected the old stiff puppet style ("voice, script and animation need
 He pointed to two references: his own OopsMyBusiness ink + watercolour films, and @GeoGlobeTales (characters who speak short funny lines above their heads, a real satellite map, real places). Learn from them, never copy their characters.
 **Never use ElevenLabs** (owner, 29 Dec 2026). Use the free voices here.
 
+**Read PLAYBOOK.md next (1 Jan 2027). Where it differs from older title, cover or script rules below, PLAYBOOK.md wins.**
+
 ## Run it
 1. `bash setup.sh` then work in `/home/claude/ink`.
 2. New folder `<story>/` with `script.py` and `film.py`. Read `island/` first and copy its shape, not its shots.

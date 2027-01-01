@@ -13,7 +13,28 @@
 - 2026-12-31 W. Reginald Bray, the Londoner who mailed a turnip, a skull, his dog and himself, 1898-1932 (long + 2 reels)
 - 2027-01-01 The Kentucky meat shower of 1876, Mrs. Crouch, the men who tasted it, and the vultures (long + 3 reels)
 
-## Ideas (check the facts first, mix the types)
+## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
+1. **He Invented 27 Spies and Nobody Noticed** [10/10] Question: How do you run spies who don't exist? Why stay: Each fake spy raises the risk (Juan Pujol, Garbo, WW2)
+2. **They Hid a Factory Under a Fake Town** [9/10] Question: Who lives in rubber houses? Why stay: Will anybody spot it? (Boeing, Seattle, WW2)
+3. **A Shoemaker Bought a Uniform and Robbed a City** [9/10] Question: Why did the soldiers obey him? Why stay: When will one person ask a question? (Captain of Koepenick, 1906)
+4. **He Stole a Warship to Free His Family** [9/10] Question: Can he get past the forts? Why stay: Every fort is a new test (Robert Smalls, 1862; serious, respectful)
+5. **There Was a Man Inside the Chess Robot** [9/10] Question: How did a machine win? Why stay: Famous people lose, the secret almost gets out (the Mechanical Turk)
+6. **He Flew to Ireland by Mistake. Sure.** [9/10] Question: Who gets lost by an ocean? Why stay: Did he mean to? (Wrong Way Corrigan, 1938)
+7. **They Built a Fake Paris** [8/10] Question: Can you hide a whole city? Why stay: Was it finished in time? (WW1)
+8. **This Army Was Made of Balloons** [8/10] Question: What happens when somebody gets close? Why stay: Near misses (Ghost Army, 1944)
+9. **They Left Alcatraz and Were Never Found** [8/10] Question: Where did they go? Why stay: The plan step by step, still open (1962)
+10. **This Island Was on Every Map. It Isn't There.** [8/10] Question: Who drew it? Why stay: A ship goes to look (Sandy Island, 2012)
+11. **Nobody Can Read This Book** [8/10] Question: What does it say? Why stay: Each expert fails (Voynich manuscript)
+12. **He Sent the Whole City to One House** [8/10] Question: Why her? Why stay: More and more people arrive (Berners Street hoax, 1810)
+13. **This Physics Paper Was Written by a Cat** [8/10] Question: Why did nobody check? Why stay: The cat gets invited to talk (F.D.C. Willard, 1975)
+14. **They Dropped Beavers Out of Planes** [8/10] Question: Did they make it? Why stay: One tester beaver goes again and again (Idaho, 1948)
+15. **This Island Changes Countries Every 6 Months** [7/10] Question: Why not just pick one? Why stay: A wedding, a treaty, a calendar (Pheasant Island)
+16. **They Turned a River Backwards** [7/10] Question: How do you do that? Why stay: Race against a court order (Chicago, 1900)
+17. **The White House Cheese Nobody Could Finish** [7/10] Question: Who eats 1,400 pounds? Why stay: Two years later they open the doors (Andrew Jackson)
+18. **He Ate an Airplane** [7/10] Question: How long did it take? Why stay: Piece by piece (Michel Lotito)
+- Skip one if it is the same type as the last two films, then come back to it. Move it to Done after posting.
+
+## Ideas (older list; check the facts first, mix the types)
 - animal: Sergeant Stubby; Balto and Togo; Mike the headless chicken; the cat that co-wrote a physics paper; pigeon-guided bombs
 - invention: the accidental microwave; Post-it; the first vending machines; bubble wrap as wallpaper
 - con / heist: the fake Prince of Poyais; the man who sold fake islands

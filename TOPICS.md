@@ -15,7 +15,7 @@
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, a sample film is being made, take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
-2. **They Hid a Bomber Factory Under a Fake Little Town** [9/10] Question: Who lives in rubber houses? Why stay: Will anybody spot it? (Boeing, Seattle, WW2)
+2. IN PROGRESS, run 2 of 1 Jan 2027, take number 3 instead: **They Hid a Bomber Factory Under a Fake Little Town** [9/10] Question: Who lives in rubber houses? Why stay: Will anybody spot it? (Boeing, Seattle, WW2)
 3. **A Shoemaker Bought a Uniform and Robbed a City Hall** [9/10] Question: Why did the soldiers obey him? Why stay: When will one person ask a question? (Koepenick, 1906)
 4. **He Stole a Warship and Sailed His Family to Freedom** [9/10] Question: Can he get past the forts? Why stay: Every fort is a new test (Robert Smalls, 1862; serious, respectful)
 5. **The Chess Robot That Had a Secret Man Inside** [9/10] Question: How did a machine win? Why stay: Famous people lose, the secret almost gets out (Mechanical Turk)

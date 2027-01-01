@@ -29,7 +29,7 @@
 11. **The Book Nobody Has Been Able to Read for 600 Years** [8/10] Question: What does it say? Why stay: Each expert fails (Voynich manuscript; check the age)
 12. **He Sent All of London to One Poor Lady's House** [8/10] Question: Why her? Why stay: More and more people arrive (Berners Street hoax, 1810)
 13. **The Science Paper That Was Secretly Written by a Cat** [8/10] Question: Why did nobody check? Why stay: The cat gets invited to talk (F.D.C. Willard, 1975)
-14. **Idaho Had Too Many Beavers, So It Bought Parachutes** [8/10] Question: Did they make it? Why stay: One test beaver goes again and again (1948)
+14. FILM MADE 1 Jan 2027 (`beaver/`), not posted, waits for the owner's yes. **Idaho Had Too Many Beavers, So It Bought Parachutes** [8/10] Question: Did they make it? Why stay: One test beaver goes again and again (1948)
 15. **This Island Switches Countries Every Six Months** [7/10] Question: Why not just pick one? Why stay: A wedding, a treaty, a calendar (Pheasant Island)
 16. **Chicago Turned Its River Around Before Court Opened** [8/10] Question: How do you do that? Why stay: A race against a judge (1900; check the court story)
 17. **The White House Had a Cheese Nobody Could Finish** [7/10] Question: Who eats 1,400 pounds? Why stay: Two years later they open the doors (Andrew Jackson)

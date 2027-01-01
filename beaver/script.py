@@ -1,0 +1,38 @@
+"""Geronimo, the test-pilot beaver, Idaho 1948. n narrator, g Geronimo, h Elmo Heter, f a lady beaver. Spoken lines are ours. Facts: Heter's own 1950 report via Scientific American; PopSci; Smithsonian."""
+L=[
+('a1','n',"This beaver is about to get thrown out of a plane.",.04),
+('a2','g',"Again.",.22),
+('b1','n',"Idaho, nineteen forty-eight. Beavers keep eating everybody's trees.",.03),
+('b3','n',"So they have to move. To a valley with no roads.",.05),
+('c1','n',"Plan A. Horses.",.06),
+('c2','n',"The horses hate it. The beavers hate everybody.",.06),
+('c3','h',"Plan B!",.10),
+('d1','n',"Elmo has a pile of old army parachutes. And a beaver.",.12),
+('d2','g',"No.",.08),
+('d3','h',"Yes!",.05),
+('e1','n',"He builds a box that pops open when it lands. All he needs is a test pilot.",.12),
+('e2','g',"No.",.10),
+('e3','n',"They name him Geronimo.",.06),
+('f1','g',"No, no, no, no!",.60),
+('f2','n',"It works!",.02),
+('f3','g',"I'm free!",.10),
+('f4','h',"Again!",.62),
+('g1','g',"I'm free!",.06),
+('g2','h',"Again!",.45),
+('g3','g',"Free!",.05),
+('g4','h',"Again!",.40),
+('h1','n',"After a while, he stops running. He lands, and gets back in the box.",.06),
+('h2','g',"Let's just go.",.22),
+('i1','n',"So on the real flight, Geronimo gets the first seat. With three young ladies.",.06),
+('i2','g',"First time?",.55),
+('j1','n',"They land. The ladies run out. Geronimo stays in the box.",.03),
+('j2','n',"He's waiting for the man.",.75),
+('j3','n',"But nobody comes.",.70),
+('j4','g',"Hello?",.60),
+('k1','n',"Seventy-five of the seventy-six beavers made it. A year later, they had houses, dams, and babies.",.10),
+('k2','f',"So, what do you do?",.30),
+('k3','g',"I'm a pilot.",.9),
+]
+SAY=[]
+VO=dict(n='narrator_brisk',g='post',h='farmer',f='usa_liz')
+TEMPO=dict(n=1.24,g=1.10,h=1.18,f=1.18); PITCH=dict(g=.94)

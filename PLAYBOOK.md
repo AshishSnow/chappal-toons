@@ -68,3 +68,14 @@ Rules for acting, in pictures at 12 a second:
 - Mouth: 4 shapes from the loudness of the voice. Brows: +1 worried, -1 angry.
 - Keep the face turned to the camera: body about 25 degrees away at most, the EYES do the looking.
 Example: `turk3d/napo.py` (`act()`, `track()`, `blink()`), script `turk3d/napo_script.py`.
+
+## Owner's notes on the Napoleon film, 1 Jan 2027: "everything so slow, script not up to mark"
+He was right. 17 lines in 51 s, holes of up to 4.6 s, one shot of 4 s, one joke three times, a hero with nothing to lose.
+New bar, example `beaver/` (57 s, 33 lines, 55 shots, 2D, draws in about a minute):
+- SCRIPT: a hero who WANTS something, somebody who stops him, each try shorter than the last, he gives up, then the wish comes true in a way he does not expect, last line calls back an earlier word. Look for the true fact that is already an ending.
+- Lines of 1-12 words. Gaps between lines .03-.15 s. Keep silence for ONE place (here "nobody comes").
+- Repeats get faster: try 1 about 4 s, try 2 about 1.6 s, try 3 about 1.1 s, then four shots in .4 s.
+- A cut about once a second, and inside every shot something big moves. No empty frames at the start or end of a shot.
+- Narrator tempo about 1.24, characters 1.1-1.2. Music stops on deadpan lines and in the silence.
+- Every line about history is checked again after the script is funny ("wrecking houses" became "eating trees").
+- Prefer 2D for comedy: fast to draw, so a weak shot gets redone. 3D only when the look is the point.

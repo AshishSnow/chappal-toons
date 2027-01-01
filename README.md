@@ -137,7 +137,7 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Emu War, Candy Bomber, Las Vegas, Lake Peigneur, Chicago raising, hotel lift are used on his other channels: skip.
 
 ## Copy rules
-- American wording. Title under 60 characters. Short description, one question, 5 hashtags max. Every video its own cover with two short lines.
+- American wording. Title 45-65 characters (see PLAYBOOK.md). Short description, one question, 5 hashtags max. Every video its own cover with two short lines.
 - Custom cover on Instagram reels and on the long YouTube video. Not on Shorts.
 
 ## Posting (Metricool brand 8048380, Asia/Calcutta)

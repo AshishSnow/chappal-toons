@@ -1,4 +1,5 @@
 # Topics
+**Eight runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)

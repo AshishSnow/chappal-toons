@@ -79,3 +79,13 @@ New bar, example `beaver/` (57 s, 33 lines, 55 shots, 2D, draws in about a minut
 - Narrator tempo about 1.24, characters 1.1-1.2. Music stops on deadpan lines and in the silence.
 - Every line about history is checked again after the script is funny ("wrecking houses" became "eating trees").
 - Prefer 2D for comedy: fast to draw, so a weak shot gets redone. 3D only when the look is the point.
+
+## Covers (owner, 1 Jan 2027: "master the thumbnail, that attracts"). Example: `beaver/thumb.py`
+What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal videos from the same channels had the same share of faces, shocked faces, arrows and bright colours. No trick wins by itself. vidIQ (500 breakout videos, 2026): median 5 words when there is text. Nobody measured cartoons or Shorts. So the IDEA in the picture has to do the work.
+- Draw the strangest true moment of the story as ONE picture somebody understands in half a second, without the words. Two characters with opposite feelings work well (happy man pushes, bored beaver does not care).
+- 1 to 3 words that ADD a joke or a question. Never repeat what the picture already shows. ("TEST PILOT" over a beaver in a box.)
+- One big face, eyes at least a tenth of the picture high. Two strong background colours. Nothing small.
+- Make four different ideas (not four colours of one idea), put them side by side with `look.py`, and judge the small 150 px versions in the bottom row. Pick the one you understand fastest, then fix it.
+- Instagram: words and faces between y 240 and y 1680 (the profile grid cuts the rest), 60 px free on the left, about 100 on the right. Upload as videoThumbnailUrl.
+- YouTube Shorts take no custom cover from us, so the YouTube file gets its OWN second cover as its first 3 frames: `python3 film.py video a_yt.mp4 0 690 tC.jpg`. Instagram gets the clean file.
+- New layout, new words, new colours for every film.

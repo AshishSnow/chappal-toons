@@ -39,3 +39,17 @@ Titles (204,778 titles, 1of10; 7.9M videos, TubeAI): 1-3 words -40%; question ma
 Covers (10,280 pairs, 1of10): faces, arrows, colours and shocked faces made no difference between a channel's hits and its normal videos. The idea matters more than the decoration.
 Rules of YouTube (reported from its July 2026 policy text): each video must be "materially varied"; mass-produced or templated films can lose ads. So every story needs its own look, structure and jokes, not only a new topic.
 YouTube judges each video, not the channel, and staff say: match channels to audiences, test a new direction before splitting. Do not judge it on the first ten videos.
+
+## Research, 1 Jan 2027, second round (owner: "you are free", stop copying the old design)
+Most pages below are written by companies that sell YouTube tools. Use the numbers as a direction, not as proof.
+- **YouTube's own rule (support.google.com/youtube/answer/1311392):** not paid: content "that may feel repetitive to viewers after watching several videos in a row from the same channel", "templated storylines", the same situation with the same outcome again and again. Allowed: same intro and outro with different substance, and AI or code used to show a story you invented. There is no upload limit, but a reviewer looks at the channel as a whole. One look and one story shape at 3 films a day is the risk.
+- **Pace of big animated Shorts (reelpantry, 8 videos per channel, medians):** a new shot every 2.45-3.5 s, first cut within about 2 s, 159-213 words a minute, 34-71 s long. Kurzgesagt 71 s and 159 wpm, Zack D. Films 35 s and 168 wpm.
+- **Hook (increditors, 1,000 videos, own scoring):** pattern interrupt first, then a shocking number, then the outcome first. A welcome intro is worst. In Shorts the hook has 1-2 seconds. The first frame shows something strange, never a title card.
+- **Cutaways (x-ray view, the inside of a thing)** are a signature of the fast 3D Shorts channels. Plan one per story: "what is hidden in here?"
+- **Structure:** hook, mechanism, escalation, twist, last line. Close every question, the biggest one last. Short sentences, 5-12 words. No dead air between a payoff and the next question.
+- **Look:** big channels keep one style for a long time. We do the opposite on purpose: each story gets the look of its own time and place, while the voice, the humor and the title font stay the same.
+- **Code animation looks cheap when** the timing is even and everything glides. Fixes: wind-up, overshoot, holds, 12 pictures a second, small errors in every pose, real light.
+
+## Looks tried
+- `poster/`: flat Berlin street poster (Captain of Koepenick). Drawn with skia, renders in 2 minutes. People in uniform have no faces.
+- `turk3d/`: wooden chess pieces as actors, real 3D stop motion in Blender (the chess machine). 648x1152, 4 samples, 1 bounce, 12 pictures a second: 5-6 s a picture on 2 cores, about 95 minutes for 80 s. Test at 270x480 first (1 s a picture).

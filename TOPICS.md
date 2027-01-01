@@ -1,7 +1,6 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
-- CLAIMED 2027-01-01 17:45 US Eastern: the bank in Vernal, Utah that was mailed brick by brick, 1916 (folder `brick/`, for 8 PM Eastern)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)
@@ -19,6 +18,7 @@
 - 2027-01-01 Geronimo, the parachuting beaver, Idaho 1948 (`beaver/`, one 57 s reel, FIRST FILM IN THE NEW APPROVED STYLE)
 - 2027-01-01 Wrong Way Corrigan, 1938 (`corrigan/`, FIRST FULL VIDEO in the new style, wide, 3 min 41 s; on YouTube 1 Jan 2027, 3 PM US Eastern)
 - 2027-01-01 Roy Riegels, the 1929 Rose Bowl run toward his own goal (`riegels/`, one 60 s reel, sports; posted 1 Jan 2027, 5 PM US Eastern)
+- 2027-01-01 The bank in Vernal, Utah that was mailed brick by brick, 1916 (`brick/`, one 60 s reel, loophole / delivery caper; scheduled 1 Jan 2027, 8 PM US Eastern)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
@@ -41,7 +41,7 @@
 18. **The Man Who Ate an Airplane One Bite at a Time** [7/10] Question: How long did it take? Why stay: Piece by piece (Michel Lotito)
 19. **They Put a Dog on the Payroll of the Post Office** [8/10] Owney, the Railway Mail dog, 1888-1897; his jacket of tags (check the sad ending, leave it out or say it kindly)
 20. **The Town That Hired a Rainmaker and Got Too Much Rain** [9/10] Charles Hatfield, San Diego, 1916 (people died in the flood: be careful with the tone)
-21. **A Man Mailed a Whole Bank, Brick by Brick** [9/10] Vernal, Utah, 1916; parcel post rules changed afterwards
+21. DONE 1 Jan 2027 (`brick/`), skip. **A Man Mailed a Whole Bank, Brick by Brick** [9/10] Vernal, Utah, 1916; parcel post rules changed afterwards
 22. **The Grandma Who Walked 2,000 Miles in Sneakers** [8/10] Emma Gatewood, Appalachian Trail, 1955
 23. **The Umpire Who Was Fooled by a Potato** [8/10] Dave Bresnahan, Williamsport, 1987 (check if he is living: he is a private person, maybe skip)
 24. **The Horse Who Lost to a Horse Named Upset** [7/10] Man o' War, 1919

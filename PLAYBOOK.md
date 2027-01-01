@@ -116,3 +116,13 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - `setsid nohup ... &` prints "Done" at once although it still runs. `pgrep -f r.sh` finds itself and loops forever.
 - Hugging Face can answer 429: use WhisperModel('base.en', local_files_only=True). It has to get a wav array, not the mp4.
 - Quotes: Wikipedia had the best ones; check the important one on another site (Fox Sports had the letter). Sources disagreed on the yards, so the film never says a number.
+
+## Learned on `brick/` (1 Jan 2027, 60 s reel, 57 shots, about 20 minutes from idea to finished file)
+- Shape: one shared QUESTION as the running word ("How many boxes?" -> "Fifteen hundred" ... "How many?!" -> "Just one."). Setup in the first 5 s, payoff in the last 2. The villain's rule ("No exceptions!") is thrown back at him later.
+- `guy()` in `brick/kit.py` now takes `lg` (leg length), so a short round man and a tall thin man come from one function. `cu(who,x,fy,s)` in film.py puts any face at height fy. `nb=1` or `lid=0` = never blinks (use it in poster shots; a blink on the poster frame ruins the thumbnail).
+- Count the words early: 36 lines was 65 s. Cut a line, shorten four, then `atempo=1.045` on the wavs = 60 s. Run atempo only once per wav.
+- The poster shot fell at 50% because the accident ("Sign here.") was planned for line 17 of 35. A second poster-like shot ("THAT'S MONDAY.") at 62% covers the late picks.
+- Soot on a face: keep the normal skin colour and add a few grey smudges. Never darken the whole face.
+- Skip the caption when a big title says the same words (`NOCAP`, and the filter in `caps()`).
+- The sandbox swaps x264 to veryfast / crf 15: 60 s is about 75 MB, still under 100 MB.
+- Facts: the popular version ("the whole bank, 80,000 bricks") is wrong. The USPS historian's PDF has the best details. Look for the "partly true" article on every famous oddity.

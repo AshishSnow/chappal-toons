@@ -102,3 +102,17 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - Give the vehicle or object a face if it suffers in the story. It can react without a word.
 - Show numbers as digits in captions (`DIG`), let the voice say them as words.
 - Voices: 8 minutes of recording. Sheets: seconds. Render: about 3 minutes with two processes. Never start a second render while the first one runs (both write the same file). Then `-b:v 3250k` to stay under 100 MB for hosting.
+
+## Learned on `riegels/` (1 Jan 2027, 60 s reel, 62 shots, about 35 minutes from idea to finished file)
+- `poster/f/bowl.ttf` (Bowlby One, OFL, the title and caption font) was MISSING from the branch, so skia silently used a plain system font. It is in the repo now. If captions look like thin Arial, check that file first.
+- First draft was 73 s. Count about 2.2 s a line: 33 short lines fit in 60 s. Cut a line before raising the tempo. `atempo=1.035` on the finished wavs in `vo/` saved the last 2 seconds without hearing it.
+- One direction = one meaning: RIGHT was always the right goal and LEFT the wrong one, plus a top-view map shot (OOPS / GOAL). People understand the mistake without words. The red OOPS zone comes back in the silent shot.
+- The poster shot is the middle of a shouting match ("Wrong way!" "My touchdown!" "Wrong!" "Mine!"): big faces on two-colour backgrounds from 48 to 56%, so any picture YouTube takes works. Skip the caption when the title says the same words.
+- Close-ups: face centre near y 850. Wrap them in `cam(540,1085,1.13*...)`, or the head sits too low with an empty top.
+- Raised arms: hands at least 120 units from the centre and bl=-80, br=80, or the sleeves cover the eyes.
+- `guy()` in `riegels/kit.py` has a real side run (`run=T*3, d=-1`) with pumping arms and a ball in `hold`. Useful for any chase. Draw new people with it, do not reuse these.
+- End captions .07 s before the next line starts, or the old words flash on the new shot.
+- Wait for the word DONE in the render log before checking: the mp4 exists but is broken while ffmpeg still writes.
+- `setsid nohup ... &` prints "Done" at once although it still runs. `pgrep -f r.sh` finds itself and loops forever.
+- Hugging Face can answer 429: use WhisperModel('base.en', local_files_only=True). It has to get a wav array, not the mp4.
+- Quotes: Wikipedia had the best ones; check the important one on another site (Fox Sports had the letter). Sources disagreed on the yards, so the film never says a number.

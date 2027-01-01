@@ -94,3 +94,11 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
   4. Check with `python3 grid.py out.jpg cover1.jpg cover2.jpg`: it puts the covers on the real channel page next to the other films. The new one must be the first thing you see.
 - Give big faces the soft shadow side from `shadebody()`; it makes the cover look richer than the film frames.
 - New layout, new words, new colours for every film.
+
+## Full videos in the new style (1 Jan 2027, example `corrigan/`: wide, 3 min 41 s, 90 lines, 127 shots)
+- Same rules as the reels, plus: one QUESTION held to the last line ("did he do it on purpose?"), one WORD that comes back with a new meaning each time ("California": promise, lie, alibi, joke), a second problem in the middle (the gasoline), and the strongest true fact saved for the end (guards on the wings in 1988).
+- Cold open = the strangest moment of the middle of the story, then the title, then the beginning.
+- One puppet function `guy(who, ...)` with a CAST table makes eight different people quickly: change leg, body and head size, face shape, hat, hair, moustache. Close-ups use `cu()`, which puts every face at the same height by itself.
+- Give the vehicle or object a face if it suffers in the story. It can react without a word.
+- Show numbers as digits in captions (`DIG`), let the voice say them as words.
+- Voices: 8 minutes of recording. Sheets: seconds. Render: about 3 minutes with two processes. Never start a second render while the first one runs (both write the same file). Then `-b:v 3250k` to stay under 100 MB for hosting.

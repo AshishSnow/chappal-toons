@@ -16,6 +16,7 @@
 - 2027-01-01 The fake town on the roof of Boeing Plant 2, Seattle, 1942-46, John Detlie, the movie set designer, and a seagull critic (long + 2 reels)
 - 2027-01-01 The Captain of Köpenick, 1906: Wilhelm Voigt, a shoemaker in a used uniform, ten real soldiers and a city hall (long + 2 reels)
 - 2027-01-01 Geronimo, the parachuting beaver, Idaho 1948 (`beaver/`, one 57 s reel, FIRST FILM IN THE NEW APPROVED STYLE)
+- 2027-01-01 Wrong Way Corrigan, 1938 (`corrigan/`, FIRST FULL VIDEO in the new style, wide, 3 min 41 s; finished, waits for the owner's yes to post)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
@@ -23,7 +24,7 @@
 3. DONE 1 Jan 2027 (the Captain of Köpenick, `coat/`), take number 4.
 4. **He Stole a Warship and Sailed His Family to Freedom** [9/10] Question: Can he get past the forts? Why stay: Every fort is a new test (Robert Smalls, 1862; serious, respectful)
 5. **The Chess Robot That Had a Secret Man Inside** [9/10] Question: How did a machine win? Why stay: Famous people lose, the secret almost gets out (Mechanical Turk)
-6. **He Flew to Ireland and Said It Was an Accident** [9/10] Question: Who gets lost by an ocean? Why stay: Did he mean to? (Wrong Way Corrigan, 1938)
+6. DONE 1 Jan 2027 as a full video (`corrigan/`), skip. **He Flew to Ireland and Said It Was an Accident** [9/10] Question: Who gets lost by an ocean? Why stay: Did he mean to? (Wrong Way Corrigan, 1938)
 7. **France Built a Second Paris Just to Get It Bombed** [9/10] Question: Can you hide a whole city? Why stay: Was it finished in time? (WW1)
 8. **The Army That Fought a War With Rubber Tanks** [8/10] Question: What happens when somebody gets close? Why stay: Near misses (Ghost Army, 1944)
 9. **Three Men Left Alcatraz and Nobody Ever Found Them** [8/10] Question: Where did they go? Why stay: The plan step by step, still open (1962)

@@ -3,6 +3,7 @@ import sys; sys.path[:0]=['/home/claude/ink/poster']
 import pk; from pk import *
 INK=(30,24,44); CR=(255,243,218); MUS=(247,186,54); TEAL=(36,160,156); COR=(243,98,74); SKY=(134,210,236); PINE=(24,98,84); PIN2=(40,134,102); BR=(160,88,48); BRD=(112,56,36); BEL=(232,172,112); TAIL=(74,42,50); PINK=(248,158,178); GRASS=(150,196,84); WD=(222,160,90); WDD=(178,112,58); SKIN=(250,194,150); GRN=(58,122,84); PUR=(104,84,160); NIGHT=(40,44,92)
 C=lambda:pk.c
+CLK=[0.]; SHD=[0]
 fi=lambda p,q,a=1.:pk.c.drawPath(p,P(q,a))
 ci=lambda x,y,r,q,a=1.:pk.c.drawCircle(x,y,r,P(q,a))
 def line(q,col,w,close=False): pk.c.drawPath(cv(*q,close=close) if len(q)>2 else _ln(q),ST(col,w))
@@ -13,7 +14,10 @@ def wob(t,f=3.,d=6.): return math.exp(-d*t)*math.sin(2*math.pi*f*t) if t>0 else 
 def over(x): return sp(x,1.5,7) # spring 0->1 in seconds
 def beaver(x,y,s=1.,rot=0.,sq=0.,look=(0,0),lid=.35,lidb=0.,talk=0.,brow=0.,L=(-120,-120),R_=(120,-120),run=None,tail=0.,gog=None,col=BR,dark=BRD,hx=0.,hy=0.,fx=1,old=True,lash=False,cheek=0.,feet=True,bow=None,belly=True,arms=True,pup=13,ew=33,bendL=26,bendR=-26,smile=0.,sx=1.):
     """feet at x,y ; 430 tall. sq>0 squash, <0 stretch. look -1..1, hx/hy head turn -1..1, run = time for wheel legs"""
-    k=pk.c; k.save(); k.translate(x,y); k.rotate(rot); k.scale(s*fx*(1+sq*.8)*sx,s*(1-sq))
+    u=(CLK[0]+.37*(int(x)%7))%2.6
+    if u<.13 and lid<.8 and talk<.5: lid=max(lid,1-abs(u-.065)/.065*.35)
+    k=pk.c; k.save(); k.translate(x,y); k.rotate(rot); k.scale(s*fx*(1+sq*.8)*sx,s*(1-sq)*(1+.007*math.sin(CLK[0]*5+x)))
+    if SHD[0] and feet and run is None and abs(rot)<12: fi(el(0,4,150,20),INK,.20)
     with at(-60,-70,1,-38+tail): # tail
         p=cv((-26,20),(-70,-40),(-150,-62),(-212,-30),(-212,34),(-150,66),(-66,44)); fi(p,TAIL); k.save(); k.clipPath(p,True); [k.drawLine(-230+i*30,-80,-170+i*30,90,ST((120,76,84),4)) for i in range(8)]; [k.drawLine(-170+i*30,-80,-230+i*30,90,ST((120,76,84),4)) for i in range(8)]; k.restore()
     if run is not None:

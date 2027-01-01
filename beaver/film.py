@@ -91,7 +91,7 @@ def s7(t,d,T):
     with cam(540,1250-420*u,1.25-.25*u):
         sky(T*.2); mounts(900,PUR,7,620); mounts(1040,(74,118,150),9,420,120); ground(1040,PIN2,10); [pine(60+i*135+(i%2)*30,1180+(i*53%90),.62+.1*(i%3)) for i in range(9)]; ground(1330,GRASS,16)
         fi(pg((430,1900),(650,1900),(570,1460),(510,1460)),(92,84,104)); [fi(rr(534,1500+i*90,12+i*3,46+i*6),CR) for i in range(5)]; z=over(t-.25)
-        with at(540,1470,1.1*z,4*math.sin(t*9)*math.exp(-3*t)): fi(rr(-12,-120,24,130),BRD); fi(rr(-210,-270,420,160,14),MUS); tx('ROAD ENDS',0,-168,66,INK,'bowl')
+        with at(540,1330,1.1*z,4*math.sin(t*9)*math.exp(-3*t)): fi(rr(-12,-120,24,250),BRD); fi(rr(-210,-270,420,160,14),MUS); tx('ROAD ENDS',0,-168,66,INK,'bowl')
 # ======================================================= 3 plan A
 @shot(at_('c1',None,-.1))
 def s8(t,d,T):
@@ -372,7 +372,7 @@ def s50(t,d,T):
         for i,x in enumerate((230,560,880)): 
             if t>h+i*.06: lodge(x,1380,.95*over(t-h-i*.06))
         if t>b: 
-            for i in range(7): u=over(t-b-i*.04); beaver(100+i*146,1800,.42*u,old=False,lid=0,look=(0,-.2),talk=.3,smile=1,sq=.12*math.sin(t*24+i),col=LAD[i%3]['col'],dark=LAD[i%3]['dark'],ew=40,pup=17)
+            for i in range(7): u=over(t-b-i*.04); beaver(100+i*146,1690,.42*u,old=False,lid=0,look=(0,-.2),talk=.3,smile=1,sq=.12*math.sin(t*24+i),col=LAD[i%3]['col'],dark=LAD[i%3]['dark'],ew=40,pup=17)
         t<h and beaver(540,1650,1.2,lid=.1,gog=0,smile=1,look=(0,0),L=(-170,-360),R_=(170,-360),sq=.08*math.sin(t*16))
 def dusk(T): grad((246,120,96),(255,212,140),0,1300); ci(540,900,230,(255,236,180)); mounts(1120,(150,76,120),11,420,0,(130,62,110)); fi(rr(-900,1110,3000,500),(206,96,104)); [fi(rr(540-170+i*12+20*math.sin(T*2+i),1150+i*52,340-i*24,10,5),(255,220,160)) for i in range(7)]; [(pk.c.save(),pk.c.translate(-60+i*110,1630+(i%2)*26),pk.c.rotate((i*37%50)-25),fi(rr(-150,-20,300,40,20),[BRD,(140,74,60),(92,48,54)][i%3]),pk.c.restore()) for i in range(12)]; fi(rr(-900,1680,3000,900),(70,36,56))
 @shot(at_('k2',None,-.14))
@@ -439,14 +439,21 @@ def captions(T):
 _n=np.random.default_rng(1); TEX=cv2.GaussianBlur(_n.normal(0,1,(1920,1080)).astype(np.float32),(0,0),1.1); TEX=1+TEX/TEX.std()*.016
 TEX=np.clip(TEX[...,None]*250,0,256).astype(np.uint16)
 BUF=np.zeros((1920,1080,4),np.uint8); SF=skia.Surface(BUF)
+GROUND={'s6','s10','s13','s18','s39','s41','s50','s51','s52'}
 def at_shot(T):
     i=max(j for j,(a,f) in enumerate(SH) if a<=T+1e-6); return i
 def raw(T,cap=True):
-    i=at_shot(T); a,f=SH[i]; d=(SH[i+1][0] if i+1<len(SH) else END)-a; k=SF.getCanvas(); pk.setc(k); k.resetMatrix(); k.save(); k.clear(skia.Color(*map(int,CR))); f(T-a,d,T); k.restore(); cap and captions(T); SF.flushAndSubmit(); return np.minimum(255,(BUF[...,2::-1].astype(np.uint16)*TEX)>>8).astype(np.uint8)
+    i=at_shot(T); a,f=SH[i]; CLK[0]=T; SHD[0]=f.__name__ in GROUND; d=(SH[i+1][0] if i+1<len(SH) else END)-a; k=SF.getCanvas(); pk.setc(k); k.resetMatrix(); k.save(); k.clear(skia.Color(*map(int,CR))); f(T-a,d,T); k.restore(); cap and captions(T); SF.flushAndSubmit(); return np.minimum(255,(BUF[...,2::-1].astype(np.uint16)*TEX)>>8).astype(np.uint8)
+def cover(out,ig):
+    k=SF.getCanvas(); pk.setc(k); k.resetMatrix(); CLK[0]=1.; burst(540,1050,*(((247,186,54),(255,206,96)) if ig else (SKY,(170,226,244))),18,.1)
+    chute(540,900,1.9,1,0,(COR,CR),(0,300),0.); box(540,1690,2.0,0,front=False); beaver(540,1660,1.75,lid=.55,gog=0,look=(0,0),brow=-.3,L=(-150,-400),R_=(150,-400)); box(540,1690,2.0,0,back=False)
+    for i,(q,c_) in enumerate((('THROWN OUT' if ig else 'THIS BEAVER',WHT),('OF A PLANE.' if ig else 'IS A PILOT',MUS if not ig else COR))): big(q,330+i*165,9,c_)
+    SF.flushAndSubmit(); cv2.imwrite(out,BUF[...,2::-1],[cv2.IMWRITE_JPEG_QUALITY,94])
 def frame(i,fps=24): return raw(i/fps+1e-4)
 if __name__=='__main__':
     import subprocess,time
-    if sys.argv[1]=='len': print(END,len(SH)); [print(f.__name__,round(a,2),round((SH[i+1][0] if i+1<len(SH) else END)-a,2)) for i,(a,f) in enumerate(SH)]
+    if sys.argv[1]=='cover': cover('beaver_cover_ig.jpg',1); cover('beaver_cover_yt.jpg',0)
+    elif sys.argv[1]=='len': print(END,len(SH)); [print(f.__name__,round(a,2),round((SH[i+1][0] if i+1<len(SH) else END)-a,2)) for i,(a,f) in enumerate(SH)]
     elif sys.argv[1]=='sheet': # out n [names]
         I=[]; n=int(sys.argv[3]); on=sys.argv[4:]
         for i,(a,f) in enumerate(SH):

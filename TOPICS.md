@@ -14,6 +14,7 @@
 - 2027-01-01 The Kentucky meat shower of 1876, Mrs. Crouch, the men who tasted it, and the vultures (long + 3 reels)
 - 2027-01-01 The fake town on the roof of Boeing Plant 2, Seattle, 1942-46, John Detlie, the movie set designer, and a seagull critic (long + 2 reels)
 - 2027-01-01 The Captain of Köpenick, 1906: Wilhelm Voigt, a shoemaker in a used uniform, ten real soldiers and a city hall (long + 2 reels)
+- 2027-01-01 Geronimo, the parachuting beaver, Idaho 1948 (`beaver/`, one 57 s reel, FIRST FILM IN THE NEW APPROVED STYLE)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
@@ -29,7 +30,7 @@
 11. **The Book Nobody Has Been Able to Read for 600 Years** [8/10] Question: What does it say? Why stay: Each expert fails (Voynich manuscript; check the age)
 12. **He Sent All of London to One Poor Lady's House** [8/10] Question: Why her? Why stay: More and more people arrive (Berners Street hoax, 1810)
 13. **The Science Paper That Was Secretly Written by a Cat** [8/10] Question: Why did nobody check? Why stay: The cat gets invited to talk (F.D.C. Willard, 1975)
-14. FILM MADE 1 Jan 2027 (`beaver/`), not posted, waits for the owner's yes. **Idaho Had Too Many Beavers, So It Bought Parachutes** [8/10] Question: Did they make it? Why stay: One test beaver goes again and again (1948)
+14. DONE 1 Jan 2027 (`beaver/`), skip. **Idaho Had Too Many Beavers, So It Bought Parachutes** [8/10] Question: Did they make it? Why stay: One test beaver goes again and again (1948)
 15. **This Island Switches Countries Every Six Months** [7/10] Question: Why not just pick one? Why stay: A wedding, a treaty, a calendar (Pheasant Island)
 16. **Chicago Turned Its River Around Before Court Opened** [8/10] Question: How do you do that? Why stay: A race against a judge (1900; check the court story)
 17. **The White House Had a Cheese Nobody Could Finish** [7/10] Question: Who eats 1,400 pounds? Why stay: Two years later they open the doors (Andrew Jackson)

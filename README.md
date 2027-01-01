@@ -1,4 +1,19 @@
 # Chappal Toons story engine: ink + watercolour cartoon (style from 29 Dec 2026)
+
+# START HERE: the approved style from 1 Jan 2027 ("Beaver pilot", folder `beaver/`)
+Owner, 1 Jan 2027, about `beaver/`: "That what I want, now we post this type of reel, voice good, not boring." This section beats everything below it. The ink and watercolour style is retired for new films.
+**What stays the same:** fast flat cartoon shapes without outlines, rubber bodies, big eyes, about one cut a second, a hero who wants something, characters who talk, music that stops for jokes, one true surprising ending, 45 to 60 s, one film a day.
+**What must change every time:** the hero and the whole cast, the places, the five main colours, the tune (key, speed, lead instrument), the kind of gag, the cover layout and the title pattern. YouTube can stop paying channels that look templated. Never reuse the beavers, Elmo or the "Again!" gag.
+
+How to make one:
+1. `bash setup.sh`. Work in `/home/claude/ink`. `cp -r beaver <story>` and replace every `ink/beaver` path inside the copies.
+2. Write `script.py` first. Read "Owner's notes on the Napoleon film" in PLAYBOOK.md. 28 to 35 lines of 1 to 14 words, narrator at TEMPO 1.24, gaps .03 to .15 s, ONE real silence, last line calls back an earlier word. Then check every claim against the sources again.
+3. `python3 say.py <story>`; total 45 to 60 s. Changed a line: delete its wav in `<story>/vo/` and run again.
+4. `kit.py`: draw new characters with the same method as `beaver()` and `elmo()` (eyes, lids, brows, mouth from the voice, squash, two noodle arms, head turn). Keep `cam`, `burst`, `dust`, `lines`, `chute`-type helpers only if the story needs them.
+5. `film.py`: one function per shot, `@shot(at_('line','word',-.1))`. `python3 film.py len` shows shot lengths (most .5 to 1.5 s, none over 2.7). `python3 film.py sheet out.jpg 2 [shots]` draws every shot in seconds: LOOK, fix, repeat. Watch for empty first or last frames, captions on faces or signs, things cut at the edge, anything important below y 1500.
+6. `audio.py`: own tune through the soundfont plus an effect for every move; stop the music on deadpan lines. Then `python3 film.py cover`, and the video in two halves (`video a.mp4 0 690`, `video b.mp4 690 9999`), joined with ffmpeg as in `make_one.sh`.
+7. Check: loudness about -14 LUFS, transcript (small.en) against the script, one frame per second sheet, a 12-per-second strip of the two fastest moments, file under 100 MB.
+
 The owner rejected the old stiff puppet style ("voice, script and animation need to improve"). `old_puppet/` is only an archive. Never use it.
 He pointed to two references: his own OopsMyBusiness ink + watercolour films, and @GeoGlobeTales (characters who speak short funny lines above their heads, a real satellite map, real places). Learn from them, never copy their characters.
 **Never use ElevenLabs** (owner, 29 Dec 2026). Use the free voices here.

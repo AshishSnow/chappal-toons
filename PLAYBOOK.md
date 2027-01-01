@@ -53,3 +53,18 @@ Most pages below are written by companies that sell YouTube tools. Use the numbe
 ## Looks tried
 - `poster/`: flat Berlin street poster (Captain of Koepenick). Drawn with skia, renders in 2 minutes. People in uniform have no faces.
 - `turk3d/`: wooden chess pieces as actors, real 3D stop motion in Blender (the chess machine). 648x1152, 4 samples, 1 bounce, 12 pictures a second: 5-6 s a picture on 2 cores, about 95 minutes for 80 s. Test at 270x480 first (1 s a picture).
+
+## Research, 1 Jan 2027, third round: THE KEY IS ACTING (owner: "find that key")
+YouTube blocks automated visits from the cloud (no pages, no transcripts). These notes come from written breakdowns and animators' guides.
+- OverSimplified (3.8M subscribers in 2020) and Sam O'Nella (about 4.8M) have the simplest drawings of all. What they share: historical people who talk like modern people, a deadpan reaction, a beat of silence, a line that comes back later. (creatorhandbook.net, tvtropes.org, becomeviral.com)
+- One breakdown logged a new composition every 1.4-1.6 s in a viral animation style (dev.to/hussaingo; the sample is not named).
+- So: write a SCENE, not a speech. Two characters who want different things, one of them deadpan. The narrator gets two or three lines at most.
+Rules for acting, in pictures at 12 a second:
+- Eyes move first (1 picture), the head follows 2 pictures later, the body 4 later. Each overshoots a little and settles.
+- Blink = half, closed, 2/3 open, almost open. Put it at the END of a head turn or right after a surprise, and every 2-3.5 s otherwise. In a stare-off nobody blinks.
+- Before a big move go the other way first (squash 3-4 pictures), then land with a squash.
+- Nothing is ever fully still: a slow breath and a very small drift in every hold.
+- Silence of .3-.6 s before the punchline, 1-2 s after the big crash.
+- Mouth: 4 shapes from the loudness of the voice. Brows: +1 worried, -1 angry.
+- Keep the face turned to the camera: body about 25 degrees away at most, the EYES do the looking.
+Example: `turk3d/napo.py` (`act()`, `track()`, `blink()`), script `turk3d/napo_script.py`.

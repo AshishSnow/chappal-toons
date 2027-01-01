@@ -94,6 +94,20 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Two shots on the same word: the filter near the end of `bray/film.py` drops shots shorter than .12 s.
 - Left out because only one page had it: the price of the guide, the dog's six-minute trip, how often he wrote to one dictator, the exact stamps.
 
+## Added 1 Jan 2027, run 1 (Kentucky meat shower, `meat/` is the eighth worked example)
+- Running gag as a chalkboard: `menu()` in `meat/props.py` + `board_()` in `meat/film.py` (TODAY'S SPECIAL). Every new guess crosses out the last one, and the silent cat next to it gets fatter (`fat=`). It turns green once, for the last joke.
+- A gross subject stays fun when nothing is wet: clean round cartoon chunks, whole, no blood. `meat()` can have a face.
+- A mystery works as: what fell, who tasted it, three wrong answers, the lab, the answer, then what happened to it later. Keep the wrong answers in the order of the board.
+- New voices: `crouch` (dry country woman), `trapper` (loud woodsman), `farmer` (slow old man). Recipe as in `make_voice_example.py`.
+- New to borrow: `cat()`, `vul()` (turkey vulture, sits or flies, turns green), `goat_()`, `kettle()`, `scope()`, `slide()`, `jar()`, `plane_()`, `umb()`, a festival square, a red-barn farm, a modern lab.
+- `moon/props.py` `goat()` is the blue moon unicorn. Never use it as a real goat.
+- Arms that hang in a close-up: hl=(-225,235), hr=(225,235) for wide people, (-175,235) for thin ones. (-120,130) folds the arm over the chest.
+- A tall animal with a title on top in wide: keep the top of the head below y 230 (the vulture at 1.9x lost its eyes under the title).
+- grade='sad' makes faces nearly purple on a bright daytime plate. For a short worried beat leave the grade off; the face does the work.
+- `@S.shot(key,'And')` also matches the "and" inside the sentence before. Use the rare word plus an offset.
+- Things that fall must not cross faces in the still that matters: look at both stills of every rain shot.
+- Left out because only one page had it: nostoc tastes like chicken, the one-dollar bet and Lent, the grandson's line, the dog that got sick, the butcher's name. The 2004 jar is not proven to be the real thing, so the script says "might".
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.
@@ -128,6 +142,6 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Host files on branch `docs-media` under docs/ with new names, use raw.githubusercontent.com links. Files under 100 MB.
 - Clone with `--depth 1 --branch <name> --single-branch`. A plain pull downloads every old video and hangs.
 - Instagram REEL with isAiGenerated true. YouTube short / video, category EDUCATION, not made for kids.
-- YouTube uploads share a daily limit that resets about 1:30 PM India time. On 29 Dec 2026 it stopped after about 10 uploads (long films and Shorts together) with "The user has exceeded the number of videos they may upload". Before scheduling, count every YouTube post from 1:30 PM today to 1:30 PM tomorrow, old ones included. If there are already 10, put the long film first, then the best reel; post the other reels on Instagram at their normal time and give their YouTube Short the next day that has room. Schedule YouTube between 2 PM and 11:45 PM.
+- YOUTUBE LIMIT (worked out 1 Jan 2027 from the published and failed posts of 30 and 31 Dec): about 10 uploads in any ROLLING 24 HOURS, long films and Shorts together. It does not reset at 1:30 PM. Before you schedule at time T, count every YouTube post from T minus 24 hours to T, and check that the posts already planned after T still fit. 10 or more = pick a later time or the next day. The long film goes first; put the Shorts that do not fit on the next day and keep the Instagram reel at its normal time. Example: 31 Dec 15:00 failed as number 11, 17:00 worked because two old ones had dropped out.
 - "Could not upload video thumbnail" on YouTube is a warning; the video is live. The owner has to verify the channel at youtube.com/verify.
 - A render left running after the reply ends gets killed. Keep a foreground wait until every render is done.

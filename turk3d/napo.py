@@ -60,11 +60,20 @@ BP='bB50'; B0=sqp(5,0); B1=sqp(5,4); OFF=Vector((1.38,.35,-.02))
 def hand_to(t,n,p): arm(n,'L',wp((p[0]+.03,p[1]-.03,p[2]+.40)))
 def s(k,w=None,o=0.,n=0): return at(k,w,o,n)-S0()
 IL=dict(voice='a',base=23)
+_m=next(m for m in M.values() if m.name==OB['nap.h'].name or m is M['black'])
+for _n in _m.node_tree.nodes:
+    if _n.type=='BSDF_PRINCIPLED':
+        for _k,_v in(('Roughness',.85),('Coat Weight',0),('Specular IOR Level',.15)):
+            [_m.node_tree.links.remove(l) for l in list(_n.inputs[_k].links)]; _n.inputs[_k].default_value=_v
 # ============================================================ the scene
 @shot(0)
 def n1(t,T):
-    vis(ALL,INSIDE); stage(); minis(); rest(); d=s('a1','sits',-.1) if any(w.startswith('sits') for w,_ in WD['a1']) else 1.4; tk((.55*(t>d+.4),-.2),.45,.1,8*sm(seg(t,d+.5,d+.9))); jump=seg(t,d-.45,d); z=NZ*sm(jump)+hop(t,d-.5,.5,.9)-(0 if t>d-.5 else 0); land=math.exp(-7*max(0,t-d))*(t>d); ant=.16*math.sin(math.pi*seg(t,d-.75,d-.45))
-    act('nap',t,T,lerp(4.6,NX,sm(jump)),NY,z,[(0,(-.5,.3),-8,0,0,-.5,.1),(d+.6,(.0,-.05),16,0,14,-.4,.5)],sq=.20*land*math.cos(t*16)+ant); act('inv',t,T,IX,IY,NZ,[(0,(.5,.0),0,0,0,.2,.3),(d,(.9,-.1),10,0,0,.3,.6)],**IL); mood(); wide(sm(t/4.6),1.)
+    vis(ALL,INSIDE); stage(); minis(); rest(); d=.60; tk((.55*(t>d+.4),-.2),.45,.1,8*sm(seg(t,d+.5,d+.9))); jump=seg(t,d-.45,d); z=NZ*sm(jump)+hop(t,d-.5,.5,.9)-(0 if t>d-.5 else 0); land=math.exp(-7*max(0,t-d))*(t>d); ant=.16*math.sin(math.pi*seg(t,d-.75,d-.45))
+    act('nap',t,T,lerp(4.6,NX,sm(jump)),NY,z,[(0,(-.5,.3),-8,0,0,-.5,.1),(d+.6,(.0,-.05),16,0,14,-.4,.5)],sq=.20*land*math.cos(t*16)+ant); act('inv',t,T,IX,IY,NZ,[(0,(.5,.0),0,0,0,.2,.3),(d,(.9,-.1),10,0,0,.3,.6)],**IL); mood(); wide(sm(t/3.),1.)
+@shot(at('a1','chess',-.04))
+def n1b(t,T):
+    """meet the machine: it looks up at you, then sideways at him"""
+    vis(ALL,INSIDE); stage(); minis(); rest(); u=over(seg(t,.35,.75)); tk((lerp(0,.95,cl((t-1.0)/.10)),lerp(-.9,0,cl((t-.28)/.12))),.42,.15,10*over(seg(t,1.1,1.5)),-16*(1-u)); act('nap',t,T,NX,NY,NZ,[(0,(-.9,.2),0,0,0,0,0)]); act('inv',t,T,IX,IY,NZ,[(0,(.5,0),0,0,0,0,0)],**IL); mood(); tk_cu(.92+.10*sm(t/2))
 @shot(at('a2',None,-.10))
 def n2(t,T):
     """he counts his victories, then looks at the table"""

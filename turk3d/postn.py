@@ -17,16 +17,17 @@ def caps():
         cur=[]
         for i,q in enumerate(A):
             cur.append(i); n=sum(len(A[m])+1 for m in cur)
-            if n>20 or (q[-1] in '.?!,' and n>8) or i==len(A)-1: o.append([T[cur[0]],0,' '.join(A[m] for m in cur)]); cur=[]
+            rest_=next((m for m in range(i,len(A)) if A[m][-1] in '.?!' or (A[m][-1]==',' and sum(len(z)+1 for z in A[m+1:])>8 and len(A[m])+m*2>6)),len(A)-1); left=sum(len(A[m])+1 for m in range(i+1,rest_+1)); tot=n+left
+            if i==rest_ or (tot>25 and n>=tot/2-3 and left>7): o.append([T[cur[0]],0,' '.join(A[m] for m in cur)]); cur=[]
         o[-1][1]=b+.14
         [q.append(WHO_(k)) for q in o if len(q)==3]
     for i in range(len(o)-1): o[i][1]=o[i][1] or o[i+1][0]
     return o
-CAP=caps()
+CAP=caps(); FITF=0
 def at(k,w=None,o=0.,n=0):
     if w is None: return T_[k][0]+o
     return [q[1] for q in W_ if q[3]==k and re.sub(r'\W','',q[0].lower()).startswith(w)][n]+o
-TT=[(-.3,at('a2',None,-.1),['NAPOLEON','VS A TABLE'],1),(at('b1',None,-.3),at('b2',None,-.1),['CHEAT 1'],2),(at('c1',None,-.1),T_['c1'][1]+.2,['CHEAT 2'],2),(T_['c3'][1]+1.98,T_['c3'][1]+2.9,['CHEAT 3'],2),(at('e1',None,-.05),at('e2',None,-.12),['GAME 2'],0),(at('e2',None,.0),T_['e2'][1]+.1,['19 MOVES'],1)]
+TT=[(-.3,at('a1','chess',-.04),['NAPOLEON','VS A TABLE'],1),(at('b1',None,-.3),at('b2',None,-.1),['CHEAT 1'],2),(at('c1',None,-.1),T_['c1'][1]+.2,['CHEAT 2'],2),(T_['c3'][1]+1.98,T_['c3'][1]+2.9,['CHEAT 3'],2),(at('e1',None,-.05),at('e2',None,-.12),['GAME 2'],0),(at('e2',None,.0),T_['e2'][1]+.1,['19 MOVES'],1)]
 WHO={k:w for k,w in zip(T_,'n b b a b a b b a b b a b b n a b'.split())}; CC=dict(n=(255,250,236),b=(255,210,92),a=(150,240,214))
 COL=((255,248,226),(255,206,84),(255,120,96))
 def overlay(T):
@@ -35,10 +36,10 @@ def overlay(T):
         if a<=T<b:
             u=sp((T-a),2.1,8) if T-a<1 else 1; n=len(L)
             for i,q in enumerate(L):
-                z=min(150,fit(q,880)); y=(1270 if q=='CHEAT 1' else 330 if n==1 else 300)+i*z*1.12; col=COL[1] if (k==1 and i==n-1) else COL[2] if k==2 else COL[0]; m=tw(q,z)
+                z=min(150,fit(q,880)); y=(1355 if q=='19 MOVES' else 1270 if q=='CHEAT 1' else 330 if n==1 else 300)+i*z*1.12; col=COL[1] if (k==1 and i==n-1) else COL[2] if k==2 else COL[0]; m=tw(q,z)
                 with at_(W/2,y,u,-1.5): f=F('dela',z); c.drawString(q,-m/2+5,8,f,ST((24,8,8),z*.17)); c.drawString(q,-m/2,0,f,ST((24,8,8),z*.17)); c.drawString(q,-m/2,0,f,P(col))
     for a,b,x,w in CAP:
-        if a<=T<b: z=50; m=tw(x,z,'leagueb'); f=F('leagueb',z); c.drawString(x,W/2-m/2+2,1456,f,ST((18,8,8),14)); c.drawString(x,W/2-m/2,1452,f,ST((18,8,8),12)); c.drawString(x,W/2-m/2,1452,f,P(CC[w]))
+        if a<=T<b: z=min(74,fit(x,900,'leagueb')) if FITF else 74; m=tw(x,z,'leagueb'); f=F('leagueb',z); c.drawString(x,W/2-m/2+2,1456,f,ST((18,8,8),14)); c.drawString(x,W/2-m/2,1452,f,ST((18,8,8),12)); c.drawString(x,W/2-m/2,1452,f,P(CC[w]))
     s.flushAndSubmit(); return A
 at_=pk.at
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VG=(1-.20*np.clip((((xx/W-.5)**2)*1.5+((yy/H-.5)**2)*2.0)*2-.25,0,1))[...,None]
@@ -63,7 +64,7 @@ def mix():
     fx=np.zeros((N,2))
     def put(t,n,g,pan=0.): x=FX[n](); i=max(0,int(t*SR)); x=x[:max(0,N-i)]*g; fx[i:i+len(x),0]+=x*(1-max(0,pan)); fx[i:i+len(x),1]+=x*(1+min(0,pan))
     ce=T_['c3'][1]; d1=at('d1'); b3=T_['b3'][1]+.2; c1e=T_['c1'][1]+.22
-    Q=[(1.05,'hops',.0),(at('a1','sits' if any(w[3]=='a1' and w[0]=='sits' for w in W_) else 'napoleon',-.55),'whoosh',.35),(at('a1','sits' if any(w[3]=='a1' and w[0]=='sits' for w in W_) else 'napoleon',-.08),'thump',.7),(T_['a2'][1]+.50,'tok2',.5),(T_['a2'][1]+.72,'creak',.28),(at('b1',None,-.30),'brush',.4),(at('b1',None,.12),'tok',.9),(b3+.35,'tok2',.5),(b3+.98,'tok',1.),(at('b4',None,-.25),'tok2',.0),(T_['b5'][1]+.55,'brush',.35),(at('c1',None,.2),'tok',.7),(c1e+.55,'tok2',.5),(c1e+1.2,'tok',1.),(at('c2'),'hops',.35),(ce+.35,'creak',.25),(ce+1.2,'creak',.22),(ce+1.72,'brush',.35),(ce+2.25,'tok',.7),(ce+2.62,'whoosh',.9),(ce+2.72,'rattle',1.1),(ce+3.15,'rattle',.6),(ce+3.5,'hops',.35),(d1-1.05+.42,'tok',1.),(at('d2'),'whoosh',.4),(at('d2',None,.34),'thump',.6),(at('e1',None,.0),'gearx',.5),(at('e1',None,.9),'rattle',.35),(at('e1',None,1.9),'gearx',.5),(at('e2',None,.22),'thump',.6),(T_['e2'][1]+.38,'tok2',.3),(T_['e2'][1]+.68,'tok2',.3),(at('e3',None,-.15),'creak',.3),(T_['e3'][1]+1.1,'tok',.8)]
+    Q=[(.0,'hops',.0),(.05,'whoosh',.35),(.60,'thump',.7),(at('a1','chess',.25),'creak',.25),(at('a1','chess',1.05),'creak',.25),(T_['a2'][1]+.50,'tok2',.5),(T_['a2'][1]+.72,'creak',.28),(at('b1',None,-.30),'brush',.4),(at('b1',None,.12),'tok',.9),(b3+.35,'tok2',.5),(b3+.98,'tok',1.),(at('b4',None,-.25),'tok2',.0),(T_['b5'][1]+.55,'brush',.35),(at('c1',None,.2),'tok',.7),(c1e+.55,'tok2',.5),(c1e+1.2,'tok',1.),(at('c2'),'hops',.35),(ce+.35,'creak',.25),(ce+1.2,'creak',.22),(ce+1.72,'brush',.35),(ce+2.25,'tok',.7),(ce+2.62,'whoosh',.9),(ce+2.72,'rattle',1.1),(ce+3.15,'rattle',.6),(ce+3.5,'hops',.35),(d1-1.05+.42,'tok',1.),(at('d2'),'whoosh',.4),(at('d2',None,.34),'thump',.6),(at('e1',None,.0),'gearx',.5),(at('e1',None,.9),'rattle',.35),(at('e1',None,1.9),'gearx',.5),(at('e2',None,.22),'thump',.6),(T_['e2'][1]+.38,'tok2',.3),(T_['e2'][1]+.68,'tok2',.3),(at('e3',None,-.15),'creak',.3),(T_['e3'][1]+1.1,'tok',.8)]
     [put(t,n,g*.6,(.2,-.2,0)[i%3]) for i,(t,n,g) in enumerate(Q)]; room=Y.lp(Y.nz(END+1)[:N],420)*.006; fx+=np.pad(room,(0,max(0,N-len(room))))[:N,None]
     e=np.sqrt(sg.sosfiltfilt(sg.butter(1,5,'low',fs=SR,output='sos'),v**2).clip(0)); o=v[:,None]+fx*(1-.5*np.clip(e/.06,0,1))[:,None]; sf.write('/tmp/tm.wav',np.tanh(o*.95),SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i','/tmp/tm.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000','/home/claude/turk/mixn.wav'],check=True)
 if __name__=='__main__':

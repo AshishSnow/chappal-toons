@@ -159,6 +159,8 @@ def s7(t,T):
     else:
         bg(RED); u=sp(t-z,1.5,7); k=min(1.08,u); out=ei(seg(t,nx-.30,nx)); k*=1+14*out
         with at(540,860,k): fill(skia.Op(el(0,0,400,520),el(0,0,190,300),skia.PathOp.kDifference_PathOp),CREAM); shade(skia.Op(el(0,0,400,520),el(0,0,190,300),skia.PathOp.kDifference_PathOp),OCH,(420,300),(-60,100),.9)
+        if out>0:
+            with clip(el(540,860,190*k,300*k)): N_=NOW[0]; NOW[0]=K['c5'][0]-.1+1e-4; s8(0,T); NOW[0]=N_
         if out<.02: tx('QUESTIONS',540,1620 if False else 1590,76,CREAM)
 # ============================================================ 6 from above
 def helmtop(x,y,s,col=NAVY,cap_=False,a=0):

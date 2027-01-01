@@ -2,7 +2,7 @@
 
 # START HERE: the approved style from 1 Jan 2027 ("Beaver pilot", folder `beaver/`)
 Owner, 1 Jan 2027, about `beaver/`: "That what I want, now we post this type of reel, voice good, not boring." This section beats everything below it. The ink and watercolour style is retired for new films.
-**What stays the same:** fast flat cartoon shapes without outlines, rubber bodies, big eyes, about one cut a second, a hero who wants something, characters who talk, music that stops for jokes, one true surprising ending, 45 to 60 s. Since 1 Jan 2027 the owner wants a new film every 3 hours (00, 03, 06, 09, 12, 15, 18, 21 India time).
+**What stays the same:** fast flat cartoon shapes without outlines, rubber bodies, big eyes, about one cut a second, a hero who wants something, characters who talk, music that stops for jokes, one true surprising ending, 45 to 60 s. Posting, from 2 Jan 2027: every 3 hours in the AMERICAN day, US Eastern time 8 AM, 11 AM, 2 PM, 5 PM, 8 PM, 11 PM (owner: "more active in USA time zone"). American heroes, places, words and calendar first.
 **What must change every time:** the hero and the whole cast, the places, the five main colours, the tune (key, speed, lead instrument), the kind of gag, the cover layout and the title pattern. YouTube can stop paying channels that look templated. Never reuse the beavers, Elmo or the "Again!" gag.
 
 How to make one:

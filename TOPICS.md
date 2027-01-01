@@ -1,5 +1,5 @@
 # Topics
-**Eight runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
+**Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
@@ -16,7 +16,7 @@
 - 2027-01-01 The fake town on the roof of Boeing Plant 2, Seattle, 1942-46, John Detlie, the movie set designer, and a seagull critic (long + 2 reels)
 - 2027-01-01 The Captain of Köpenick, 1906: Wilhelm Voigt, a shoemaker in a used uniform, ten real soldiers and a city hall (long + 2 reels)
 - 2027-01-01 Geronimo, the parachuting beaver, Idaho 1948 (`beaver/`, one 57 s reel, FIRST FILM IN THE NEW APPROVED STYLE)
-- 2027-01-01 Wrong Way Corrigan, 1938 (`corrigan/`, FIRST FULL VIDEO in the new style, wide, 3 min 41 s; finished, waits for the owner's yes to post)
+- 2027-01-01 Wrong Way Corrigan, 1938 (`corrigan/`, FIRST FULL VIDEO in the new style, wide, 3 min 41 s; on YouTube 1 Jan 2027, 3 PM US Eastern)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)

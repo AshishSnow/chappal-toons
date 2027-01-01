@@ -15,7 +15,7 @@
 - 2027-01-01 The fake town on the roof of Boeing Plant 2, Seattle, 1942-46, John Detlie, the movie set designer, and a seagull critic (long + 2 reels)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
-1. RESERVED, a sample film is being made, take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
+1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
 2. DONE 1 Jan 2027 (the fake town on Boeing Plant 2), take number 3.
 3. **A Shoemaker Bought a Uniform and Robbed a City Hall** [9/10] Question: Why did the soldiers obey him? Why stay: When will one person ask a question? (Koepenick, 1906)
 4. **He Stole a Warship and Sailed His Family to Freedom** [9/10] Question: Can he get past the forts? Why stay: Every fort is a new test (Robert Smalls, 1862; serious, respectful)

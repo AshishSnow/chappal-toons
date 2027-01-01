@@ -125,6 +125,13 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Push to docs-media without downloading old videos: clone with `--filter=blob:none --no-checkout`, `git read-tree HEAD`, then `git hash-object -w` + `git update-index --add --cacheinfo` for each new file.
 - Left out because only one page had it: the cost, soldiers living in two of the houses, the gas station and the store, the cow story.
 
+## Added 1 Jan 2027 (the spy Garbo, `garbo/`, first film made with PLAYBOOK.md)
+- Invented people are CARDBOARD CUTOUTS: `card_()` in `garbo/props.py`. They pop up, wobble and fall over, so the viewer always sees who is fake. One picture idea that carries the whole film.
+- Anything drawn with a saveLayer or blur filter must be drawn once and cached (`_cardimg()`). Without it one crowd shot took 38 s a frame; with it .2 s. Time one frame of every shot BEFORE the full render.
+- Names: test how the voice says them with whisper `small.en` in a short line that STARTS with the name. "Wahn" was heard as "one"; "Hwahn" is right for Juan.
+- Two shots on the same word: the later one wins and the first disappears. Write one shot only.
+- After a render, make sure the checker reads the NEW story's folder.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

@@ -110,6 +110,21 @@ He pointed to two references: his own OopsMyBusiness ink + watercolour films, an
 - Things that fall must not cross faces in the still that matters: look at both stills of every rain shot.
 - Left out because only one page had it: nostoc tastes like chicken, the one-dollar bet and Lent, the grandson's line, the dog that got sick, the butcher's name. The 2004 jar is not proven to be the real thing, so the script says "might".
 
+## Added 1 Jan 2027, run 2 (the fake town on a bomber factory, `town/` is the ninth worked example)
+- The cutaway plate (`cut` in `town/props.py`): quiet town on top, loud factory below, in one picture. It explains a hidden thing in one second and makes the best first frame for a reel. The title goes in the sky, so both halves stay visible.
+- A BUILDING can act: eyes and a mouth on the factory, and it tips the town like a hat (`a6b`). In `m2` it shakes and then vanishes with a POOF.
+- Running gag as a critic: `gull()` (seagull with a monocle, `wing=`, `fly=`) and `stars()` (review card) with `gag()` in `town/film.py`. One star in the middle, five stars for the last joke. He also says the running line ("my aunt").
+- Size jokes need true proportions: a house with four-foot walls next to an adult is about 2.4x the person's scale in `hs()` (the top reaches the shoulder).
+- New voices: `detlie` (theatrical young man), `dot` (dry factory worker), `critic` (snooty British, PITCH 1.16). Blends: am_liam .55 + am_fenrir .45; af_jessica .55 + af_nova .45 (.97); bm_daniel .6 + bm_lewis .4 (.94, en-gb).
+- A line that starts with "Okay, back up." made the narrator read his own voice sample out loud ("Okay, this is wild"). Do not start a line with "Okay".
+- One-word sentences at the end of a longer line ("Streets. Cars. Fifty-three houses.") get dropped. Make them one sentence, in their own key.
+- New to borrow: B-17 (`b17` side, `b17f` front, `b17t` top), clapperboard, megaphone, director chair, spotlight, film camera, theater seats, curtain stage, aerial town (`air`, `airb`), army office, hospital, blueprint, steamroller, chicken, `flip_()` (a house front that turns round and is only sticks).
+- No red crosses on nurses or hospitals: the emblem is protected. Use a heart (`heart()`).
+- Tall: `gag()` cards sit at y 630, above the bird. A card at 760 hid his eyes.
+- The container was fast: voices 5 min, 3 min a reel, 9 min for the long film. The long file came out at 145 MB; 3400k gives 93 MB for 3 min 22 s.
+- Push to docs-media without downloading old videos: clone with `--filter=blob:none --no-checkout`, `git read-tree HEAD`, then `git hash-object -w` + `git update-index --add --cacheinfo` for each new file.
+- Left out because only one page had it: the cost, soldiers living in two of the houses, the gas station and the store, the cow story.
+
 ## Staging rules (from mistakes already fixed)
 - A new shot every 2-4 seconds, new place or shot size each time: wide, close-up, from above, prop, map.
 - Somebody must ACT in most shots: look, react, point, duck, shrug, walk, sweat, freeze. Use pauses for a silent reaction.

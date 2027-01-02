@@ -1,0 +1,45 @@
+"""Chicago turns its river around, January 2, 1900. n narrator, r the Chicago River, b the board president, e the trustee with the shovels, s St. Louis, j the judge, k a newsboy, c a citizen, m Memphis.
+Facts: WTTW "Reversal of the Chicago River" (secret mission before dawn on 2 Jan 1900, a few failed tries, blue water afterwards); 99% Invisible 86 (and its transcript: hardware-store shovels, frozen ground, the dredge fails, the dynamite is a dud, a hundred people by ten in the morning, then one good scoop; St. Louis lawsuit, Missouri's towns sent their sewage "straight to Memphis", 28 miles, 17 Jan: last dam and injunction on the same day, the New York Times headline); thepublici "Feet of Clay" (the shovels quote, frozen clay, the dredge, four dynamite charges that failed, "It is open!"); City Cast (digging from 1892); Missouri v. Illinois, 200 U.S. 496 (1906): dismissed, Missouri "deliberately permits discharges similar to those of which it complains".
+REAL words: d2 (shortened), d9 (reported), f2. The other spoken lines are ours."""
+L=[
+('a1','n',"These men are about to turn a river around.",.04),
+('a2','n',"Before a judge can stop them.",.05),
+('a3','b',"Quiet!",.10),
+('a4','r',"Excuse me?",.22),
+('b1','n',"Chicago's sewers run into the river. The river runs into the lake.",.05),
+('b2','n',"And Chicago drinks the lake.",.14),
+('b3','c',"Crunchy.",.20),
+('c1','n',"So they dig a canal, to make the river go the other way.",.05),
+('c2','r',"What's the other way?",.06),
+('c3','n',"Saint Louis.",.08),
+('c4','s',"Excuse me?!",.10),
+('c5','n',"Saint Louis gets a lawyer. So Chicago gets up early.",.08),
+('d1','n',"January second, nineteen hundred. One wall of dirt left. And one guy is late.",.05),
+('d2','e',"I had an awful time getting these shovels!",.06),
+('d3','n',"So, shovels. But the ground is frozen.",.10),
+('d4','b',"Ow.",.10),
+('d5a','n',"A giant digging machine. Nope.",.08),
+('d5','n',"Then, dynamite!",1.02),
+('d6','r',"Was that it?",.12),
+('d7','n',"By ten, a hundred people are watching. So much for the secret.",.05),
+('d8','b',"One more scoop!",.25),
+('d9','e',"It's open! It's open!",.04),
+('e1','r',"Wait, wait, wait!",.35),
+('e2','n',"And the river goes backward.",.08),
+('f1','n',"It gets so clean, this is a real headline.",.04),
+('f2','k',"The water in the Chicago River now resembles liquid!",.08),
+('f3','r',"Thank you?",.15),
+('g1','n',"Missouri runs to the Supreme Court. The same day, Chicago opens the last gate.",.06),
+('g2','b',"Oops.",.14),
+('h1','n',"Six years later, they're in court.",.05),
+('h2','s',"Chicago's sewage is in our river!",.08),
+('h3','j',"And where does your sewage go?",.9),
+('h4','s',"Memphis.",.10),
+('h4b','m',"Excuse me?!",.10),
+('h5','j',"Dismissed.",.16),
+('i1','n',"It still runs backward. And every March, they dye it green.",.16),
+('i2','r',"Excuse me?",1.0),
+]
+SAY=[]
+VO=dict(n='narrator_brisk',r='dot',b='chief',e='detlie',s='trapper',j='editor',k='usa_young',c='usa_nellie',m='crouch')
+TEMPO=dict(n=1.26,r=1.08,b=1.12,e=1.16,s=1.12,j=1.08,k=1.16,c=1.08,m=1.1); PITCH=dict(k=1.16,b=.95)

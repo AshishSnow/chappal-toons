@@ -1,7 +1,6 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
-- CLAIMED 2027-01-01 20:55 US Eastern (for the 11 PM slot): Chicago reverses its river before a judge can stop it, January 2, 1900 (number 16)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)
@@ -20,6 +19,7 @@
 - 2027-01-01 Wrong Way Corrigan, 1938 (`corrigan/`, FIRST FULL VIDEO in the new style, wide, 3 min 41 s; on YouTube 1 Jan 2027, 3 PM US Eastern)
 - 2027-01-01 Roy Riegels, the 1929 Rose Bowl run toward his own goal (`riegels/`, one 60 s reel, sports; posted 1 Jan 2027, 5 PM US Eastern)
 - 2027-01-01 The bank in Vernal, Utah that was mailed brick by brick, 1916 (`brick/`, one 60 s reel, loophole / delivery caper; scheduled 1 Jan 2027, 8 PM US Eastern)
+- 2027-01-01 Chicago turns its river around before a judge can stop it, January 2, 1900 (`river/`, one 60 s reel, secret mission / talking river; scheduled 1 Jan 2027, 11 PM US Eastern)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
@@ -37,7 +37,7 @@
 13. **The Science Paper That Was Secretly Written by a Cat** [8/10] Question: Why did nobody check? Why stay: The cat gets invited to talk (F.D.C. Willard, 1975)
 14. DONE 1 Jan 2027 (`beaver/`), skip. **Idaho Had Too Many Beavers, So It Bought Parachutes** [8/10] Question: Did they make it? Why stay: One test beaver goes again and again (1948)
 15. **This Island Switches Countries Every Six Months** [7/10] Question: Why not just pick one? Why stay: A wedding, a treaty, a calendar (Pheasant Island)
-16. **Chicago Turned Its River Around Before Court Opened** [8/10] Question: How do you do that? Why stay: A race against a judge (1900; check the court story)
+16. DONE 1 Jan 2027 (`river/`), skip. **Chicago Turned Its River Around Before Court Opened** [8/10] Question: How do you do that? Why stay: A race against a judge (1900; check the court story)
 17. **The White House Had a Cheese Nobody Could Finish** [7/10] Question: Who eats 1,400 pounds? Why stay: Two years later they open the doors (Andrew Jackson)
 18. **The Man Who Ate an Airplane One Bite at a Time** [7/10] Question: How long did it take? Why stay: Piece by piece (Michel Lotito)
 19. **They Put a Dog on the Payroll of the Post Office** [8/10] Owney, the Railway Mail dog, 1888-1897; his jacket of tags (check the sad ending, leave it out or say it kindly)

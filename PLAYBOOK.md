@@ -126,3 +126,14 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - Skip the caption when a big title says the same words (`NOCAP`, and the filter in `caps()`).
 - The sandbox swaps x264 to veryfast / crf 15: 60 s is about 75 MB, still under 100 MB.
 - Facts: the popular version ("the whole bank, 80,000 bricks") is wrong. The USPS historian's PDF has the best details. Look for the "partly true" article on every famous oddity.
+
+## Learned on `river/` (1 Jan 2027, 60 s reel, 58 shots, about 30 minutes from idea to finished file)
+- The THING the story is about can be the hero: `riv()` in `river/kit.py` is a wave with a face (dirty, clean, green). A bored object that gets pushed around is funnier than the men pushing. Do not reuse him.
+- One running line with a new owner each time ("Excuse me?": the river, St. Louis, Memphis, the river painted green). The true punchline (St. Louis sent its own sewage to Memphis) was in the 99% Invisible TRANSCRIPT page, not on the episode page. Always look for the transcript.
+- The poster shot of the big moment landed at 59%, too late. Fix without touching the script: turn a line near 48% into a second poster ("WAS THAT IT?", huge bored face, two colours) and give the next close-up a big word as well.
+- First render showed one dead spot in the 12-per-second strip: the climax was wide and hardly moved. New rule: at the climax the hero comes TOWARD the camera, and then holds on to something (a LAKE sign) that breaks.
+- Maps get a small hero moving along the route. Labels: keep map zoom at 1.0 to 1.25 or the city names are cut.
+- The caption groups now join very short pieces (under .42 s) but never across the end of a sentence (`caps()` in `river/film.py`).
+- Music idea that cost nothing: the tune is played backward while the river runs backward.
+- Single short words are misread by the voice ("Dynamite!"). Put a word in front ("Then, dynamite!").
+- 1 Jan 2027, 8 PM: YouTube refused the upload with "Quota exceeded ... Video Uploads per day" (the limit of Metricool's own YouTube app, not of our channel). Nine uploads had gone out that day. Check the last YouTube post for this before scheduling.

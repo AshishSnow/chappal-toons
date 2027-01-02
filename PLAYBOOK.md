@@ -137,3 +137,9 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - Music idea that cost nothing: the tune is played backward while the river runs backward.
 - Single short words are misread by the voice ("Dynamite!"). Put a word in front ("Then, dynamite!").
 - 1 Jan 2027, 8 PM: YouTube refused the upload with "Quota exceeded ... Video Uploads per day" (the limit of Metricool's own YouTube app, not of our channel). Eight uploads had gone out since 6 AM that day. Check the last YouTube post for this before scheduling.
+
+## Learned on `grant/` (2 Jan 2027, 60 s reel, 49 shots)
+- When the best version of a story is NOT proven, say so in the film and make the doubt the twist. The 1872 arrest is only known from the policeman's own interview in 1908, so the film ends with "Nobody has ever found the arrest report" and the guilty man's "Did I?". The two 1866 stops were in the newspapers. Put proven and told parts apart in the YouTube description.
+- Listen to single shouted words: the transcript heard "Faster!" as a swear word. A short phrase ("Let's go faster!") fixed it. Always read the transcript for words that must not be there.
+- `hors()`, `hhead()`, `buggy()` in `grant/kit.py`: two horses that react like people. Show their faces in chase shots; move the carriage left until the heads are inside the picture.
+- Number words come back from the listener as digits: use at_('f1','20'), not 'twenty'.

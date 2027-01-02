@@ -1,7 +1,6 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
-- CLAIMED 2027-01-01 23:40 US Eastern (for the 8 AM slot, 2 Jan): The policeman who arrested President Grant for speeding on a horse, 1872 (William West)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)
@@ -21,6 +20,7 @@
 - 2027-01-01 Roy Riegels, the 1929 Rose Bowl run toward his own goal (`riegels/`, one 60 s reel, sports; posted 1 Jan 2027, 5 PM US Eastern)
 - 2027-01-01 The bank in Vernal, Utah that was mailed brick by brick, 1916 (`brick/`, one 60 s reel, loophole / delivery caper; scheduled 1 Jan 2027, 8 PM US Eastern)
 - 2027-01-01 Chicago turns its river around before a judge can stop it, January 2, 1900 (`river/`, one 60 s reel, secret mission / talking river; scheduled 1 Jan 2027, 11 PM US Eastern)
+- 2027-01-02 President Grant, the policeman William West and the speeding arrest, 1866 and 1872 (`grant/`, one 60 s reel, chase / did it really happen; scheduled 2 Jan 2027, 8 AM US Eastern)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)

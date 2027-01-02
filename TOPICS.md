@@ -1,6 +1,7 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
+- CLAIMED 2027-01-01 20:55 US Eastern (for the 11 PM slot): Chicago reverses its river before a judge can stop it, January 2, 1900 (number 16)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)

@@ -1,6 +1,7 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
+- CLAIMED 2027-01-01 23:40 US Eastern (for the 8 AM slot, 2 Jan): The policeman who arrested President Grant for speeding on a horse, 1872 (William West)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)

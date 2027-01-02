@@ -1,6 +1,7 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
+- CLAIMED 2027-01-02 05:55 ET Emma "Grandma" Gatewood, Appalachian Trail, 1955 (slot 11 AM ET 2 Jan)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)

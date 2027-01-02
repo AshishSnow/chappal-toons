@@ -1,7 +1,6 @@
 # Topics
 **Six runs a day share this list. Before you research, add `- CLAIMED <date time> <topic>` at the top of Done, commit and push. Change it to a normal Done line when the film is scheduled.**
 ## Done
-- CLAIMED 2027-01-02 05:55 ET Emma "Grandma" Gatewood, Appalachian Trail, 1955 (slot 11 AM ET 2 Jan)
 - 2026-12-29 Wojtek, the soldier bear (reel)
 - 2026-12-29 The Emu War, 1932 (long + 3 reels)
 - 2026-12-29 Victor Lustig, who sold the Eiffel Tower (long + 3 reels)
@@ -22,6 +21,7 @@
 - 2027-01-01 The bank in Vernal, Utah that was mailed brick by brick, 1916 (`brick/`, one 60 s reel, loophole / delivery caper; scheduled 1 Jan 2027, 8 PM US Eastern)
 - 2027-01-01 Chicago turns its river around before a judge can stop it, January 2, 1900 (`river/`, one 60 s reel, secret mission / talking river; scheduled 1 Jan 2027, 11 PM US Eastern)
 - 2027-01-02 President Grant, the policeman William West and the speeding arrest, 1866 and 1872 (`grant/`, one 60 s reel, chase / did it really happen; scheduled 2 Jan 2027, 8 AM US Eastern)
+- 2027-01-02 Emma "Grandma" Gatewood, the Appalachian Trail in sneakers, 1954 to 1959 (`gatewood/`, one 61 s reel, stubborn grandma / everybody says go home; scheduled 2 Jan 2027, 11 AM US Eastern)
 
 ## Next up (1 Jan 2027, take them in this order, check every fact first; scores are our own guess)
 1. RESERVED, film is finished and waits for the owner's yes (`garbo/`, wide version only, no reels yet), take number 2 instead: **The Spy Who Got a Medal From Both Sides of the War** [10/10] Question: How do you win with both? Why stay: He invents fake agents, each one a bigger risk (Juan Pujol, Garbo, WW2; check both medals)
@@ -45,10 +45,13 @@
 19. **They Put a Dog on the Payroll of the Post Office** [8/10] Owney, the Railway Mail dog, 1888-1897; his jacket of tags (check the sad ending, leave it out or say it kindly)
 20. **The Town That Hired a Rainmaker and Got Too Much Rain** [9/10] Charles Hatfield, San Diego, 1916 (people died in the flood: be careful with the tone)
 21. DONE 1 Jan 2027 (`brick/`), skip. **A Man Mailed a Whole Bank, Brick by Brick** [9/10] Vernal, Utah, 1916; parcel post rules changed afterwards
-22. **The Grandma Who Walked 2,000 Miles in Sneakers** [8/10] Emma Gatewood, Appalachian Trail, 1955
+22. DONE 2 Jan 2027 (`gatewood/`), skip. **The Grandma Who Walked 2,000 Miles in Sneakers** [8/10] Emma Gatewood, Appalachian Trail, 1955
 23. **The Umpire Who Was Fooled by a Potato** [8/10] Dave Bresnahan, Williamsport, 1987 (check if he is living: he is a private person, maybe skip)
 24. **The Horse Who Lost to a Horse Named Upset** [7/10] Man o' War, 1919
 25. **The First Speeding Ticket Was Given by a Bicycle** [8/10] Jacob German, New York, 1899, 12 mph
+26. **The Chicken Who Lived 18 Months Without a Head** [8/10] Mike, Fruita, Colorado, 1945 (keep it kind and silly; who feeds him, who wants to buy him)
+27. **The Sled Dog Everybody Forgot** [8/10] Togo ran the long part, Balto got the statue, Alaska, 1925
+(26 and 27 added 2 Jan 2027, nothing checked yet)
 (19 to 25 added 1 Jan 2027: ideas only, nothing checked yet)
 - Skip one if it is the same type as the last two films, then come back to it. Move it to Done after posting.
 

@@ -143,3 +143,14 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - Listen to single shouted words: the transcript heard "Faster!" as a swear word. A short phrase ("Let's go faster!") fixed it. Always read the transcript for words that must not be there.
 - `hors()`, `hhead()`, `buggy()` in `grant/kit.py`: two horses that react like people. Show their faces in chase shots; move the carriage left until the heads are inside the picture.
 - Number words come back from the listener as digits: use at_('f1','20'), not 'twenty'.
+
+## Learned on `gatewood/` (2 Jan 2027, 61 s reel, 56 shots, about 20 minutes from idea to finished file)
+- Shape: everybody gives the hero the SAME order ("Go home") and she never argues. Her two dry lines ("Not lost. Just misplaced." / "Going for a walk.") come back joined as the last line. The best jokes were her own real words, so look for quotes first.
+- Cold open gag without words: the camera counts the searchers and the last one in the line is the person they are looking for.
+- Poster shot: the calmest face in the worst moment (shower curtain with ducks, hurricane). It landed at 48-50% because the storm was planned for line 19 of 36.
+- First recording was 67 s. Cut one line and five small words, then `atempo=1.04` once per wav = 61 s.
+- Close-ups with a hat: `cu()` in `gatewood/film.py` lifts and enlarges every face a little. Somebody riding on a back must sit 560 units up, or the carrier's head hides the face.
+- Captions: never let a group run over the end of a sentence ("it. And I've"). Split at 19 letters, not 17.
+- Flat maps without satellite pictures: `usa(lon,lat,span)` in `gatewood/kit.py` gives the coast as a path in your own colors. Keep the place names 120 units away from the caption line.
+- Upload: clone docs-media with `git clone --filter=blob:none --single-branch --no-checkout -b docs-media`, then `git read-tree HEAD`, copy, add, commit, push. Under a minute. Do NOT add --depth: the push then fetches the whole history and hangs.
+- The gang story has one readable source (Blue Ridge Country, from Montgomery's book). The description words it carefully.

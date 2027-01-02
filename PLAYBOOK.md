@@ -136,4 +136,4 @@ What was measured: in 10,280 thumbnails (1of10.com, 2026) big hits and normal vi
 - The caption groups now join very short pieces (under .42 s) but never across the end of a sentence (`caps()` in `river/film.py`).
 - Music idea that cost nothing: the tune is played backward while the river runs backward.
 - Single short words are misread by the voice ("Dynamite!"). Put a word in front ("Then, dynamite!").
-- 1 Jan 2027, 8 PM: YouTube refused the upload with "Quota exceeded ... Video Uploads per day" (the limit of Metricool's own YouTube app, not of our channel). Nine uploads had gone out that day. Check the last YouTube post for this before scheduling.
+- 1 Jan 2027, 8 PM: YouTube refused the upload with "Quota exceeded ... Video Uploads per day" (the limit of Metricool's own YouTube app, not of our channel). Eight uploads had gone out since 6 AM that day. Check the last YouTube post for this before scheduling.
